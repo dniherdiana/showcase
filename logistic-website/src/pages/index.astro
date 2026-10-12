@@ -1,0 +1,641 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteData } from '../data/siteData';
+
+const row1Logos = [
+  "PT Industri Manufaktur Kencana",
+  "PT Global Supply Chain Indonesia",
+  "PT Nusantara Distrindo Utama",
+  "PT Agro Prima Logistik"
+];
+
+const row2Logos = [
+  "PT Surya Energy Transindo",
+  "PT Fast Moving Consumer Goods Tbk",
+  "PT Trans Java Distribution",
+  "PT Steel & Heavy Metal Indonesia"
+];
+---
+
+<Layout title="Nusantara Trans Logistics — Kendali Penuh Pengiriman Kargo B2B Enterprise">
+
+  <!-- HERO SECTION: THE HORIZON OF LONG-HAUL LOGISTICS -->
+  <section class="relative bg-[#0B131F] text-white min-h-[88vh] flex items-center justify-center overflow-hidden border-b border-slate-800">
+
+    <!-- Hero Background Imagery with Balanced Gradient -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/hero-truck.jpg"
+        alt="Truk Wingbox Nusantara Trans Logistics melintas di jalan tol Jawa"
+        class="w-full h-full object-cover object-center opacity-65 transition-opacity duration-700"
+      />
+      <!-- Balanced Overlay: Visible highway photograph + sharp contrast text -->
+      <div class="absolute inset-0 bg-linear-to-r from-[#0B131F]/95 via-[#0B131F]/70 to-[#0B131F]/30"></div>
+      <div class="absolute inset-0 bg-linear-to-t from-[#0B131F] via-[#0B131F]/40 to-transparent"></div>
+    </div>
+
+    <!-- Main Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 my-auto w-full">
+      <div class="max-w-3xl space-y-6">
+
+        <!-- MOBILE RESPONSIVE MARQUEE BADGE -->
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 text-xs font-mono tracking-wider uppercase backdrop-blur-md w-full max-w-[calc(100vw-3rem)] sm:max-w-xl overflow-hidden shadow-sm">
+          <div class="animate-marquee text-xs font-mono tracking-wider text-slate-300 uppercase whitespace-nowrap">
+            <span class="inline-block px-3">
+              Koridor Jawa — Sumatera — Bali — Kalimantan <span class="text-blue-400 font-bold mx-2.5">|</span> GPS Telematics Active
+            </span>
+            <span class="inline-block px-2 text-slate-600">•</span>
+            <span class="inline-block px-3">
+              Koridor Jawa — Sumatera — Bali — Kalimantan <span class="text-blue-400 font-bold mx-2.5">|</span> GPS Telematics Active
+            </span>
+            <span class="inline-block px-2 text-slate-600">•</span>
+          </div>
+        </div>
+
+        <!-- HERO H1 HEADLINE (Explicit Crisp Pure White #FFFFFF with Luminous Blue #60A5FA Accent) -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white !text-white leading-[1.12] drop-shadow-md" style="color: #ffffff;">
+          Kendali Penuh Pengiriman Kargo Enterprise <span class="text-blue-400 !text-blue-400 underline decoration-blue-500/40 underline-offset-8" style="color: #60a5fa;">Tanpa Terputus.</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-2xl drop-shadow-sm" style="color: #e2e8f0;">
+          Menghubungkan titik-titik distribusi rantai pasok Indonesia di sepanjang ribuan kilometer jalan raya dengan ketetapan SLA dan pemantauan real-time yang tenang.
+        </p>
+
+        <!-- Action CTAs -->
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center px-8 py-4 text-xs font-semibold uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 rounded-md shadow-lg shadow-blue-600/30 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            Minta Penawaran Armada
+          </a>
+          <a
+            href="#ketangguhan-operasional"
+            class="inline-flex items-center justify-center px-8 py-4 text-xs font-semibold uppercase tracking-wider text-slate-200 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-700/90 rounded-md backdrop-blur-md transition-all duration-200"
+          >
+            Lihat Sistem Telematika
+          </a>
+        </div>
+
+        <!-- Live Telemetry Metrics Bar -->
+        <div class="pt-10 border-t border-slate-800/90 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
+          {siteData.stats.map((stat) => (
+            <div class="space-y-1">
+              <div class="text-2xl sm:text-3xl font-mono font-bold text-white tracking-tight" style="color: #ffffff;">
+                {stat.value}
+              </div>
+              <div class="text-xs text-slate-400 font-medium tracking-wide uppercase">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DUAL-ROW CLIENT MARQUEE BANNER SECTION: TRUSTED ENTERPRISE PARTNERS -->
+  <section class="py-14 lg:py-16 bg-[#0D1522] border-b border-slate-800 text-slate-300 overflow-hidden space-y-6">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-1">
+      <p class="text-xs font-mono uppercase tracking-widest text-slate-400 font-semibold">
+        Kemitraan Logistik Terpercaya
+      </p>
+      <h3 class="text-sm font-semibold text-slate-200">
+        Dipercaya Oleh Perusahaan Enterprise & Manufaktur Nasional
+      </h3>
+    </div>
+
+    <!-- Container for Dual Marquee Rows -->
+    <div class="relative w-full overflow-hidden space-y-4">
+
+      <!-- Gradient Fades on Edges -->
+      <div class="absolute left-0 top-0 bottom-0 w-32 z-10 bg-linear-to-r from-[#0D1522] to-transparent pointer-events-none"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-32 z-10 bg-linear-to-l from-[#0D1522] to-transparent pointer-events-none"></div>
+
+      <!-- ROW 1: Forward Direction -->
+      <div class="flex items-center">
+        <div class="animate-marquee flex items-center whitespace-nowrap gap-6 text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-slate-200">
+          {row1Logos.map((logo) => (
+            <div class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-xl bg-[#131E30] border border-slate-800 shrink-0 shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <span>{logo}</span>
+            </div>
+          ))}
+          {row1Logos.map((logo) => (
+            <div class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-xl bg-[#131E30] border border-slate-800 shrink-0 shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <span>{logo}</span>
+            </div>
+          ))}
+          {row1Logos.map((logo) => (
+            <div class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-xl bg-[#131E30] border border-slate-800 shrink-0 shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <span>{logo}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- ROW 2: Reverse Direction -->
+      <div class="flex items-center">
+        <div class="animate-marquee-reverse flex items-center whitespace-nowrap gap-6 text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-slate-300">
+          {row2Logos.map((logo) => (
+            <div class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-xl bg-[#131E30] border border-slate-800 shrink-0 shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>{logo}</span>
+            </div>
+          ))}
+          {row2Logos.map((logo) => (
+            <div class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-xl bg-[#131E30] border border-slate-800 shrink-0 shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>{logo}</span>
+            </div>
+          ))}
+          {row2Logos.map((logo) => (
+            <div class="inline-flex items-center gap-3.5 px-6 py-3.5 rounded-xl bg-[#131E30] border border-slate-800 shrink-0 shadow-md">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>{logo}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: KETANGGUHAN & PRESISI RUTE -->
+  <section id="ketangguhan-operasional" class="py-24 lg:py-32 bg-[#0B131F] text-white border-b border-slate-800 relative overflow-hidden">
+
+    <!-- Ambient Background Radial Glow -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+
+      <!-- Section Header with Modern Fluid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-semibold uppercase tracking-widest">
+            <span>Control Center & Telematika Armada</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-tight">
+            Ketangguhan Heavy-Duty dengan Presisi Telematika Real-Time.
+          </h2>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Menembus cuaca ekstrem, rute pegunungan, dan ribuan kilometer jalan raya antarkota. Kami menyatukan ketangguhan fisik armada dengan sistem telemetry live tracking untuk kepastian pengiriman tanpa kompromi.
+          </p>
+          <a
+            href="/fleet-technology"
+            class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-blue-400 hover:text-blue-300 gap-2 group"
+          >
+            <span>Inspeksi Modul Telematika & Spesifikasi Fleet</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Tough, Fluid Industrial Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Card 1: Telemetry & Box Integrity -->
+        <div class="bg-[#131E30] rounded-2xl p-8 border border-slate-800 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 space-y-6 group flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded bg-slate-900 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] font-semibold tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                GEOFENCE : ACTIVE
+              </span>
+              <span class="text-xs font-mono text-slate-500">24/7 Sensor</span>
+            </div>
+
+            <h3 class="text-xl font-semibold text-white group-hover:text-blue-300 transition-colors">
+              Pengawalan Telematika & Sensor Integritas Box
+            </h3>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Sensor telematika memantau posisi geografis, kecepatan berkendara, serta pembukaan pintu truk secara otomatis untuk memastikan kargo terlindungi di sepanjang rute.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-xs font-mono text-slate-400">
+            <div class="bg-slate-900/60 p-2.5 rounded border border-slate-800">
+              <span class="block text-[10px] text-slate-500">GPS ACCURACY</span>
+              <span class="font-bold text-white text-xs">&lt; 3 Meter</span>
+            </div>
+            <div class="bg-slate-900/60 p-2.5 rounded border border-slate-800">
+              <span class="block text-[10px] text-slate-500">SPEED GOVERNOR</span>
+              <span class="font-bold text-white text-xs">Max 70 KM/H</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Mechanical Reliability & Safety Drivers -->
+        <div class="bg-[#131E30] rounded-2xl p-8 border border-slate-800 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 space-y-6 group flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded bg-slate-900 border border-blue-500/30 text-blue-400 font-mono text-[11px] font-semibold tracking-wider">
+                SAFETY PROTOCOL READY
+              </span>
+              <span class="text-xs font-mono text-slate-500">Zero Accident</span>
+            </div>
+
+            <h3 class="text-xl font-semibold text-white group-hover:text-blue-300 transition-colors">
+              Kelayakan Mekanis & Sertifikasi Pengemudi
+            </h3>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Pengemudi bersertifikat *Safety Driving Training* mengendalikan armada heavy-duty yang telah lolos 22 titik verifikasi mekanis sebelum memasuki jalur antarkota.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-xs font-mono text-slate-400">
+            <div class="bg-slate-900/60 p-2.5 rounded border border-slate-800">
+              <span class="block text-[10px] text-slate-500">PRE-TRIP CHECK</span>
+              <span class="font-bold text-emerald-400 text-xs">22/22 PASSED</span>
+            </div>
+            <div class="bg-slate-900/60 p-2.5 rounded border border-slate-800">
+              <span class="block text-[10px] text-slate-500">DRIVER SHIFT</span>
+              <span class="font-bold text-white text-xs">Max 4 Jam Run</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Dedicated Account Manager & Rapid Backup Fleet -->
+        <div class="bg-[#131E30] rounded-2xl p-8 border border-slate-800 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 space-y-6 group flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded bg-slate-900 border border-amber-500/30 text-amber-400 font-mono text-[11px] font-semibold tracking-wider">
+                RAPID BACKUP DISPATCH
+              </span>
+              <span class="text-xs font-mono text-slate-500">5 Hub Koridor</span>
+            </div>
+
+            <h3 class="text-xl font-semibold text-white group-hover:text-blue-300 transition-colors">
+              Dedicated Account Manager & Rapid Backup Fleet
+            </h3>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Satu titik kontak khusus mengawal jadwal Anda dengan kesiapan unit armada pengganti di 5 hub operasional jika terjadi hambatan jalan tak terduga.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 grid grid-cols-2 gap-3 text-xs font-mono text-slate-400">
+            <div class="bg-slate-900/60 p-2.5 rounded border border-slate-800">
+              <span class="block text-[10px] text-slate-500">DISPATCH HUB</span>
+              <span class="font-bold text-white text-xs">5 Regional Hubs</span>
+            </div>
+            <div class="bg-slate-900/60 p-2.5 rounded border border-slate-800">
+              <span class="block text-[10px] text-slate-500">BACKUP RESPONSE</span>
+              <span class="font-bold text-amber-400 text-xs">&lt; 4 Jam Handling</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: SPESIFIKASI LAYANAN ARMADA (DIMMED SOFT CALM FOG BACKGROUND #EAEFF5 & CARD BACKGROUND #F4F7FA FOR ZERO GLARE) -->
+  <section class="py-24 lg:py-32 bg-[#EAEFF5] border-b border-slate-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- Fluid Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-100/70 border border-blue-200 text-blue-800 text-xs font-mono font-semibold uppercase tracking-wider">
+            <span>Matriks Solusi Logistik B2B</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
+            Spesifikasi Layanan & Ketahanan Armada
+          </h2>
+        </div>
+
+        <a
+          href="/services"
+          class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-blue-600 hover:text-blue-800 gap-1.5 group"
+        >
+          <span>Lihat Seluruh Layanan & FAQ</span>
+          <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- 3 Modern Dimmed Soft Cards (Bg #F4F7FA, zero glare, non-blinding, soft borders) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Service Card 1 -->
+        <div class="group bg-[#F4F7FA] rounded-2xl border border-slate-300/80 overflow-hidden flex flex-col justify-between hover:border-blue-500/50 hover:shadow-xl hover:shadow-slate-300/50 transition-all duration-500">
+          <div>
+            <div class="h-64 overflow-hidden relative">
+              <img
+                src={siteData.services[0].image}
+                alt={siteData.services[0].title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div class="absolute top-4 left-4 bg-[#0B131F]/90 backdrop-blur-md text-white text-[10px] font-mono font-semibold uppercase tracking-widest px-3 py-1 rounded border border-slate-700">
+                DISPATCH : DIRECT FTL
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="space-y-3">
+                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                  {siteData.services[0].title}
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {siteData.services[0].description}
+                </p>
+              </div>
+
+              <!-- Technical Fluid Spec Chips -->
+              <div class="pt-4 border-t border-slate-200 space-y-2">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Parameter Layanan</span>
+                <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-700">
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Tonase 4 - 25 Ton</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Segel GPS Active</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Rute Direct Pintu-ke-Pintu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-0">
+            <a
+              href="/services"
+              class="w-full inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-100/60 hover:bg-blue-600 hover:text-white rounded-lg transition-colors border border-blue-200"
+            >
+              Minta Penawaran FTL
+            </a>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="group bg-[#F4F7FA] rounded-2xl border border-slate-300/80 overflow-hidden flex flex-col justify-between hover:border-blue-500/50 hover:shadow-xl hover:shadow-slate-300/50 transition-all duration-500">
+          <div>
+            <div class="h-64 overflow-hidden relative">
+              <img
+                src={siteData.services[1].image}
+                alt={siteData.services[1].title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div class="absolute top-4 left-4 bg-[#0B131F]/90 backdrop-blur-md text-white text-[10px] font-mono font-semibold uppercase tracking-widest px-3 py-1 rounded border border-slate-700">
+                CONTRACT : EXCLUSIVE BRANDED FLEET
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="space-y-3">
+                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                  {siteData.services[1].title}
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {siteData.services[1].description}
+                </p>
+              </div>
+
+              <!-- Technical Fluid Spec Chips -->
+              <div class="pt-4 border-t border-slate-200 space-y-2">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Parameter Layanan</span>
+                <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-700">
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Kontrak Periodik</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Dedicated AM 24/7</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Backup Fleet &lt; 4 Jam</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-0">
+            <a
+              href="/services"
+              class="w-full inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-100/60 hover:bg-blue-600 hover:text-white rounded-lg transition-colors border border-blue-200"
+            >
+              Konsultasikan Fleet Dedicated
+            </a>
+          </div>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="group bg-[#F4F7FA] rounded-2xl border border-slate-300/80 overflow-hidden flex flex-col justify-between hover:border-blue-500/50 hover:shadow-xl hover:shadow-slate-300/50 transition-all duration-500">
+          <div>
+            <div class="h-64 overflow-hidden relative">
+              <img
+                src={siteData.services[2].image}
+                alt={siteData.services[2].title}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div class="absolute top-4 left-4 bg-[#0B131F]/90 backdrop-blur-md text-white text-[10px] font-mono font-semibold uppercase tracking-widest px-3 py-1 rounded border border-slate-700">
+                SCHEDULED : DAILY LTL CORRIDORS
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="space-y-3">
+                <h3 class="text-xl font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">
+                  {siteData.services[2].title}
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  {siteData.services[2].description}
+                </p>
+              </div>
+
+              <!-- Technical Fluid Spec Chips -->
+              <div class="pt-4 border-t border-slate-200 space-y-2">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-400">Parameter Layanan</span>
+                <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-700">
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Konsolidasi CBM / Kg</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Jadwal Keberangkatan Harian</span>
+                  <span class="px-2.5 py-1 rounded bg-slate-200/70 border border-slate-300">Instant e-PoD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 pt-0">
+            <a
+              href="/services"
+              class="w-full inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-100/60 hover:bg-blue-600 hover:text-white rounded-lg transition-colors border border-blue-200"
+            >
+              Lihat Rute LTL
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: ALUR DISTRIBUSI RANTAI PASOK -->
+  <section class="py-24 lg:py-32 bg-[#0B131F] text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <div class="max-w-2xl space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-slate-900 border border-slate-800 text-blue-400 font-mono text-xs uppercase tracking-wider">
+          Pipeline Operasional Kargo
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
+          Alur Distribusi Logistik Presisi & Terhubung
+        </h2>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Struktur alur kerja tanpa kompromi untuk memastikan setiap pengiriman bergerak dengan visibilitas penuh.
+        </p>
+      </div>
+
+      <!-- Node-based Pipeline Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-[#131E30] p-7 rounded-xl border border-slate-800 space-y-4 hover:border-blue-500/40 transition-all duration-300 group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20">
+              Dispatch Planning
+            </span>
+            <svg class="w-5 h-5 text-slate-600 group-hover:text-blue-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white group-hover:text-blue-300 transition-colors">
+            Analisis Rute & Alokasi Tonase
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Pemetaan spesifikasi kargo (CDD, Fuso, Wingbox) dan penetapan jadwal keberangkatan terakurasi sesuai karakter koridor rute.
+          </p>
+        </div>
+
+        <div class="bg-[#131E30] p-7 rounded-xl border border-slate-800 space-y-4 hover:border-blue-500/40 transition-all duration-300 group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">
+              Commercial SLA
+            </span>
+            <svg class="w-5 h-5 text-slate-600 group-hover:text-emerald-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition-colors">
+            Penetapan Tarif Pas & SLA Tiba
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Struktur biaya transparan tanpa biaya tersembunyi disepakati bersama jaminan ketepatan batas waktu tiba di tujuan.
+          </p>
+        </div>
+
+        <div class="bg-[#131E30] p-7 rounded-xl border border-slate-800 space-y-4 hover:border-blue-500/40 transition-all duration-300 group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded border border-blue-500/20">
+              En-Route Telemetry
+            </span>
+            <svg class="w-5 h-5 text-slate-600 group-hover:text-blue-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white group-hover:text-blue-300 transition-colors">
+            Pengawalan GPS Telematika 24/7
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Armada melaju dalam pengawasan data GPS live; tim logistik Anda menerima pembaruan koordinat check-point tanpa terputus.
+          </p>
+        </div>
+
+        <div class="bg-[#131E30] p-7 rounded-xl border border-slate-800 space-y-4 hover:border-blue-500/40 transition-all duration-300 group">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20">
+              Instant e-PoD
+            </span>
+            <svg class="w-5 h-5 text-slate-600 group-hover:text-amber-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-white group-hover:text-amber-300 transition-colors">
+            Proof of Delivery Digital Instant
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Verifikasi tanda tangan penerima dan dokumentasi foto barang tiba langsung terunggah ke sistem invoicing Anda di hari pengiriman selesai.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5: BUKTI KEMITRAAN ENTERPRISE (DIMMED SOFT BACKGROUND & CARD) -->
+  <section class="py-24 lg:py-32 bg-[#EAEFF5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-blue-600">
+          Evaluasi Kinerja Mitra
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+          Bukti Kemitraan Logistik Enterprise
+        </h2>
+        <p class="text-sm text-slate-600">
+          Studi operasional riil dari integrasi armada terdedikasi pada rantai pasok manufaktur.
+        </p>
+      </div>
+
+      <!-- Clean Editorial Verification Card (Bg #F4F7FA, dimmed, non-glare) -->
+      <div class="bg-[#F4F7FA] border border-slate-300/90 rounded-2xl p-8 sm:p-12 shadow-sm space-y-8">
+
+        <!-- Metrics Grid Header -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-8 border-b border-slate-200 text-center sm:text-left">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Cakupan Distribusi</div>
+            <div class="text-lg font-semibold text-slate-900 mt-1">14 Kota Jawa-Sumatera</div>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Penurunan Delay Pengiriman</div>
+            <div class="text-lg font-semibold text-emerald-600 mt-1">12% &rarr; &lt; 0.5% SLA</div>
+          </div>
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-slate-400">Integrasi Sistem</div>
+            <div class="text-lg font-semibold text-slate-900 mt-1">Direct GPS Telemetry</div>
+          </div>
+        </div>
+
+        <!-- Verified Quote -->
+        <blockquote class="text-base sm:text-lg lg:text-xl font-normal text-slate-800 leading-relaxed italic">
+          "Sejak beralih ke Nusantara Trans Logistics untuk distribusi produk manufaktur kami di 14 kota Jawa-Sumatera, tingkat keterlambatan pengiriman turun dari 12% menjadi di bawah 0.5%. Transparansi posisi armada membuat tim kami tidak perlu membuang waktu mengonfirmasi posisi truk via telepon."
+        </blockquote>
+
+        <!-- Partner Signature Profile -->
+        <div class="pt-4 flex items-center justify-between flex-wrap gap-4 border-t border-slate-200">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-full bg-[#0B131F] text-white flex items-center justify-center font-bold text-xs font-mono">
+              BS
+            </div>
+            <div>
+              <div class="font-semibold text-slate-900 text-sm">
+                Budi Santoso
+              </div>
+              <div class="text-xs text-slate-500">
+                Logistic Manager — PT Industri Manufaktur Kencana
+              </div>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 text-xs text-slate-600 font-mono bg-slate-200/60 px-3 py-1.5 rounded border border-slate-300">
+            <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Mitra Terverifikasi Sejak 2021</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</Layout>

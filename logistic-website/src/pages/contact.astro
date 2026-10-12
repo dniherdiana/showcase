@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { siteData } from '../data/siteData';
+---
+
+<Layout title="Hubungi Kami & Inquiry B2B — Nusantara Trans Logistics">
+  
+  <!-- HERO SECTION WITH PHOTOGRAPH & OVERLAY (MATCHING HOMEPAGE HERO) -->
+  <section class="relative bg-[#0B131F] text-white py-24 lg:py-32 overflow-hidden border-b border-slate-800 min-h-[48vh] flex items-center">
+    
+    <!-- Hero Background Image & Balanced Gradient Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/hero-truck.jpg"
+        alt="Truk Wingbox Nusantara Trans Logistics di jalan tol"
+        class="w-full h-full object-cover object-center opacity-65 transition-opacity duration-700"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B131F]/95 via-[#0B131F]/70 to-[#0B131F]/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0B131F] via-[#0B131F]/40 to-transparent"></div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-blue-400 text-xs font-mono uppercase tracking-wider backdrop-blur-md">
+          <span>Kontrak & Inquiry Penawaran B2B</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.12] drop-shadow-md" style="color: #ffffff;">
+          Diskusi Rencana Pengiriman Logistik <span class="text-blue-400 underline decoration-blue-500/40 underline-offset-8" style="color: #60a5fa;">Perusahaan Anda.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-2xl drop-shadow-sm" style="color: #e2e8f0;">
+          Sampaikan spesifikasi muatan dan rute Anda. Tim spesialis kami akan menyiapkan kalkulasi penawaran terstruktur dalam 24 jam kerja.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATED B2B INQUIRY & DISKUSI SECTION (DIMMED SOFT CALM FOG BACKGROUND #EAEFF5) -->
+  <section class="py-24 lg:py-32 bg-[#EAEFF5] border-b border-slate-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+        
+        <!-- Left Column: Rich Visual Image Overlay Container (Diskusi Penawaran B2B Narrative) -->
+        <div class="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-xl min-h-[500px] flex flex-col justify-between p-8 sm:p-10 text-white">
+          
+          <!-- Background Image -->
+          <img
+            src="/images/hero-truck.jpg"
+            alt="Armada Truk Nusantara Trans Logistics"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+            loading="lazy"
+          />
+          
+          <!-- Dark High-Contrast Gradient Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B131F] via-[#0B131F]/90 to-[#0B131F]/70"></div>
+
+          <!-- Content overlay -->
+          <div class="relative z-10 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-mono uppercase tracking-wider">
+              <span>Diskusi Penawaran B2B</span>
+            </div>
+            
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-tight">
+              Siap Meningkatkan Stabilitas Pengiriman Logistik Perusahaan Anda?
+            </h2>
+            
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Sampaikan rute dan spesifikasi muatan Anda. Tim spesialis logistik kami akan merancang analisis penawaran biaya terstruktur secara ramah dan terukur dalam 24 jam kerja.
+            </p>
+          </div>
+
+          <!-- Benefits Checklist -->
+          <div class="relative z-10 pt-6 border-t border-slate-700/80 space-y-3 text-xs text-slate-200">
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Struktur tarif pasti tanpa biaya tersembunyi</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Akses dashboard GPS telematika terintegrasi 24/7</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Dedicated Account Manager khusus kargo Anda</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive B2B Form Container -->
+        <div class="lg:col-span-7 flex flex-col justify-center">
+          <InquiryForm compact={true} />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECT CONTACT & HUB REGIONAL OFFICES SECTION: DIMMED SOFT FOG BACKGROUND #F4F7FA -->
+  <section class="py-24 lg:py-32 bg-[#F4F7FA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-blue-100/70 border border-blue-200 text-blue-800 text-xs font-mono font-semibold uppercase tracking-wider">
+          Akses Kontak & Hub Regional
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900">
+          Jaringan Hub Operasional & Sales Direct
+        </h2>
+        <p class="text-sm text-slate-600">
+          Tim kam siap melayani koordinasi pengiriman di 5 koridor hub regional utama.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Direct Sales Contact Card -->
+        <div class="lg:col-span-4 bg-[#EAEFF5] p-8 rounded-2xl border border-slate-300/90 shadow-xs space-y-6">
+          <h3 class="text-xl font-semibold text-slate-900 border-b border-slate-300 pb-3">
+            Kontak Langsung Sales B2B
+          </h3>
+          
+          <div class="space-y-5 text-sm text-slate-700">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs font-mono font-semibold text-slate-500 uppercase">Email Resmi Penawaran</span>
+                <a href={`mailto:${siteData.email}`} class="font-semibold text-slate-900 hover:text-blue-600 transition-colors">
+                  {siteData.email}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs font-mono font-semibold text-slate-500 uppercase">Telepon Direct Head Office</span>
+                <span class="font-semibold text-slate-900">{siteData.phone}</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.099 4.017 4.142-1.086z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs font-mono font-semibold text-slate-500 uppercase">WhatsApp Instant Support</span>
+                <a href={siteData.whatsappUrl} target="_blank" class="font-semibold text-emerald-700 hover:underline">
+                  {siteData.whatsapp}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#0B131F] text-white space-y-3 border border-slate-800">
+            <div class="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider">Jam Operasional Support</div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Senin — Sabtu: 08.00 - 18.00 WIB<br/>
+              Pengawalan GPS Telematika: <span class="text-emerald-400 font-bold">24 Jam Non-Stop</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Regional Hub Offices Grid -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {siteData.hubs.map((hub) => (
+            <div class="bg-[#EAEFF5] p-6 rounded-2xl border border-slate-300/90 space-y-2 shadow-xs hover:border-blue-500/40 transition-colors">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-slate-900 text-base font-mono">{hub.city}</h4>
+                <span class="text-[10px] font-mono uppercase bg-slate-200/80 px-2 py-0.5 rounded text-slate-600 border border-slate-300">
+                  Regional Hub
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">{hub.address}</p>
+              <p class="text-xs text-slate-500 font-mono pt-1">{hub.phone}</p>
+            </div>
+          ))}
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
