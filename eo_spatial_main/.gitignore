@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# misc
+.prompt/
+GEMINI.md
+AGENTS.md
+CLAUDE.md

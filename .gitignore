@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# build outputs & framework caches
+dist/
+.astro/
+.wrangler/
+.svelte-kit/
+.next/
+.vercel/
+.netlify/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
