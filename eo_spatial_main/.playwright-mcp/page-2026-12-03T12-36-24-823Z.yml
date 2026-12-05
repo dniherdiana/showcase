@@ -1,0 +1,240 @@
+- generic [active] [ref=f8e1]:
+  - banner [ref=f8e2]:
+    - generic [ref=f8e3]:
+      - link "SG STAGEGRID Live Production" [ref=f8e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e5]: SG
+        - generic [ref=f8e6]:
+          - generic [ref=f8e7]: STAGEGRID
+          - generic [ref=f8e8]: Live Production
+      - navigation "Primary navigation" [ref=f8e9]:
+        - link "Home" [ref=f8e10] [cursor=pointer]:
+          - /url: /
+        - link "Portfolio" [ref=f8e11] [cursor=pointer]:
+          - /url: /portfolio
+        - link "Services" [ref=f8e12] [cursor=pointer]:
+          - /url: /services
+        - link "About" [ref=f8e13] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f8e14] [cursor=pointer]:
+          - /url: /contact
+      - link "Schedule Meeting" [ref=f8e16] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f8e17]:
+          - generic [ref=f8e18]: Schedule Meeting
+          - generic [aria-hidden] [ref=f8e19]: Schedule Meeting
+  - main [ref=f8e20]:
+    - generic [ref=f8e23]:
+      - generic [ref=f8e24]:
+        - heading "Production Case Studies" [level=1] [ref=f8e25]:
+          - text: Production
+          - generic [ref=f8e26]: Case Studies
+        - paragraph [ref=f8e27]: Archive · Concerts · Nightlife · Staging · Corporate Launches · Premium Events
+        - paragraph [ref=f8e28]: Six distinct live productions across arenas, industrial turbine halls, convention centers, and private salons showing how our crew solved site limits.
+      - figure "Live Stage & Lighting Craft Full-room sightlines, directional audio, and timecoded cues" [ref=f8e30]:
+        - img "Stage lighting architecture from a recent Stagegrid production" [ref=f8e32]
+        - generic [ref=f8e33]:
+          - heading "Live Stage & Lighting Craft" [level=2] [ref=f8e34]
+          - paragraph [ref=f8e35]: Full-room sightlines, directional audio, and timecoded cues
+    - group "Filter projects by category" [ref=f8e38]:
+      - button "All Projects (6)" [pressed] [ref=f8e39]
+      - button "Concerts & Tours" [ref=f8e40]
+      - button "Nightlife & Club" [ref=f8e41]
+      - button "Corporate Launches" [ref=f8e42]
+      - button "Flagship Staging" [ref=f8e43]
+      - button "Premium Events" [ref=f8e44]
+    - generic [ref=f8e47]:
+      - article [ref=f8e48]:
+        - generic [ref=f8e49]:
+          - img "Arena concert stage with suspended lighting grid and catwalk" [ref=f8e51]
+          - generic [ref=f8e52]:
+            - 'heading "Vektor Live: European Arena Run" [level=2] [ref=f8e53]'
+            - paragraph [ref=f8e54]: Concerts & Tours · Ziggo Dome, Amsterdam · 2024
+          - paragraph [ref=f8e55]: A 17,000-capacity arena headline show integrating suspended kinetic lighting pods, dual rolling band risers, and wrap-around IMAG LED screens.
+          - list [ref=f8e56]:
+            - listitem [ref=f8e57]: 28-Ton Kinetic Rig
+            - listitem [ref=f8e58]: L-Acoustics K1 Array
+            - listitem [ref=f8e59]: Rolling Risers
+            - listitem [ref=f8e60]: Timecoded Video
+        - generic [ref=f8e61]:
+          - generic [ref=f8e62]: "Client: Vektor Touring Ltd"
+          - button "Read Case Study" [ref=f8e63]:
+            - generic [ref=f8e64]:
+              - generic [ref=f8e65]: Read Case Study
+              - generic [aria-hidden] [ref=f8e66]: Read Case Study
+      - article [ref=f8e67]:
+        - generic [ref=f8e68]:
+          - img "Laser trusses and dark dancefloor rig at Subterrain All-Nighter in Berlin" [ref=f8e70]
+          - generic [ref=f8e71]:
+            - heading "Subterrain All-Nighter Warehouse" [level=2] [ref=f8e72]
+            - paragraph [ref=f8e73]: Nightlife & Club · Kraftwerk Turbine Hall, Berlin · 2024
+          - paragraph [ref=f8e74]: A 10-hour overnight electronic music showcase featuring live hardware acts and back-to-back DJ sets across a main turbine room and mezzanine deck.
+          - list [ref=f8e75]:
+            - listitem [ref=f8e76]: Timecoded Laser Rig
+            - listitem [ref=f8e77]: Cardioid Sub-Bass Array
+            - listitem [ref=f8e78]: VIP Mezzanine Build
+            - listitem [ref=f8e79]: Door & Crowd Flow
+        - generic [ref=f8e80]:
+          - generic [ref=f8e81]: "Client: Subterrain Collective"
+          - button "Read Case Study" [ref=f8e82]:
+            - generic [ref=f8e83]:
+              - generic [ref=f8e84]: Read Case Study
+              - generic [aria-hidden] [ref=f8e85]: Read Case Study
+      - article [ref=f8e86]:
+        - generic [ref=f8e87]:
+          - img "Electric vehicle unveiling stage and exhibition lighting" [ref=f8e89]
+          - generic [ref=f8e90]:
+            - heading "Helios EV Global Unveiling" [level=2] [ref=f8e91]
+            - paragraph [ref=f8e92]: Corporate Launches · Messe Halle 4, Munich · 2024
+          - paragraph [ref=f8e93]: International flagship electric vehicle launch for 3,200 automotive journalists, institutional dealers, and live remote press rooms.
+          - list [ref=f8e94]:
+            - listitem [ref=f8e95]: 18m Turntable Rig
+            - listitem [ref=f8e96]: Motorized Scrim Wall
+            - listitem [ref=f8e97]: Press Demo Bays
+            - listitem [ref=f8e98]: Global 4K Stream
+        - generic [ref=f8e99]:
+          - generic [ref=f8e100]: "Client: Helios Mobility AG"
+          - button "Read Case Study" [ref=f8e101]:
+            - generic [ref=f8e102]:
+              - generic [ref=f8e103]: Read Case Study
+              - generic [aria-hidden] [ref=f8e104]: Read Case Study
+      - article [ref=f8e105]:
+        - generic [ref=f8e106]:
+          - img "Dual-sided conference keynote theater and curved LED stage" [ref=f8e108]
+          - generic [ref=f8e109]:
+            - heading "Meridian Cloud Developer Summit" [level=2] [ref=f8e110]
+            - paragraph [ref=f8e111]: Flagship Staging · Moscone West, San Francisco · 2024
+          - paragraph [ref=f8e112]: Three-day enterprise developer conference uniting 5,000 engineers across a central keynote theater and 12 technical demo theaters.
+          - list [ref=f8e113]:
+            - listitem [ref=f8e114]: 360 Ground-Support Frame
+            - listitem [ref=f8e115]: Fiber Signal Routing
+            - listitem [ref=f8e116]: Live Code Demos
+            - listitem [ref=f8e117]: Breakout Tracks
+        - generic [ref=f8e118]:
+          - generic [ref=f8e119]: "Client: Meridian Systems Inc"
+          - button "Read Case Study" [ref=f8e120]:
+            - generic [ref=f8e121]:
+              - generic [ref=f8e122]: Read Case Study
+              - generic [aria-hidden] [ref=f8e123]: Read Case Study
+      - article [ref=f8e124]:
+        - generic [ref=f8e125]:
+          - img "Architectural private salon seating lit by warm vertical pin-spots" [ref=f8e127]
+          - generic [ref=f8e128]:
+            - heading "Maison Solène Autumn Trunk Show" [level=2] [ref=f8e129]
+            - paragraph [ref=f8e130]: Premium Events · Palais de Tokyo, Paris · 2024
+          - paragraph [ref=f8e131]: An invitation-only seasonal collection preview and seated buyer dinner for 380 private clients and international fashion editors.
+          - list [ref=f8e132]:
+            - listitem [ref=f8e133]: Architectural Runway
+            - listitem [ref=f8e134]: Museum Pin-Spot Optics
+            - listitem [ref=f8e135]: Acoustic Velvet Walls
+            - listitem [ref=f8e136]: VIP Salon Hospitality
+        - generic [ref=f8e137]:
+          - generic [ref=f8e138]: "Client: Maison Solène Paris"
+          - button "Read Case Study" [ref=f8e139]:
+            - generic [ref=f8e140]:
+              - generic [ref=f8e141]: Read Case Study
+              - generic [aria-hidden] [ref=f8e142]: Read Case Study
+      - article [ref=f8e143]:
+        - generic [ref=f8e144]:
+          - img "Waterfront night festival crowd and illuminated dual-stage rigging" [ref=f8e146]
+          - generic [ref=f8e147]:
+            - heading "Harbor Sound Weekender" [level=2] [ref=f8e148]
+            - paragraph [ref=f8e149]: Nightlife & Club · Pier 27 Terminal, San Francisco · 2023
+          - paragraph [ref=f8e150]: Two-night waterfront electronic festival and late-night afterparty program spanning indoor cruise terminal bays and open-air bayfront decks.
+          - list [ref=f8e151]:
+            - listitem [ref=f8e152]: Wind-Rated Stage Towers
+            - listitem [ref=f8e153]: Twin Stage Audio Isolation
+            - listitem [ref=f8e154]: VIP Harbor Deck
+            - listitem [ref=f8e155]: Artist Broadcast
+        - generic [ref=f8e156]:
+          - generic [ref=f8e157]: "Client: Harbor Live Collective"
+          - button "Read Case Study" [ref=f8e158]:
+            - generic [ref=f8e159]:
+              - generic [ref=f8e160]: Read Case Study
+              - generic [aria-hidden] [ref=f8e161]: Read Case Study
+    - generic [ref=f8e163]:
+      - heading "Planning a comparable arena tour, club takeover, or flagship launch?" [level=2] [ref=f8e164]
+      - link "Discuss Your Brief" [ref=f8e165] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f8e166]:
+          - generic [ref=f8e167]: Discuss Your Brief
+          - generic [aria-hidden] [ref=f8e168]: Discuss Your Brief
+  - contentinfo [ref=f8e169]:
+    - generic [ref=f8e170]:
+      - generic [ref=f8e171]:
+        - generic [ref=f8e172]:
+          - heading "Planning an upcoming show? Let us review the brief." [level=2] [ref=f8e173]
+          - paragraph [ref=f8e174]: Share your target dates, host city, and venue capacity for a written production estimate and rigging walkthrough.
+        - link "Schedule a Consultation" [ref=f8e176] [cursor=pointer]:
+          - /url: /contact
+          - generic [ref=f8e177]:
+            - generic [ref=f8e178]: Schedule a Consultation
+            - generic [aria-hidden] [ref=f8e179]: Schedule a Consultation
+      - generic [ref=f8e180]:
+        - generic [ref=f8e181]:
+          - generic [ref=f8e182]:
+            - generic [ref=f8e183]: SG
+            - generic [ref=f8e184]: STAGEGRID
+          - paragraph [ref=f8e185]: Stagegrid engineers arena concert stages, warehouse nightlife productions, flagship corporate product launches, and private patron galas across Europe, North America, and Asia-Pacific.
+          - paragraph [ref=f8e186]: London · Berlin · New York · Singapore
+        - generic [ref=f8e187]:
+          - heading "Navigation" [level=3] [ref=f8e188]
+          - list [ref=f8e189]:
+            - listitem [ref=f8e190]:
+              - link "Home" [ref=f8e191] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f8e192]:
+              - link "Event Portfolio" [ref=f8e193] [cursor=pointer]:
+                - /url: /portfolio
+            - listitem [ref=f8e194]:
+              - link "Services & Equipment" [ref=f8e195] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f8e196]:
+              - link "About Stagegrid" [ref=f8e197] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f8e198]:
+              - link "Contact & Office" [ref=f8e199] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f8e200]:
+          - heading "Disciplines" [level=3] [ref=f8e201]
+          - list [ref=f8e202]:
+            - listitem [ref=f8e203]:
+              - link "Stage Engineering" [ref=f8e204] [cursor=pointer]:
+                - /url: /services#staging
+            - listitem [ref=f8e205]:
+              - link "Concerts & Tours" [ref=f8e206] [cursor=pointer]:
+                - /url: /services#concert
+            - listitem [ref=f8e207]:
+              - link "Nightlife & Club Stages" [ref=f8e208] [cursor=pointer]:
+                - /url: /services#nightlife
+            - listitem [ref=f8e209]:
+              - link "Corporate Launches" [ref=f8e210] [cursor=pointer]:
+                - /url: /services#corporate
+            - listitem [ref=f8e211]:
+              - link "Premium Brand Galas" [ref=f8e212] [cursor=pointer]:
+                - /url: /services#premium
+        - generic [ref=f8e213]:
+          - heading "London Studio" [level=3] [ref=f8e214]
+          - generic [ref=f8e215]:
+            - paragraph [ref=f8e216]:
+              - strong [ref=f8e217]: Headquarters
+              - text: 27 Clerkenwell Close, London EC1R 0AT, United Kingdom
+            - paragraph [ref=f8e218]:
+              - strong [ref=f8e219]: Direct Line
+              - link "+44 20 7946 0821" [ref=f8e220] [cursor=pointer]:
+                - /url: tel:+442079460821
+            - paragraph [ref=f8e221]:
+              - strong [ref=f8e222]: Email Inquiries
+              - link "hello@stagegrid.co" [ref=f8e223] [cursor=pointer]:
+                - /url: mailto:hello@stagegrid.co
+      - generic [ref=f8e224]:
+        - generic [ref=f8e225]: © 2026 Stagegrid Live Production. All rights reserved.
+        - generic [ref=f8e226]:
+          - generic [ref=f8e227]: "LONDON TIME: 12:36:24 GMT"
+          - link "Back to Top" [ref=f8e229] [cursor=pointer]:
+            - /url: "#main-header"
+  - generic [ref=f8e232]:
+    - button "Menu" [ref=f8e233]
+    - button "Inspect" [ref=f8e239]
+    - button "Audit" [ref=f8e243]
+    - button "Settings" [ref=f8e248]

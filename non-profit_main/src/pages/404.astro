@@ -1,0 +1,32 @@
+---
+import Button from "../components/base/Button.astro";
+import Container from "../components/base/Container.astro";
+import Icon from "../components/base/Icon.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Page Not Found | Yayasan Bumi Bersama"
+  description="The requested page could not be found. Return to Yayasan Bumi Bersama home or field programs."
+  noindex={true}
+>
+  <section class="section-wrapper bg-surface-ground">
+    <Container>
+      <div class="mx-auto flex max-w-xl flex-col items-start gap-6 rounded-card border border-border-subtle bg-surface-panel p-8 shadow-(--shadow-l1)">
+        <h1 class="hero-headline font-semibold">Page Not Found</h1>
+        <p class="text-base leading-relaxed text-ink-muted">
+          The page you tried to open may have moved or is no longer available. Explore our active field programs or return to the foundation homepage.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href="/" variant="primary">
+            <span>Return Home</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </Button>
+          <Button href="/programs/" variant="outline">
+            <span>View Field Programs</span>
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Layout>

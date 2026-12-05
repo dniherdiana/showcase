@@ -1,0 +1,48 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "outline" | "dark";
+  magnetic?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  magnetic = variant === "primary" || variant === "secondary",
+  class: className = "",
+} = Astro.props;
+
+const variantClasses = {
+  primary:
+    "bg-cta-primary hover:bg-cta-hover text-white shadow-(--shadow-l1)",
+  secondary:
+    "bg-surface-forest hover:bg-surface-earth text-white shadow-(--shadow-l1)",
+  outline:
+    "border border-border-subtle bg-surface-panel hover:bg-surface-sage text-ink-primary",
+  dark:
+    "border border-white/20 bg-surface-earth hover:bg-surface-forest text-ink-inverse",
+};
+
+const classes = `btn-thunk inline-flex min-h-12 items-center justify-center gap-2 rounded-button px-7 py-3 text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 ${variantClasses[variant]} ${className}`;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      data-motion={magnetic ? "magnetic-cta" : undefined}
+      class={classes}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type="button"
+      data-motion={magnetic ? "magnetic-cta" : undefined}
+      class={classes}
+    >
+      <slot />
+    </button>
+  )
+}

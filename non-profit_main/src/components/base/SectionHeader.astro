@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  inverse?: boolean;
+  split?: boolean;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  align = "left",
+  inverse = false,
+  split = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<div
+  class={`flex flex-col gap-3 ${align === "center" ? "mx-auto max-w-3xl text-center items-center" : "max-w-2xl"} ${className}`}
+>
+  <h2
+    data-motion={split ? "split-headline" : undefined}
+    class={`section-headline font-light ${inverse ? "text-ink-inverse" : "text-ink-primary"}`}
+  >
+    {title}
+  </h2>
+  {
+    description && (
+      <p
+        class={`text-base leading-relaxed max-w-prose ${inverse ? "text-ink-inverse-muted" : "text-ink-muted"}`}
+      >
+        {description}
+      </p>
+    )
+  }
+</div>

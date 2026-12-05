@@ -1,0 +1,200 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "SG STAGEGRID Live Production" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e5]: SG
+        - generic [ref=f3e6]:
+          - generic [ref=f3e7]: STAGEGRID
+          - generic [ref=f3e8]: Live Production
+      - navigation "Primary navigation" [ref=f3e9]:
+        - link "Home" [ref=f3e10] [cursor=pointer]:
+          - /url: /
+        - link "Portfolio" [ref=f3e11] [cursor=pointer]:
+          - /url: /portfolio
+        - link "Services" [ref=f3e12] [cursor=pointer]:
+          - /url: /services
+        - link "About" [ref=f3e13] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f3e14] [cursor=pointer]:
+          - /url: /contact
+      - link "Schedule Meeting" [ref=f3e16] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f3e17]:
+          - generic [ref=f3e18]: Schedule Meeting
+          - generic [aria-hidden] [ref=f3e19]: Schedule Meeting
+  - main [ref=f3e20]:
+    - generic [ref=f3e23]:
+      - generic [ref=f3e24]:
+        - heading "Production Disciplines" [level=1] [ref=f3e25]:
+          - text: Production
+          - generic [ref=f3e26]: Disciplines
+        - paragraph [ref=f3e27]: Stage Engineering · Concerts · Nightlife · Corporate Launches · Premium Events
+        - paragraph [ref=f3e28]: From structural truss calculations and cardioid club sound tuning to late-night show calling and load-out under one production crew.
+      - figure "In-House Rigging & Touring Inventory Load-tested aluminum spans, line-array audio, and high-brightness LED walls" [ref=f3e30]:
+        - img "In-house lighting and truss stage production setup" [ref=f3e32]
+        - generic [ref=f3e33]:
+          - heading "In-House Rigging & Touring Inventory" [level=2] [ref=f3e34]
+          - paragraph [ref=f3e35]: Load-tested aluminum spans, line-array audio, and high-brightness LED walls
+    - generic [ref=f3e38]:
+      - generic [ref=f3e39]:
+        - heading "Select a Discipline" [level=2] [ref=f3e40]
+        - tablist "Event service disciplines" [ref=f3e41]:
+          - tab "Stage Engineering & Rigging Open" [selected] [ref=f3e42]:
+            - generic [ref=f3e43]: Stage Engineering & Rigging
+            - generic [ref=f3e44]: Open
+          - tab "Concerts & Arena Tours Open" [ref=f3e45]:
+            - generic [ref=f3e46]: Concerts & Arena Tours
+            - generic [ref=f3e47]: Open
+          - tab "Nightlife & Club Stages Open" [ref=f3e48]:
+            - generic [ref=f3e49]: Nightlife & Club Stages
+            - generic [ref=f3e50]: Open
+          - tab "Big Corporate Launches Open" [ref=f3e51]:
+            - generic [ref=f3e52]: Big Corporate Launches
+            - generic [ref=f3e53]: Open
+          - tab "Premium Brand Galas Open" [ref=f3e54]:
+            - generic [ref=f3e55]: Premium Brand Galas
+            - generic [ref=f3e56]: Open
+          - tab "Touring AV & Power Open" [ref=f3e57]:
+            - generic [ref=f3e58]: Touring AV & Power
+            - generic [ref=f3e59]: Open
+      - tabpanel "Stage Engineering & Rigging Open" [ref=f3e61]:
+        - img "Production riggers calibrating overhead aluminum stage truss" [ref=f3e63]
+        - generic [ref=f3e64]:
+          - generic [ref=f3e65]:
+            - heading "Stage Engineering & Rigging" [level=3] [ref=f3e66]
+            - paragraph [ref=f3e67]: Ground-Support Towers · Cantilevered Catwalks · Motorized Turntables
+          - paragraph [ref=f3e68]: Structural CAD design and load-certified truss fabrication for venues with strict roof weight caps, waterfront winds, or complex automated reveals.
+          - generic [ref=f3e69]:
+            - heading "Included Scope of Work" [level=4] [ref=f3e70]
+            - list [ref=f3e71]:
+              - listitem [ref=f3e72]: 3D CAD & Structural Load Sign-Off
+              - listitem [ref=f3e73]: Self-Supporting Steel Ground Frames
+              - listitem [ref=f3e74]: Motorized Turntables & Scrim Lifts
+              - listitem [ref=f3e75]: Wind-Rated Outdoor Ballast Towers
+              - listitem [ref=f3e76]: Pre-Wired Rolling Truss Carts
+          - generic [ref=f3e77]:
+            - paragraph [ref=f3e78]: Scope and crew size scale to match your venue capacity and curfew schedule.
+            - link "Discuss Stage Engineering & Rigging" [ref=f3e79] [cursor=pointer]:
+              - /url: /contact?service=staging
+              - generic [ref=f3e80]:
+                - generic [ref=f3e81]: Discuss Stage Engineering & Rigging
+                - generic [aria-hidden] [ref=f3e82]: Discuss Stage Engineering & Rigging
+    - generic [ref=f3e84]:
+      - generic [ref=f3e85]:
+        - heading "In-House Equipment Inventory" [level=2] [ref=f3e86]
+        - paragraph [ref=f3e87]: Owned Audio, Display, Laser Rigging & Backup Power Systems
+      - table [ref=f3e89]:
+        - rowgroup [ref=f3e90]:
+          - row [ref=f3e91]:
+            - columnheader "System" [ref=f3e92]
+            - columnheader "Unit Specification" [ref=f3e93]
+            - columnheader "Rated Capacity" [ref=f3e94]
+            - columnheader "Redundancy" [ref=f3e95]
+        - rowgroup [ref=f3e96]:
+          - row [ref=f3e97]:
+            - cell "Sound System" [ref=f3e98]
+            - cell "Line Array L-Acoustics K1 / K2 & Cardioid Subwoofers" [ref=f3e99]
+            - cell "Up to 50,000 Watts (Indoor & Outdoor)" [ref=f3e100]
+            - cell "Dual Backup Console & Fiber Loops" [ref=f3e101]
+          - row [ref=f3e102]:
+            - cell "Visual Screens" [ref=f3e103]
+            - cell "Touring P2.6 / P3.9 High-Definition LED Wall" [ref=f3e104]
+            - cell "150 sq.m Total Screen Area" [ref=f3e105]
+            - cell "Redundant Novastar Video Processors" [ref=f3e106]
+          - row [ref=f3e107]:
+            - cell "Lighting & Lasers" [ref=f3e108]
+            - cell "380W Beams, Strobe Bars, Pin-Spots & Timecoded Lasers" [ref=f3e109]
+            - cell "120 Moving-Head Units" [ref=f3e110]
+            - cell "MA3 Console Dual-Node Backup" [ref=f3e111]
+          - row [ref=f3e112]:
+            - cell "Power Supply" [ref=f3e113]
+            - cell "Silent Synchronized Diesel Generator Sets" [ref=f3e114]
+            - cell "250 kVA Synchronized Units" [ref=f3e115]
+            - cell "Auto-Transfer Switch Under 0.5 Seconds" [ref=f3e116]
+    - generic [ref=f3e118]:
+      - heading "Need custom stage rigging or multi-city touring production?" [level=2] [ref=f3e119]
+      - link "Request a Technical Proposal" [ref=f3e120] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f3e121]:
+          - generic [ref=f3e122]: Request a Technical Proposal
+          - generic [aria-hidden] [ref=f3e123]: Request a Technical Proposal
+  - contentinfo [ref=f3e124]:
+    - generic [ref=f3e125]:
+      - generic [ref=f3e126]:
+        - generic [ref=f3e127]:
+          - heading "Planning an upcoming show? Let us review the brief." [level=2] [ref=f3e128]
+          - paragraph [ref=f3e129]: Share your target dates, host city, and venue capacity for a written production estimate and rigging walkthrough.
+        - link "Schedule a Consultation" [ref=f3e131] [cursor=pointer]:
+          - /url: /contact
+          - generic [ref=f3e132]:
+            - generic [ref=f3e133]: Schedule a Consultation
+            - generic [aria-hidden] [ref=f3e134]: Schedule a Consultation
+      - generic [ref=f3e135]:
+        - generic [ref=f3e136]:
+          - generic [ref=f3e137]:
+            - generic [ref=f3e138]: SG
+            - generic [ref=f3e139]: STAGEGRID
+          - paragraph [ref=f3e140]: Stagegrid engineers arena concert stages, warehouse nightlife productions, flagship corporate product launches, and private patron galas across Europe, North America, and Asia-Pacific.
+          - paragraph [ref=f3e141]: London · Berlin · New York · Singapore
+        - generic [ref=f3e142]:
+          - heading "Navigation" [level=3] [ref=f3e143]
+          - list [ref=f3e144]:
+            - listitem [ref=f3e145]:
+              - link "Home" [ref=f3e146] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f3e147]:
+              - link "Event Portfolio" [ref=f3e148] [cursor=pointer]:
+                - /url: /portfolio
+            - listitem [ref=f3e149]:
+              - link "Services & Equipment" [ref=f3e150] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f3e151]:
+              - link "About Stagegrid" [ref=f3e152] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f3e153]:
+              - link "Contact & Office" [ref=f3e154] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f3e155]:
+          - heading "Disciplines" [level=3] [ref=f3e156]
+          - list [ref=f3e157]:
+            - listitem [ref=f3e158]:
+              - link "Stage Engineering" [ref=f3e159] [cursor=pointer]:
+                - /url: /services#staging
+            - listitem [ref=f3e160]:
+              - link "Concerts & Tours" [ref=f3e161] [cursor=pointer]:
+                - /url: /services#concert
+            - listitem [ref=f3e162]:
+              - link "Nightlife & Club Stages" [ref=f3e163] [cursor=pointer]:
+                - /url: /services#nightlife
+            - listitem [ref=f3e164]:
+              - link "Corporate Launches" [ref=f3e165] [cursor=pointer]:
+                - /url: /services#corporate
+            - listitem [ref=f3e166]:
+              - link "Premium Brand Galas" [ref=f3e167] [cursor=pointer]:
+                - /url: /services#premium
+        - generic [ref=f3e168]:
+          - heading "London Studio" [level=3] [ref=f3e169]
+          - generic [ref=f3e170]:
+            - paragraph [ref=f3e171]:
+              - strong [ref=f3e172]: Headquarters
+              - text: 27 Clerkenwell Close, London EC1R 0AT, United Kingdom
+            - paragraph [ref=f3e173]:
+              - strong [ref=f3e174]: Direct Line
+              - link "+44 20 7946 0821" [ref=f3e175] [cursor=pointer]:
+                - /url: tel:+442079460821
+            - paragraph [ref=f3e176]:
+              - strong [ref=f3e177]: Email Inquiries
+              - link "hello@stagegrid.co" [ref=f3e178] [cursor=pointer]:
+                - /url: mailto:hello@stagegrid.co
+      - generic [ref=f3e179]:
+        - generic [ref=f3e180]: © 2026 Stagegrid Live Production. All rights reserved.
+        - generic [ref=f3e181]:
+          - generic [ref=f3e182]: "LONDON TIME: 12:35:23 GMT"
+          - link "Back to Top" [ref=f3e184] [cursor=pointer]:
+            - /url: "#main-header"
+  - generic [ref=f3e187]:
+    - button "Menu" [ref=f3e188]
+    - button "Inspect" [ref=f3e194]
+    - button "Audit" [ref=f3e198]
+    - button "Settings" [ref=f3e206]

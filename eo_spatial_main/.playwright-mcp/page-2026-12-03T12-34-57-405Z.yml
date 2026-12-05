@@ -1,0 +1,202 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "SG STAGEGRID Live Production" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e5]: SG
+        - generic [ref=f1e6]:
+          - generic [ref=f1e7]: STAGEGRID
+          - generic [ref=f1e8]: Live Production
+      - navigation "Primary navigation" [ref=f1e9]:
+        - link "Home" [ref=f1e10] [cursor=pointer]:
+          - /url: /
+        - link "Portfolio" [ref=f1e11] [cursor=pointer]:
+          - /url: /portfolio
+        - link "Services" [ref=f1e12] [cursor=pointer]:
+          - /url: /services
+        - link "About" [ref=f1e13] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f1e14] [cursor=pointer]:
+          - /url: /contact
+      - link "Schedule Meeting" [ref=f1e16] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f1e17]:
+          - generic [ref=f1e18]: Schedule Meeting
+          - generic [aria-hidden] [ref=f1e19]: Schedule Meeting
+  - main [ref=f1e20]:
+    - generic [ref=f1e23]:
+      - generic [ref=f1e24]:
+        - heading "The Crew Behind Every Live Cue" [level=1] [ref=f1e25]:
+          - text: The Crew Behind
+          - generic [ref=f1e26]: Every Live Cue
+        - paragraph [ref=f1e27]: Clerkenwell Studio · Touring & Venue Operations Since 2015
+        - paragraph [ref=f1e28]: Stagegrid was built to keep structural stage design, nightclub acoustics, and live show calling inside one accountable team across international venues.
+      - figure "Backstage Show Calling Direct headset comms linking stage cues, lasers, and hospitality" [ref=f1e30]:
+        - img "Stagegrid backstage floor managers coordinating show cues" [ref=f1e32]
+        - generic [ref=f1e33]:
+          - heading "Backstage Show Calling" [level=2] [ref=f1e34]
+          - paragraph [ref=f1e35]: Direct headset comms linking stage cues, lasers, and hospitality
+    - generic [ref=f1e38]:
+      - generic [ref=f1e39]:
+        - heading "Studio Timeline" [level=2] [ref=f1e40]
+        - paragraph [ref=f1e41]: Growing from a four-person stage workshop in Clerkenwell into an international production house trusted across arenas, turbine halls, and flagship keynotes.
+        - generic [ref=f1e42]:
+          - heading "Operating Standard" [level=3] [ref=f1e43]
+          - paragraph [ref=f1e44]: Pair honest structural engineering with redundant in-house gear and calm on-site floor direction so every daytime launch and late-night room runs on cue.
+      - generic [ref=f1e45]:
+        - article [ref=f1e46]:
+          - heading "Workshop Launch in Clerkenwell" [level=3] [ref=f1e48]
+          - paragraph [ref=f1e49]: "2015"
+          - paragraph [ref=f1e50]: Opened as a four-person spatial design workshop building custom DJ booths and modular stages for East London club nights.
+        - article [ref=f1e51]:
+          - heading "Continental Touring Logistics" [level=3] [ref=f1e53]
+          - paragraph [ref=f1e54]: "2018"
+          - paragraph [ref=f1e55]: Added dedicated trucking and rigging crews across Berlin, Amsterdam, and Copenhagen for warehouse music takeovers and trade expos.
+        - article [ref=f1e56]:
+          - heading "4K Broadcast & Enterprise Keynotes" [level=3] [ref=f1e58]
+          - paragraph [ref=f1e59]: "2021"
+          - paragraph [ref=f1e60]: Built an in-house fiber signal routing and multi-camera broadcast desk supporting live corporate hardware reveals.
+        - article [ref=f1e61]:
+          - heading "Arena Touring & Private Salons" [level=3] [ref=f1e63]
+          - paragraph [ref=f1e64]: "2024"
+          - paragraph [ref=f1e65]: Expanded into full arena concert staging and architectural private patron dinners across Europe, North America, and Singapore.
+    - generic [ref=f1e67]:
+      - generic [ref=f1e68]:
+        - heading "Five-Stage Production Process" [level=2] [ref=f1e69]
+        - paragraph [ref=f1e70]: Structured Milestones From Survey To Load-Out
+      - generic [ref=f1e71]:
+        - article [ref=f1e72]:
+          - heading "Brief & Site Survey" [level=3] [ref=f1e73]
+          - paragraph [ref=f1e74]: Phase I
+          - paragraph [ref=f1e75]: Inspect venue weight limits, acoustic curfew ceilings, loading dock clearances, and target budgets.
+        - article [ref=f1e76]:
+          - heading "CAD & 3D Modeling" [level=3] [ref=f1e77]
+          - paragraph [ref=f1e78]: Phase II
+          - paragraph [ref=f1e79]: Draft stage sightlines, lighting plots, VIP sight decks, and crowd egress before fabrication begins.
+        - article [ref=f1e80]:
+          - heading "Pre-Rig & Timecode" [level=3] [ref=f1e81]
+          - paragraph [ref=f1e82]: Phase III
+          - paragraph [ref=f1e83]: Pre-patch fiber racks, align cardioid subs, and program lighting cues in our London pre-viz bay.
+        - article [ref=f1e84]:
+          - heading "Load-In & Show Call" [level=3] [ref=f1e85]
+          - paragraph [ref=f1e86]: Phase IV
+          - paragraph [ref=f1e87]: Floor callers, FOH engineers, and artist liaisons execute every transition minute by minute.
+        - article [ref=f1e88]:
+          - heading "Load-Out & Wrap Film" [level=3] [ref=f1e89]
+          - paragraph [ref=f1e90]: Phase V
+          - paragraph [ref=f1e91]: Clear the venue cleanly on schedule and deliver edited 4K reels and editorial stills within 72 hours.
+    - generic [ref=f1e93]:
+      - generic [ref=f1e94]:
+        - heading "Production Leadership" [level=2] [ref=f1e95]
+        - paragraph [ref=f1e96]: Department Leads Directing Every Build
+      - generic [ref=f1e97]:
+        - article [ref=f1e98]:
+          - generic [ref=f1e99]: OG
+          - generic [ref=f1e100]:
+            - heading "Owen Gallagher" [level=3] [ref=f1e101]
+            - paragraph [ref=f1e102]: Founder & Executive Creative Director
+          - paragraph [ref=f1e103]: Over 12 years directing arena concert staging, festival grounds, and flagship product launch rooms.
+        - article [ref=f1e104]:
+          - generic [ref=f1e105]: HL
+          - generic [ref=f1e106]:
+            - heading "Hannah Lindqvist" [level=3] [ref=f1e107]
+            - paragraph [ref=f1e108]: Head of Production Strategy & Client Operations
+          - paragraph [ref=f1e109]: Leads international venue permitting, municipal noise compliance, VIP protocol, and budget control.
+        - article [ref=f1e110]:
+          - generic [ref=f1e111]: TV
+          - generic [ref=f1e112]:
+            - heading "Tomás Vega" [level=3] [ref=f1e113]
+            - paragraph [ref=f1e114]: Technical & AV Production Director
+          - paragraph [ref=f1e115]: Leads touring audio engineers, club sub-bass specialists, MA3 lighting programmers, and structural riggers.
+        - article [ref=f1e116]:
+          - generic [ref=f1e117]: KT
+          - generic [ref=f1e118]:
+            - heading "Kenji Takahashi" [level=3] [ref=f1e119]
+            - paragraph [ref=f1e120]: Lead Spatial Architect & 3D Designer
+          - paragraph [ref=f1e121]: Designs cantilevered concert catwalks, exhibition pavilions, and architectural patron dinner halls.
+    - generic [ref=f1e123]:
+      - heading "Want to review our team structure for an upcoming production?" [level=2] [ref=f1e124]
+      - link "Book an Intro Call" [ref=f1e125] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f1e126]:
+          - generic [ref=f1e127]: Book an Intro Call
+          - generic [aria-hidden] [ref=f1e128]: Book an Intro Call
+  - contentinfo [ref=f1e129]:
+    - generic [ref=f1e130]:
+      - generic [ref=f1e131]:
+        - generic [ref=f1e132]:
+          - heading "Planning an upcoming show? Let us review the brief." [level=2] [ref=f1e133]
+          - paragraph [ref=f1e134]: Share your target dates, host city, and venue capacity for a written production estimate and rigging walkthrough.
+        - link "Schedule a Consultation" [ref=f1e136] [cursor=pointer]:
+          - /url: /contact
+          - generic [ref=f1e137]:
+            - generic [ref=f1e138]: Schedule a Consultation
+            - generic [aria-hidden] [ref=f1e139]: Schedule a Consultation
+      - generic [ref=f1e140]:
+        - generic [ref=f1e141]:
+          - generic [ref=f1e142]:
+            - generic [ref=f1e143]: SG
+            - generic [ref=f1e144]: STAGEGRID
+          - paragraph [ref=f1e145]: Stagegrid engineers arena concert stages, warehouse nightlife productions, flagship corporate product launches, and private patron galas across Europe, North America, and Asia-Pacific.
+          - paragraph [ref=f1e146]: London · Berlin · New York · Singapore
+        - generic [ref=f1e147]:
+          - heading "Navigation" [level=3] [ref=f1e148]
+          - list [ref=f1e149]:
+            - listitem [ref=f1e150]:
+              - link "Home" [ref=f1e151] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f1e152]:
+              - link "Event Portfolio" [ref=f1e153] [cursor=pointer]:
+                - /url: /portfolio
+            - listitem [ref=f1e154]:
+              - link "Services & Equipment" [ref=f1e155] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f1e156]:
+              - link "About Stagegrid" [ref=f1e157] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f1e158]:
+              - link "Contact & Office" [ref=f1e159] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f1e160]:
+          - heading "Disciplines" [level=3] [ref=f1e161]
+          - list [ref=f1e162]:
+            - listitem [ref=f1e163]:
+              - link "Stage Engineering" [ref=f1e164] [cursor=pointer]:
+                - /url: /services#staging
+            - listitem [ref=f1e165]:
+              - link "Concerts & Tours" [ref=f1e166] [cursor=pointer]:
+                - /url: /services#concert
+            - listitem [ref=f1e167]:
+              - link "Nightlife & Club Stages" [ref=f1e168] [cursor=pointer]:
+                - /url: /services#nightlife
+            - listitem [ref=f1e169]:
+              - link "Corporate Launches" [ref=f1e170] [cursor=pointer]:
+                - /url: /services#corporate
+            - listitem [ref=f1e171]:
+              - link "Premium Brand Galas" [ref=f1e172] [cursor=pointer]:
+                - /url: /services#premium
+        - generic [ref=f1e173]:
+          - heading "London Studio" [level=3] [ref=f1e174]
+          - generic [ref=f1e175]:
+            - paragraph [ref=f1e176]:
+              - strong [ref=f1e177]: Headquarters
+              - text: 27 Clerkenwell Close, London EC1R 0AT, United Kingdom
+            - paragraph [ref=f1e178]:
+              - strong [ref=f1e179]: Direct Line
+              - link "+44 20 7946 0821" [ref=f1e180] [cursor=pointer]:
+                - /url: tel:+442079460821
+            - paragraph [ref=f1e181]:
+              - strong [ref=f1e182]: Email Inquiries
+              - link "hello@stagegrid.co" [ref=f1e183] [cursor=pointer]:
+                - /url: mailto:hello@stagegrid.co
+      - generic [ref=f1e184]:
+        - generic [ref=f1e185]: © 2026 Stagegrid Live Production. All rights reserved.
+        - generic [ref=f1e186]:
+          - generic [ref=f1e187]: "LONDON TIME: 12:34:56 GMT"
+          - link "Back to Top" [ref=f1e189] [cursor=pointer]:
+            - /url: "#main-header"
+  - generic [ref=f1e192]:
+    - button "Menu" [ref=f1e193]
+    - button "Inspect" [ref=f1e199]
+    - button "Audit" [ref=f1e203]
+    - button "Settings" [ref=f1e208]

@@ -1,0 +1,45 @@
+---
+// <!-- exactaDOM DNA Stamp | Theme: Pop-Culture Editorial Maximalism | Primary Hex: oklch(95% 0.01 250) | Typography: Anton / Nunito | Motion: 6 -->
+import { narrativeData } from './HomeNarrative.data.js';
+---
+<section class="py-24 md:py-32 bg-[var(--color-surface-panel)] border-b-[4px] border-[var(--color-border-subtle)] relative overflow-hidden z-0">
+  <!-- Chaotic Background Elements -->
+  <div class="absolute top-10 left-10 text-[var(--color-bg-canvas)] opacity-50 text-[10rem] font-display leading-none -z-10 -rotate-12 select-none">REBEL</div>
+  <div class="absolute bottom-10 right-10 text-[var(--color-brand-accent)] opacity-20 text-[12rem] font-display leading-none -z-10 rotate-6 select-none">MEAT</div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-6 flex flex-col text-left opacity-0" data-reveal>
+        <h2 class="text-5xl md:text-6xl font-display font-black text-[var(--color-border-subtle)] tracking-tight leading-none mb-6 -rotate-1 uppercase">
+          {narrativeData.headline}
+        </h2>
+        <div class="bg-[var(--color-bg-canvas)] border-[3px] border-[var(--color-border-subtle)] shadow-[6px_6px_0px_var(--color-border-subtle)] p-6 mb-8 rotate-1">
+          <p class="text-xl md:text-2xl font-bold text-[var(--color-border-subtle)] mb-4 leading-snug">
+            {narrativeData.subhead}
+          </p>
+          <p class="text-base font-bold text-[var(--color-border-subtle)]/80 leading-relaxed">
+            {narrativeData.body.map(part => part.type === 'highlight' ? <strong class="bg-[var(--color-surface-contrast)] text-[var(--color-surface-panel)] px-1 uppercase">{part.content}</strong> : <Fragment>{part.content}</Fragment>)}
+          </p>
+        </div>
+        
+        <div class="inline-flex flex-col sm:flex-row items-center gap-4 mb-8 bg-[var(--color-brand-accent)] border-[3px] border-[var(--color-border-subtle)] p-4 shadow-[4px_4px_0px_var(--color-border-subtle)] -rotate-1">
+          <div class="bg-[var(--color-border-subtle)] text-[var(--color-surface-panel)] font-display text-xl px-3 py-1 uppercase">{narrativeData.standard.title}</div>
+          <p class="text-sm font-bold text-[var(--color-border-subtle)]">{narrativeData.standard.description}</p>
+        </div>
+        
+        <div class="mt-2">
+          <a href={narrativeData.cta.href} class="btn-thunk inline-flex items-center justify-center font-display text-2xl px-10 py-5 min-h-[48px] tracking-wide">
+            {narrativeData.cta.label}
+          </a>
+        </div>
+      </div>
+      
+      <div class="lg:col-span-6 relative opacity-0" data-reveal>
+        <div class="absolute inset-0 bg-[var(--color-surface-contrast)] border-[3px] border-[var(--color-border-subtle)] translate-x-4 translate-y-4"></div>
+        <div class="relative bg-[var(--color-border-subtle)] border-[3px] border-[var(--color-border-subtle)] overflow-hidden aspect-[4/3] rotate-2 hover:-rotate-1 transition-transform duration-300">
+          <img src={narrativeData.image.src} alt={narrativeData.image.alt} class="w-full h-full object-cover grayscale contrast-125 mix-blend-screen opacity-90 hover:grayscale-0 hover:mix-blend-normal transition-all duration-500" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

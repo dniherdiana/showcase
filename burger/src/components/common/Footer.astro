@@ -1,0 +1,59 @@
+---
+// <!-- exactaDOM DNA Stamp | Theme: Pop-Culture Editorial Maximalism | Primary Hex: oklch(85% 0.18 90) | Typography: Anton / Nunito | Motion: 6 -->
+import { footerData } from './Footer.data.js';
+---
+<footer class="pt-20 pb-16 bg-[var(--color-surface-panel)] border-t-[4px] border-[var(--color-border-subtle)] text-left relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-16 border-b-[3px] border-[var(--color-border-subtle)]">
+      <div class="lg:col-span-2">
+        <span class="text-4xl font-display text-[var(--color-border-subtle)] uppercase tracking-tight block mb-4 leading-none">{footerData.manifesto.title}</span>
+        <p class="text-base text-[var(--color-border-subtle)] font-bold leading-relaxed mb-6">
+          {footerData.manifesto.description}
+        </p>
+        <span class="inline-block bg-[var(--color-surface-contrast)] text-[var(--color-surface-panel)] font-black uppercase px-4 py-2 text-sm border-2 border-[var(--color-border-subtle)] shadow-[4px_4px_0px_var(--color-border-subtle)] rotate-[-2deg]">{footerData.manifesto.tagline}</span>
+      </div>
+
+      {footerData.directories.map(dir => (
+        <div>
+          <h4 class="text-lg font-black text-[var(--color-surface-contrast)] uppercase tracking-wider mb-4 border-b-2 border-[var(--color-border-subtle)] inline-block pb-1">{dir.title}</h4>
+          <ul class="space-y-3 text-sm font-bold text-[var(--color-border-subtle)]">
+            {dir.links.map(link => (
+              <li><a href={link.href} class="hover:text-[var(--color-brand-accent)] hover:underline decoration-2 underline-offset-4 transition-colors uppercase">{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-10 border-b-[3px] border-[var(--color-border-subtle)] text-sm font-bold">
+      <div>
+        <span class="font-black text-[var(--color-brand-accent)] uppercase block mb-2 text-lg">{footerData.hq.title}</span>
+        <p class="text-[var(--color-border-subtle)] mb-1">{footerData.hq.address}</p>
+        <p class="text-[var(--color-border-subtle)] mb-2">{footerData.hq.hours}</p>
+        <p class="bg-[var(--color-bg-canvas)] border-2 border-[var(--color-border-subtle)] inline-block px-3 py-1 font-mono mt-1 text-[var(--color-border-subtle)] shadow-[2px_2px_0px_var(--color-border-subtle)]">{footerData.hq.sla}</p>
+      </div>
+
+      <div>
+        <span class="font-black text-[var(--color-brand-accent)] uppercase block mb-2 text-lg">{footerData.compliance.title}</span>
+        <p class="text-[var(--color-border-subtle)] mb-3">{footerData.compliance.registry}</p>
+        <div class="flex flex-wrap gap-3 mt-2">
+          {footerData.compliance.badges.map(badge => (
+            <span class="px-3 py-1 bg-[var(--color-surface-panel)] border-2 border-[var(--color-border-subtle)] shadow-[3px_3px_0px_var(--color-border-subtle)] text-xs uppercase font-black">{badge}</span>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <span class="font-black text-[var(--color-brand-accent)] uppercase block mb-2 text-lg">{footerData.contact.title}</span>
+        <p class="text-[var(--color-border-subtle)] mb-2 uppercase">Email: <a href={`mailto:${footerData.contact.email}`} class="text-[var(--color-surface-contrast)] hover:underline decoration-2 underline-offset-2">{footerData.contact.email}</a></p>
+        <p class="text-[var(--color-border-subtle)] mb-2 uppercase">WhatsApp: <a href={`https://wa.me/${footerData.contact.whatsapp.replace(/[^0-9]/g, '')}`} class="text-[var(--color-surface-contrast)] hover:underline decoration-2 underline-offset-2">{footerData.contact.whatsapp}</a></p>
+        <p class="text-[var(--color-border-subtle)] uppercase">Brief: <a href={`https://${footerData.contact.brief}`} class="text-[var(--color-surface-contrast)] hover:underline decoration-2 underline-offset-2">{footerData.contact.brief}</a></p>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-black uppercase text-[var(--color-border-subtle)]">
+      <p>{footerData.legal.terms}</p>
+      <p>{footerData.legal.copyright}</p>
+    </div>
+  </div>
+</footer>

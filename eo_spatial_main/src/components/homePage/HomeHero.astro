@@ -1,0 +1,191 @@
+---
+import { Image } from "astro:assets";
+import HeroKineticLines from "../HeroKineticLines.astro";
+import heroStageImg from "../../assets/images/hero-stage.webp";
+import { homeHeroData, proofMetrics } from "./HomeSections.data.js";
+
+const accentBorder: Record<string, string> = {
+  orange: "border-accent-orange text-accent-orange",
+  lime: "border-accent-lime text-accent-lime",
+  main: "border-white/30 text-text-main",
+  cyan: "border-accent-cyan text-accent-cyan",
+  amber: "border-amber-400 text-amber-400",
+};
+---
+
+<!-- Hero Section: Immediate LCP Paint (60% Half-Bleed + Overlapping Translucent Copy) -->
+<section
+  class="relative overflow-x-clip py-12 md:py-16 lg:py-10 lg:min-h-[84svh] flex flex-col lg:flex-row lg:items-center"
+>
+  <!-- Visual Column (60% Right Half-Bleed Stage Frame on Desktop) -->
+  <div
+    class="order-2 lg:order-0 mt-10 lg:mt-0 w-full aspect-16/10 lg:aspect-auto lg:w-3/5 lg:absolute lg:inset-y-0 lg:right-0 overflow-hidden bg-dark-surface group z-0"
+  >
+    <Image
+      src={heroStageImg}
+      alt="Main auditorium stage production lighting rig"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      sizes="(max-width: 1024px) 100vw, 60vw"
+      class="w-full h-full object-cover object-center transition-transform duration-700 ease-reveal group-hover:scale-105"
+    />
+    <!-- Narrow Feathered Left Seam (Lets Stage Lights Show Behind Overlapping Headline) -->
+    <div
+      aria-hidden="true"
+      class="hidden lg:block absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-dark-bg via-dark-bg/45 to-transparent pointer-events-none"
+    >
+    </div>
+    <!-- Subtle Top & Bottom Edge Vignettes -->
+    <div
+      aria-hidden="true"
+      class="hidden lg:block absolute inset-x-0 top-0 h-20 bg-linear-to-b from-dark-bg/55 to-transparent pointer-events-none"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-dark-bg/75 to-transparent pointer-events-none"
+    >
+    </div>
+  </div>
+
+  <!-- Copy Column (Overlaps Left Edge of 60% Half-Bleed Image on Desktop) -->
+  <div
+    class="order-1 lg:order-0 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+  >
+    <div class="lg:max-w-4xl flex flex-col gap-6 lg:pointer-events-none">
+      <h1
+        class="text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold tracking-tight leading-tight uppercase text-balance lg:mix-blend-difference"
+      >
+        <HeroKineticLines
+          topText={homeHeroData.headlineTop}
+          accentText={homeHeroData.headlineAccent}
+          topClass="text-text-main lg:text-text-main/85"
+          accentClass="text-accent-orange lg:text-text-main/90"
+        />
+      </h1>
+
+      <p
+        class="hero-meta-sweep font-mono text-xs uppercase tracking-widest text-accent-lime max-w-xl"
+      >
+        Staging · Concerts · Nightlife · Corporate Launches · Premium Events
+      </p>
+
+      <p
+        class="hero-subcopy-flow text-lg sm:text-xl text-text-main/85 max-w-md leading-relaxed"
+      >
+        {homeHeroData.subheadline}
+      </p>
+
+      <div
+        class="hero-cta-settle flex flex-wrap items-center gap-4 pt-2 lg:pointer-events-auto"
+      >
+        <a
+          href="/contact"
+          class="btn-thunk btn-kinetic min-h-12 px-7 py-3.5 bg-accent-orange text-dark-bg font-mono font-bold text-xs uppercase hover:bg-accent-lime"
+        >
+          <span class="btn-kinetic-track">
+            <span>{homeHeroData.primaryCta}</span>
+            <span aria-hidden="true">{homeHeroData.primaryCta}</span>
+          </span>
+        </a>
+
+        <a
+          href="/portfolio"
+          class="btn-thunk btn-kinetic min-h-12 px-7 py-3.5 border border-dark-border bg-dark-bg/85 text-text-main font-mono font-bold text-xs uppercase hover:border-white/40 hover:text-accent-lime"
+        >
+          <span class="btn-kinetic-track">
+            <span>{homeHeroData.secondaryCta}</span>
+            <span aria-hidden="true">{homeHeroData.secondaryCta}</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Single Proof Metrics Strip (Count-Up on Viewport Entry) -->
+<section id="hero-metrics" class="py-12 mt-10 scroll-mt-24" data-reveal>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-6 tabular-nums">
+      {
+        proofMetrics.map((metric) => {
+          const styleClass = accentBorder[metric.accent] ?? accentBorder.main;
+          return (
+            <div class={`border-l-2 pl-4 ${styleClass.split(" ")[0]}`}>
+              <div
+                class={`metric-counter text-2xl sm:text-4xl font-mono font-bold leading-snug ${styleClass.split(" ")[1]}`}
+                data-start={metric.countStart}
+                data-target={metric.countTarget}
+                data-decimals={metric.countDecimals}
+                data-suffix={metric.countSuffix}
+              >
+                {metric.value}
+              </div>
+              <div class="text-xs font-mono text-text-muted mt-2 uppercase tracking-wider">
+                {metric.label}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const metricsSection = document.getElementById("hero-metrics");
+  const counters = Array.from(
+    document.querySelectorAll<HTMLElement>(".metric-counter"),
+  );
+
+  function runCountUp() {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReduced) return;
+
+    const durationMs = 950;
+
+    counters.forEach((el) => {
+      const startVal = Number(el.dataset.start ?? 0);
+      const targetVal = Number(el.dataset.target ?? 0);
+      const decimals = Number(el.dataset.decimals ?? 0);
+      const suffix = el.dataset.suffix ?? "";
+      const startTime = performance.now();
+
+      function tick(now: number) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = startVal + (targetVal - startVal) * eased;
+        el.textContent = `${decimals > 0 ? current.toFixed(decimals) : Math.round(current)}${suffix}`;
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = `${decimals > 0 ? targetVal.toFixed(decimals) : targetVal}${suffix}`;
+        }
+      }
+
+      requestAnimationFrame(tick);
+    });
+  }
+
+  if (metricsSection && counters.length > 0) {
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            runCountUp();
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.25 },
+      );
+      observer.observe(metricsSection);
+    } else {
+      runCountUp();
+    }
+  }
+</script>

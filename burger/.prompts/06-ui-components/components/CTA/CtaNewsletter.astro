@@ -1,0 +1,19 @@
+---
+// CtaNewsletter: Minimalist subscribe box
+---
+<div class="max-w-xl border border-(--color-border) bg-(--color-surface) p-8 rounded-(--radius-card)">
+  <div class="flex items-center gap-4 mb-4">
+    <div class="w-10 h-10 bg-(--color-surface-dark) text-(--color-background) flex items-center justify-center rounded-(--radius-button)">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+    </div>
+    <h3 class="text-xl font-bold text-(--color-text-primary)">Subscribe to Updates</h3>
+  </div>
+  <p class="text-(--color-text-secondary) mb-6 text-sm">Get the latest design system news and preset releases delivered directly to your inbox.</p>
+  
+  <form class="flex flex-col sm:flex-row gap-3">
+    <input type="email" placeholder="hello@company.com" required class="flex-1 bg-(--color-background) border border-(--color-border) text-(--color-text-primary) px-4 py-3 rounded-(--radius-button) focus:outline-none focus:border-(--color-accent) transition-colors" />
+    <button type="submit" class="px-6 py-3 bg-(--color-surface-dark) text-(--color-background) font-semibold rounded-(--radius-button) hover:bg-(--color-accent) transition-colors">
+      Subscribe
+    </button>
+  </form>
+</div>

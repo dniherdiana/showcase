@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import Button from "../base/Button.astro";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import { mediaLibrary } from "../../utils/media";
+import { homeData } from "./home.data.js";
+---
+
+<section class="relative isolate flex min-h-[84svh] w-full items-end overflow-hidden bg-surface-earth lg:min-h-[88svh]">
+  <Image
+    src={mediaLibrary.hero}
+    alt={homeData.hero.heroImageAlt}
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+    sizes="100vw"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#13241b]/92 via-[#13241b]/52 to-[#13241b]/28"
+  ></div>
+
+  <Container class="relative z-10 w-full pt-32 pb-12 md:pb-16 lg:pb-20">
+    <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="flex flex-col gap-5 lg:col-span-7">
+        <h1 class="hero-headline hero-text-step-1 font-light text-white">
+          {homeData.hero.headlineLead}{" "}
+          <span class="text-accent-amber">
+            {homeData.hero.headlineAccent}
+          </span>{" "}
+          {homeData.hero.headlineTail}
+        </h1>
+        <p class="hero-text-step-2 font-mono text-xs text-white/80">
+          {homeData.hero.fieldNote}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <p class="hero-text-step-2 max-w-prose text-base leading-relaxed text-white/90">
+          {homeData.hero.leadCopy}
+        </p>
+
+        <div class="hero-text-step-3 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <Button href={homeData.hero.primaryCta.href} variant="primary">
+            <span>{homeData.hero.primaryCta.label}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </Button>
+          <Button href={homeData.hero.secondaryCta.href} variant="dark">
+            <span>{homeData.hero.secondaryCta.label}</span>
+          </Button>
+        </div>
+
+        <dl class="hero-text-step-3 grid grid-cols-3 gap-4 pt-2 tabular-nums">
+          {
+            homeData.hero.proofStats.map((stat) => (
+              <div class="flex flex-col gap-0.5">
+                <dt class="text-xs text-white/75">{stat.label}</dt>
+                <dd class="font-display text-xl font-medium text-accent-amber sm:text-2xl">
+                  {stat.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </Container>
+</section>

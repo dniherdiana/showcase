@@ -1,0 +1,184 @@
+---
+import Icon from "../base/Icon.astro";
+import { navLinks, siteMeta } from "../../data/site.js";
+
+const pathname = Astro.url.pathname;
+const isActiveLink = (href: string) => {
+  const cleanHref = href.split("#")[0] || "/";
+  return cleanHref === "/"
+    ? pathname === "/"
+    : pathname.startsWith(cleanHref) && !href.includes("#");
+};
+---
+
+<header
+  class="hidden md:block sticky top-0 z-50 w-full bg-surface-ground/88 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:px-12"
+  >
+    <a href="/" class="flex items-center gap-3 group">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-forest text-accent-amber"
+      >
+        <Icon name="sprout" class="h-4 w-4" />
+      </span>
+      <span class="flex flex-col">
+        <span
+          class="font-display text-base font-medium leading-none tracking-tight text-ink-primary"
+        >
+          {siteMeta.brandName}
+        </span>
+        <span class="mt-1 font-mono text-xs text-ink-muted">
+          {siteMeta.shortSubtitle}
+        </span>
+      </span>
+    </a>
+
+    <nav
+      aria-label="Primary navigation"
+      class="flex items-center gap-1 rounded-button bg-surface-muted/95 p-1.5"
+    >
+      {
+        navLinks.map((link) => {
+          const active = isActiveLink(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              class={`btn-thunk rounded-button px-4 py-1.5 text-xs font-medium ${
+                active
+                  ? "bg-surface-forest text-ink-inverse"
+                  : "text-ink-muted hover:bg-surface-ground hover:text-ink-primary"
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <a
+      href="/donate/"
+      data-motion="magnetic-cta"
+      class="btn-thunk inline-flex min-h-11 items-center gap-2 rounded-button bg-cta-primary px-5 py-2.5 text-xs font-medium text-white hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2"
+    >
+      <span>Donate Now</span>
+      <Icon name="arrow-right" class="h-4 w-4" />
+    </a>
+  </div>
+</header>
+
+<nav
+  id="mobile-nav-container"
+  aria-label="Mobile navigation"
+  class="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-50 flex w-[94vw] max-w-md -translate-x-1/2 flex-col items-center md:hidden"
+>
+  <div
+    id="mobile-menu-expanded"
+    aria-hidden="true"
+    class="hidden absolute bottom-0 inset-x-0 w-full rounded-3xl border border-border-subtle bg-surface-panel/96 p-4 shadow-(--shadow-l2) backdrop-blur-xl transition-opacity duration-200 ease-(--ease-thunk)"
+  >
+    <div
+      class="mb-3 flex items-center justify-between border-b border-border-subtle pb-3"
+    >
+      <div class="flex items-center gap-2.5">
+        <span
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-surface-forest text-accent-amber"
+        >
+          <Icon name="sprout" class="h-4 w-4" />
+        </span>
+        <span class="font-display text-sm font-semibold text-ink-primary">
+          {siteMeta.brandName}
+        </span>
+      </div>
+      <button
+        id="btn-close-menu"
+        type="button"
+        aria-label="Close navigation menu"
+        class="btn-thunk flex min-h-11 min-w-11 items-center justify-center rounded-button border border-border-subtle bg-surface-ground text-ink-primary"
+      >
+        <Icon name="x" class="h-4 w-4" />
+      </button>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-2">
+      {
+        navLinks.map((link) => {
+          const active = isActiveLink(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                class={`flex min-h-11 items-center rounded-xl px-3 text-xs font-semibold ${
+                  active
+                    ? "bg-surface-forest text-ink-inverse"
+                    : "bg-surface-ground text-ink-primary hover:bg-surface-sage"
+                }`}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <a
+      href="/donate/"
+      class="btn-thunk mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-button bg-cta-primary px-4 text-xs font-semibold text-white hover:bg-cta-hover"
+    >
+      <span>Donate (96% Direct Impact)</span>
+      <Icon name="arrow-right" class="h-4 w-4" />
+    </a>
+  </div>
+
+  <button
+    id="btn-open-menu"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu-expanded"
+    class="btn-thunk flex min-h-12 w-[92%] items-center justify-between rounded-button border border-border-subtle bg-surface-panel/96 px-5 shadow-(--shadow-l2) backdrop-blur-xl transition-[transform,opacity] duration-200 ease-(--ease-thunk)"
+  >
+    <span class="flex items-center gap-2.5">
+      <span
+        class="flex h-7 w-7 items-center justify-center rounded-full bg-surface-forest text-accent-amber"
+      >
+        <Icon name="sprout" class="h-3.5 w-3.5" />
+      </span>
+      <span class="font-display text-sm font-semibold text-ink-primary">
+        {siteMeta.brandName}
+      </span>
+    </span>
+    <span
+      class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent"
+    >
+      <span>Menu</span>
+      <Icon name="menu" class="h-4 w-4" />
+    </span>
+  </button>
+</nav>
+
+<script>
+  const openBtn = document.getElementById("btn-open-menu");
+  const closeBtn = document.getElementById("btn-close-menu");
+  const panel = document.getElementById("mobile-menu-expanded");
+
+  const setOpen = (isOpen: boolean) => {
+    if (!openBtn || !panel) return;
+    openBtn.setAttribute("aria-expanded", String(isOpen));
+    panel.setAttribute("aria-hidden", String(!isOpen));
+    panel.classList.toggle("hidden", !isOpen);
+
+    openBtn.classList.toggle("opacity-0", isOpen);
+    openBtn.classList.toggle("pointer-events-none", isOpen);
+  };
+
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+</script>

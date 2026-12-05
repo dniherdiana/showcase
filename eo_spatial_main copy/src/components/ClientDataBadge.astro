@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-1.5 border border-dashed border-amber-400 bg-amber-400/15 px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-amber-300 ${className}`}>
+  <span>[CLIENT DATA NEEDED: {label}]</span>
+</span>

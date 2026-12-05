@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+  inverse?: boolean;
+}
+
+const { class: className = "", inverse = false } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class={`h-px w-full ${inverse ? "bg-white/15" : "bg-border-subtle"} ${className}`}
+/>

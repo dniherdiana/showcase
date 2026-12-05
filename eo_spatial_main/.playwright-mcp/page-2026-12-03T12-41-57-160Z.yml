@@ -1,0 +1,268 @@
+- generic [active] [ref=f36e1]:
+  - banner [ref=f36e2]:
+    - generic [ref=f36e3]:
+      - link "SG STAGEGRID Live Production" [ref=f36e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f36e5]: SG
+        - generic [ref=f36e6]:
+          - generic [ref=f36e7]: STAGEGRID
+          - generic [ref=f36e8]: Live Production
+      - navigation "Primary navigation" [ref=f36e9]:
+        - link "Home" [ref=f36e10] [cursor=pointer]:
+          - /url: /
+        - link "Portfolio" [ref=f36e11] [cursor=pointer]:
+          - /url: /portfolio
+        - link "Services" [ref=f36e12] [cursor=pointer]:
+          - /url: /services
+        - link "About" [ref=f36e13] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=f36e14] [cursor=pointer]:
+          - /url: /contact
+      - link "Schedule Meeting" [ref=f36e16] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=f36e17]:
+          - generic [ref=f36e18]: Schedule Meeting
+          - generic [aria-hidden] [ref=f36e19]: Schedule Meeting
+  - main [ref=f36e20]:
+    - generic [ref=f36e23]:
+      - img "Main auditorium stage production lighting rig" [ref=f36e27]
+      - generic:
+        - heading "Live Stages Built To Hold The Room." [level=1]:
+          - generic: Live Stages Built
+          - generic: To Hold The Room.
+        - paragraph: Staging · Concerts · Nightlife · Corporate Launches · Premium Events
+        - paragraph: Stagegrid builds arena concert rigs, late-night club environments, major corporate product launches, and private patron galas with one in-house creative and technical crew.
+        - generic [ref=f36e28]:
+          - link "Schedule a Meeting" [ref=f36e29] [cursor=pointer]:
+            - /url: /contact
+            - generic [ref=f36e30]:
+              - generic [ref=f36e31]: Schedule a Meeting
+              - generic [aria-hidden] [ref=f36e32]: Schedule a Meeting
+          - link "Explore Portfolio" [ref=f36e33] [cursor=pointer]:
+            - /url: /portfolio
+            - generic [ref=f36e34]:
+              - generic [ref=f36e35]: Explore Portfolio
+              - generic [aria-hidden] [ref=f36e36]: Explore Portfolio
+    - generic [ref=f36e39]:
+      - generic [ref=f36e40]:
+        - generic [ref=f36e41]: "2015"
+        - generic [ref=f36e42]: Founded in London
+      - generic [ref=f36e43]:
+        - generic [ref=f36e44]: 350+
+        - generic [ref=f36e45]: Shows Delivered
+      - generic [ref=f36e46]:
+        - generic [ref=f36e47]: 120+
+        - generic [ref=f36e48]: Global Clients
+      - generic [ref=f36e49]:
+        - generic [ref=f36e50]: 35+
+        - generic [ref=f36e51]: In-House Crew
+      - generic [ref=f36e52]:
+        - generic [ref=f36e53]: 4.9 / 5
+        - generic [ref=f36e54]: Client Rating
+    - generic [ref=f36e57]:
+      - generic [ref=f36e58]:
+        - heading "Signature Live Builds" [level=2] [ref=f36e59]:
+          - text: Signature Live
+          - generic [ref=f36e60]: Builds
+        - paragraph [ref=f36e61]: Arenas · Patron Galas · Keynote Reveals
+        - paragraph [ref=f36e62]: Three recent flagship productions built from raw structural CAD to live show calling across London and San Francisco.
+        - generic [ref=f36e64]:
+          - generic [ref=f36e65]: Active Build
+          - generic [ref=f36e66]: 01 / 03
+        - link "View 6 Full Case Studies" [ref=f36e70] [cursor=pointer]:
+          - /url: /portfolio
+          - generic [ref=f36e71]:
+            - generic [ref=f36e72]: View 6 Full Case Studies
+            - generic [aria-hidden] [ref=f36e73]: View 6 Full Case Studies
+      - generic [ref=f36e74]:
+        - article [ref=f36e75]:
+          - img "Arena concert main stage with cantilevered catwalk and overhead trusses" [ref=f36e77]
+          - generic [ref=f36e78]:
+            - heading "Aether Live Arena Tour" [level=3] [ref=f36e79]
+            - paragraph [ref=f36e80]: Concert & Touring · O2 Arena, London · 18,000 Capacity
+            - paragraph [ref=f36e81]: Engineered a 22-meter cantilevered B-stage catwalk, motorized ceiling pods, and 360-degree line-array sound coverage for a sold-out three-night run.
+            - generic [ref=f36e82]: Under 4-hour arena load-in per city
+        - article [ref=f36e83]:
+          - img "Long architectural dinner setting lit by warm vertical spotlights" [ref=f36e85]
+          - generic [ref=f36e86]:
+            - heading "Solstice Private Art Dinner" [level=3] [ref=f36e87]
+            - paragraph [ref=f36e88]: Premium Patron Gala · Tate Turbine Hall, London · 420 Guests
+            - paragraph [ref=f36e89]: Built a 90-meter monolithic matte-black dining table beneath museum-grade pin-spot optics, paired with concealed acoustic drapes and a live string ensemble.
+            - generic [ref=f36e90]: Precision lux lighting across 420 seats
+        - article [ref=f36e91]:
+          - img "Corporate product reveal stage with focused volumetric light beams" [ref=f36e93]
+          - generic [ref=f36e94]:
+            - heading "Krono AI Hardware Keynote" [level=3] [ref=f36e95]
+            - paragraph [ref=f36e96]: Big Corporate Launch · Pier 48, San Francisco · 3,800 Guests
+            - paragraph [ref=f36e97]: Staged a split-screen automated wall reveal backed by dual redundant 4K broadcast switchers and 24 hands-on press briefing pods.
+            - generic [ref=f36e98]: Zero frame drops across global stream
+    - generic [ref=f36e100]:
+      - generic [ref=f36e101]:
+        - heading "Production Formats" [level=2] [ref=f36e102]
+        - paragraph [ref=f36e103]: Dedicated Crews Across Four Live Environments
+      - generic [ref=f36e104]:
+        - link "Stage Engineering Cantilevered catwalks, ground-support steel towers, and motorized turntables. Explore Scope" [ref=f36e105] [cursor=pointer]:
+          - /url: /services#staging
+          - generic [ref=f36e106]:
+            - heading "Stage Engineering" [level=3] [ref=f36e107]
+            - paragraph [ref=f36e108]: Cantilevered catwalks, ground-support steel towers, and motorized turntables.
+          - generic [ref=f36e109]: Explore Scope
+        - link "Concerts & Tours Arena FOH audio, rolling drum risers, artist advancing, and multi-city freight. Explore Scope" [ref=f36e110] [cursor=pointer]:
+          - /url: /services#concert
+          - generic [ref=f36e111]:
+            - heading "Concerts & Tours" [level=3] [ref=f36e112]
+            - paragraph [ref=f36e113]: Arena FOH audio, rolling drum risers, artist advancing, and multi-city freight.
+          - generic [ref=f36e114]: Explore Scope
+        - link "Nightlife & Club Cardioid club sub-bass arrays, timecoded lasers, VIP decks, and curfew control. Explore Scope" [ref=f36e115] [cursor=pointer]:
+          - /url: /services#nightlife
+          - generic [ref=f36e116]:
+            - heading "Nightlife & Club" [level=3] [ref=f36e117]
+            - paragraph [ref=f36e118]: Cardioid club sub-bass arrays, timecoded lasers, VIP decks, and curfew control.
+          - generic [ref=f36e119]: Explore Scope
+        - link "Corporate & Premium Global hardware keynotes, multi-screen press reveals, and private patron galas. Explore Scope" [ref=f36e120] [cursor=pointer]:
+          - /url: /services#corporate
+          - generic [ref=f36e121]:
+            - heading "Corporate & Premium" [level=3] [ref=f36e122]
+            - paragraph [ref=f36e123]: Global hardware keynotes, multi-screen press reveals, and private patron galas.
+          - generic [ref=f36e124]: Explore Scope
+    - generic [ref=f36e127]:
+      - article [ref=f36e128]:
+        - generic [ref=f36e129]:
+          - heading "Single Production Command" [level=3] [ref=f36e130]
+          - paragraph [ref=f36e131]: Creative directors, structural riggers, and FOH audio engineers operate under one production lead so site decisions never stall between separate subcontractors.
+      - article [ref=f36e132]:
+        - generic [ref=f36e133]:
+          - heading "Included Show Documentation" [level=3] [ref=f36e134]
+          - paragraph [ref=f36e135]: Every touring run, warehouse party, and corporate launch includes 4K multi-camera footage and high-resolution editorial photography ready for press distribution.
+        - link "View Services & Rig Inventory" [ref=f36e137] [cursor=pointer]:
+          - /url: /services
+          - generic [ref=f36e138]:
+            - generic [ref=f36e139]: View Services & Rig Inventory
+            - generic [aria-hidden] [ref=f36e140]: View Services & Rig Inventory
+    - generic [ref=f36e142]:
+      - generic [ref=f36e143]:
+        - generic [ref=f36e144]:
+          - heading "Crew & Technical Precision" [level=2] [ref=f36e145]
+          - paragraph [ref=f36e146]: In-House Audio, Truss Rigging & Show Calling
+        - paragraph [ref=f36e147]: Every live program relies on experienced FOH audio engineers, lighting programmers, and floor callers operating on site.
+      - generic [ref=f36e148]:
+        - figure "Concert FOH Audio Mixing Digital touring consoles and cardioid subwoofer alignment" [ref=f36e149]:
+          - img "Audio engineer operating a digital mixing console during soundcheck" [ref=f36e151]
+          - generic [ref=f36e152]:
+            - heading "Concert FOH Audio Mixing" [level=3] [ref=f36e153]
+            - paragraph [ref=f36e154]: Digital touring consoles and cardioid subwoofer alignment
+        - figure "Overhead Truss Rigging Load-tested aluminum spans and motorized hoist inspection" [ref=f36e155]:
+          - img "Production riggers inspecting overhead aluminum lighting truss" [ref=f36e157]
+          - generic [ref=f36e158]:
+            - heading "Overhead Truss Rigging" [level=3] [ref=f36e159]
+            - paragraph [ref=f36e160]: Load-tested aluminum spans and motorized hoist inspection
+        - figure "Timecoded Laser & Finale Cues Synchronized lighting desks and crowd-flow safety pacing" [ref=f36e161]:
+          - img "Stage perspective looking out over illuminated finale lighting beams" [ref=f36e163]
+          - generic [ref=f36e164]:
+            - heading "Timecoded Laser & Finale Cues" [level=3] [ref=f36e165]
+            - paragraph [ref=f36e166]: Synchronized lighting desks and crowd-flow safety pacing
+    - generic [ref=f36e168]:
+      - generic [ref=f36e169]:
+        - heading "Common Questions" [level=2] [ref=f36e170]
+        - paragraph [ref=f36e171]: Lead Times · International Touring · Billing Terms
+      - generic [ref=f36e172]:
+        - generic [ref=f36e173]:
+          - button "How early should we book for a concert tour, club takeover, or corporate launch?" [expanded] [ref=f36e174]:
+            - generic [aria-hidden] [ref=f36e176]: −
+          - generic [ref=f36e177]: Book 1 to 3 months ahead for arena dates, warehouse shows, or corporate keynotes hosting 500 to 18,000 guests. For fast-turnaround brand afterparties, our London and Berlin crews can mobilize in 2 to 3 weeks.
+        - button "Which regions do Stagegrid crews cover?" [ref=f36e179]:
+          - generic [aria-hidden] [ref=f36e181]: +
+        - button "How are production budgets and payment terms structured?" [ref=f36e183]:
+          - generic [aria-hidden] [ref=f36e185]: +
+    - generic [ref=f36e188]:
+      - heading "Ready to Plan Your Next Live Show?" [level=2] [ref=f36e189]:
+        - text: Ready to Plan Your
+        - generic [ref=f36e190]: Next Live Show?
+      - paragraph [ref=f36e191]: Send your target date, venue city, and estimated capacity for a technical scope and budget range.
+      - generic [ref=f36e192]:
+        - link "Schedule a Meeting" [ref=f36e193] [cursor=pointer]:
+          - /url: /contact
+          - generic [ref=f36e194]:
+            - generic [ref=f36e195]: Schedule a Meeting
+            - generic [aria-hidden] [ref=f36e196]: Schedule a Meeting
+        - link "Call London Studio" [ref=f36e197] [cursor=pointer]:
+          - /url: tel:+442079460821
+  - contentinfo [ref=f36e198]:
+    - generic [ref=f36e199]:
+      - generic [ref=f36e200]:
+        - generic [ref=f36e201]:
+          - heading "Planning an upcoming show? Let us review the brief." [level=2] [ref=f36e202]
+          - paragraph [ref=f36e203]: Share your target dates, host city, and venue capacity for a written production estimate and rigging walkthrough.
+        - link "Schedule a Consultation" [ref=f36e205] [cursor=pointer]:
+          - /url: /contact
+          - generic [ref=f36e206]:
+            - generic [ref=f36e207]: Schedule a Consultation
+            - generic [aria-hidden] [ref=f36e208]: Schedule a Consultation
+      - generic [ref=f36e209]:
+        - generic [ref=f36e210]:
+          - generic [ref=f36e211]:
+            - generic [ref=f36e212]: SG
+            - generic [ref=f36e213]: STAGEGRID
+          - paragraph [ref=f36e214]: Stagegrid engineers arena concert stages, warehouse nightlife productions, flagship corporate product launches, and private patron galas across Europe, North America, and Asia-Pacific.
+          - paragraph [ref=f36e215]: London · Berlin · New York · Singapore
+        - generic [ref=f36e216]:
+          - heading "Navigation" [level=3] [ref=f36e217]
+          - list [ref=f36e218]:
+            - listitem [ref=f36e219]:
+              - link "Home" [ref=f36e220] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f36e221]:
+              - link "Event Portfolio" [ref=f36e222] [cursor=pointer]:
+                - /url: /portfolio
+            - listitem [ref=f36e223]:
+              - link "Services & Equipment" [ref=f36e224] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f36e225]:
+              - link "About Stagegrid" [ref=f36e226] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f36e227]:
+              - link "Contact & Office" [ref=f36e228] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f36e229]:
+          - heading "Disciplines" [level=3] [ref=f36e230]
+          - list [ref=f36e231]:
+            - listitem [ref=f36e232]:
+              - link "Stage Engineering" [ref=f36e233] [cursor=pointer]:
+                - /url: /services#staging
+            - listitem [ref=f36e234]:
+              - link "Concerts & Tours" [ref=f36e235] [cursor=pointer]:
+                - /url: /services#concert
+            - listitem [ref=f36e236]:
+              - link "Nightlife & Club Stages" [ref=f36e237] [cursor=pointer]:
+                - /url: /services#nightlife
+            - listitem [ref=f36e238]:
+              - link "Corporate Launches" [ref=f36e239] [cursor=pointer]:
+                - /url: /services#corporate
+            - listitem [ref=f36e240]:
+              - link "Premium Brand Galas" [ref=f36e241] [cursor=pointer]:
+                - /url: /services#premium
+        - generic [ref=f36e242]:
+          - heading "London Studio" [level=3] [ref=f36e243]
+          - generic [ref=f36e244]:
+            - paragraph [ref=f36e245]:
+              - strong [ref=f36e246]: Headquarters
+              - text: 27 Clerkenwell Close, London EC1R 0AT, United Kingdom
+            - paragraph [ref=f36e247]:
+              - strong [ref=f36e248]: Direct Line
+              - link "+44 20 7946 0821" [ref=f36e249] [cursor=pointer]:
+                - /url: tel:+442079460821
+            - paragraph [ref=f36e250]:
+              - strong [ref=f36e251]: Email Inquiries
+              - link "hello@stagegrid.co" [ref=f36e252] [cursor=pointer]:
+                - /url: mailto:hello@stagegrid.co
+      - generic [ref=f36e253]:
+        - generic [ref=f36e254]: © 2026 Stagegrid Live Production. All rights reserved.
+        - generic [ref=f36e255]:
+          - generic [ref=f36e256]: "LONDON TIME: 12:41:56 GMT"
+          - link "Back to Top" [ref=f36e258] [cursor=pointer]:
+            - /url: "#main-header"
+  - generic [ref=f36e261]:
+    - button "Menu" [ref=f36e262]
+    - button "Inspect" [ref=f36e268]
+    - button "Audit" [ref=f36e272]
+    - button "Settings" [ref=f36e277]

@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import crewAudioImg from "../../assets/images/crew-audio.webp";
+import crewRiggingImg from "../../assets/images/crew-rigging.webp";
+import crewClimaxImg from "../../assets/images/crew-climax.webp";
+import {
+  disciplineCards,
+  studioAdvantages,
+  crewGallery,
+} from "./HomeSections.data.js";
+
+const crewImages = {
+  crewAudio: crewAudioImg,
+  crewRigging: crewRiggingImg,
+  crewClimax: crewClimaxImg,
+} as const;
+
+const borderAccents: Record<string, string> = {
+  orange: "border-l-accent-orange text-accent-orange",
+  lime: "border-l-accent-lime text-accent-lime",
+  cyan: "border-l-accent-cyan text-accent-cyan",
+  main: "border-l-white/40 text-text-main",
+};
+---
+
+<!-- Four Production Formats -->
+<section class="py-20 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 flex flex-col gap-3" data-reveal>
+      <h2
+        class="text-4xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+      >
+        Production Formats
+      </h2>
+      <p class="font-mono text-xs uppercase tracking-widest text-accent-lime">
+        Dedicated Crews Across Four Live Environments
+      </p>
+    </div>
+    <div
+      class="formats-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10"
+      data-motion="formats-grid"
+    >
+      {
+        disciplineCards.map((card) => {
+          const accent = borderAccents[card.accent] ?? borderAccents.main;
+          return (
+            <a
+              href={card.href}
+              data-motion="formats-item"
+              class="formats-grid-item flex flex-col justify-between gap-5 group focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-4"
+            >
+              <div class="flex flex-col gap-3">
+                <h3 class="text-xl font-display font-bold text-text-main group-hover:text-accent-orange transition-colors duration-150">
+                  {card.title}
+                </h3>
+                <p class="text-text-muted text-sm leading-relaxed">
+                  {card.summary}
+                </p>
+              </div>
+              <span
+                class={`font-mono text-xs font-bold uppercase ${accent.split(" ")[1]}`}
+              >
+                Explore Scope
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Two Studio Advantages -->
+<section class="py-20 md:py-24" data-reveal>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        studioAdvantages.map((item) => {
+          const accent = borderAccents[item.accent] ?? borderAccents.orange;
+          return (
+            <article
+              class={`border-l p-8 flex flex-col justify-between gap-6 ${accent.split(" ")[0]}`}
+              data-motion="advantage-card"
+            >
+              <div class="flex flex-col gap-3">
+                <h3
+                  class="text-2xl sm:text-3xl font-display font-bold text-text-main"
+                  data-motion="advantage-quote"
+                >
+                  {item.title}
+                </h3>
+                <p
+                  class="text-text-muted text-base leading-relaxed max-w-prose"
+                  data-motion="advantage-quote"
+                >
+                  {item.description}
+                </p>
+              </div>
+
+              {item.ctaHref && (
+                <div>
+                  <a
+                    href={item.ctaHref}
+                    class="btn-thunk btn-kinetic min-h-11 px-6 py-3 bg-accent-lime text-dark-bg font-mono font-bold text-xs uppercase hover:bg-text-main"
+                  >
+                    <span class="btn-kinetic-track">
+                      <span>{item.ctaLabel}</span>
+                      <span aria-hidden="true">{item.ctaLabel}</span>
+                    </span>
+                  </a>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Behind the Scenes Crew -->
+<section class="py-20 md:py-28 bg-dark-surface" data-reveal>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14"
+    >
+      <div class="flex flex-col gap-3">
+        <h2
+          class="text-4xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+        >
+          Crew & Technical Precision
+        </h2>
+        <p class="font-mono text-xs uppercase tracking-widest text-accent-lime">
+          In-House Audio, Truss Rigging & Show Calling
+        </p>
+      </div>
+      <p class="text-text-muted max-w-md text-base leading-relaxed">
+        Every live program relies on experienced FOH audio engineers, lighting
+        programmers, and floor callers operating on site.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-10 lg:gap-14">
+      {
+        crewGallery.map((item, idx) => {
+          const imgAsset = crewImages[item.imageKey as keyof typeof crewImages];
+          const isReversed = idx % 2 === 1;
+          return (
+            <figure
+              class="grid grid-cols-1 lg:grid-cols-12 group transition-colors duration-300"
+              data-reveal
+              data-motion="crew-card"
+              style={`--reveal-delay: ${idx * 90}ms;`}
+            >
+              <div
+                class={`aspect-16/10 lg:aspect-auto lg:min-h-96 xl:min-h-108 overflow-hidden border-b border-dark-border lg:border-b-0 lg:row-start-1 ${
+                  isReversed
+                    ? "lg:col-start-1 lg:col-span-8 "
+                    : "lg:col-start-5 lg:col-span-8 "
+                }`}
+              >
+                <div
+                  class="w-full h-full will-change-transform"
+                  data-motion="crew-parallax-media"
+                >
+                  <Image
+                    src={imgAsset}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    class="w-full h-full object-cover transition-transform duration-700 ease-reveal group-hover:scale-103"
+                  />
+                </div>
+              </div>
+              <figcaption
+                data-motion="crew-parallax-text"
+                class={`p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 lg:row-start-1 will-change-transform ${
+                  isReversed
+                    ? "lg:col-start-9 lg:col-span-4"
+                    : "lg:col-start-1 lg:col-span-4"
+                }`}
+              >
+                <h3 class="font-display font-bold text-[clamp(1.75rem,2.4vw,2.35rem)] leading-tight tracking-tight text-text-main group-hover:text-accent-orange transition-colors duration-150 text-balance">
+                  {item.title}
+                </h3>
+                <p class="pt-5 border-t border-dark-border text-xs sm:text-sm font-mono text-text-muted leading-relaxed">
+                  <span class="block pl-3 border-l-2 border-dark-border group-hover:border-accent-orange transition-colors duration-200">
+                    {item.subtitle}
+                  </span>
+                </p>
+              </figcaption>
+            </figure>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,159 @@
+---
+import Icon from "../base/Icon.astro";
+import { footerDirectory, navLinks, siteMeta } from "../../data/site.js";
+---
+
+<footer class="bg-surface-earth text-ink-inverse">
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12">
+    <div class="mb-16 flex flex-col items-start justify-between gap-8 bg-surface-forest p-8 lg:flex-row lg:items-center lg:p-12">
+      <div class="flex max-w-2xl flex-col gap-3">
+        <h2
+          data-motion="split-headline"
+          class="section-headline text-2xl font-light text-ink-inverse sm:text-3xl"
+        >
+          {footerDirectory.calloutTitle}
+        </h2>
+        <p
+          data-motion="text-rise"
+          class="text-sm leading-relaxed text-ink-inverse-muted"
+        >
+          {footerDirectory.calloutBody}
+        </p>
+      </div>
+
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <a
+          href={footerDirectory.primaryCta.href}
+          data-motion="magnetic-cta"
+          class="btn-thunk inline-flex min-h-12 items-center justify-center gap-2 rounded-button bg-cta-primary px-6 py-3 text-xs font-medium text-white hover:bg-cta-hover whitespace-nowrap"
+        >
+          <span>{footerDirectory.primaryCta.label}</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href={footerDirectory.secondaryCta.href}
+          class="btn-thunk inline-flex min-h-12 items-center justify-center rounded-button bg-surface-earth px-6 py-3 text-xs font-medium text-ink-inverse hover:bg-white/10 whitespace-nowrap"
+        >
+          {footerDirectory.secondaryCta.label}
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-12 pb-14 md:grid-cols-2 lg:grid-cols-12">
+      <div class="flex flex-col gap-5 lg:col-span-5">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-surface-forest text-accent-amber">
+            <Icon name="sprout" class="h-5 w-5" />
+          </span>
+          <div>
+            <p class="font-display text-lg font-medium leading-none text-ink-inverse">
+              {siteMeta.brandName}
+            </p>
+            <p class="mt-1 font-mono text-xs text-accent-amber">
+              Non-Profit Foundation
+            </p>
+          </div>
+        </div>
+
+        <p class="max-w-sm text-sm leading-relaxed text-ink-inverse-muted">
+          Working with 145 rural village councils across Indonesia on native reforestation, off-grid solar classrooms, and clean mountain water.
+        </p>
+
+        <dl class="grid max-w-sm grid-cols-3 gap-4 pt-2 tabular-nums">
+          {
+            siteMeta.summaryMetrics.map((metric) => (
+              <div>
+                <dt class="text-xs text-ink-inverse-muted">{metric.label}</dt>
+                <dd class="font-display text-lg font-medium text-accent-amber">
+                  {metric.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-inverse">
+          Navigation
+        </h3>
+        <ul class="flex flex-col gap-2.5 text-xs font-medium text-ink-inverse-muted">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="transition-colors hover:text-accent-amber"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-inverse">
+          Accountability
+        </h3>
+        <ul class="flex flex-col gap-2.5 text-xs font-medium text-ink-inverse-muted">
+          {
+            footerDirectory.accountabilityLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="transition-colors hover:text-accent-amber"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="mb-4 font-mono text-xs font-medium uppercase tracking-wider text-ink-inverse">
+          Field Secretariat
+        </h3>
+        <div class="flex flex-col gap-3 text-xs text-ink-inverse-muted">
+          <p class="leading-relaxed">
+            <strong class="block text-ink-inverse">{siteMeta.brandName}</strong>
+            {siteMeta.headquartersNote}
+          </p>
+          <a
+            href={`mailto:${siteMeta.email}`}
+            class="inline-flex items-center gap-2 transition-colors hover:text-accent-amber"
+          >
+            <Icon name="mail" class="h-4 w-4 text-accent-amber" />
+            <span>{siteMeta.email}</span>
+          </a>
+          <a
+            href={siteMeta.phoneHref}
+            class="inline-flex items-center gap-2 transition-colors hover:text-accent-amber"
+          >
+            <Icon name="phone" class="h-4 w-4 text-accent-amber" />
+            <span>{siteMeta.phoneDisplay}</span>
+          </a>
+          <p class="inline-flex items-center gap-2">
+            <Icon name="clock" class="h-4 w-4 text-accent-amber" />
+            <span>{siteMeta.officeHours}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-4 pt-4 text-xs text-ink-inverse-muted md:flex-row md:items-center">
+      <p>{footerDirectory.legalNotice}</p>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="/about/#transparency" class="transition-colors hover:text-ink-inverse">
+          Annual Audit Archive
+        </a>
+        <a href="/donate/#contact" class="transition-colors hover:text-ink-inverse">
+          Governance & Legal Records
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

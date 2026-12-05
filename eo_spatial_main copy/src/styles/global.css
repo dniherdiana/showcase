@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap');
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@source not "../../.prompts";
+@source not "../../GEMINI.md";
+@source not "../../README.md";
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Unbounded', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --color-dark-bg: #07080C;
+  --color-dark-surface: #0E1017;
+  --color-dark-card: #151822;
+  --color-dark-border: #232738;
+
+  --color-accent-orange: #FF4D26;
+  --color-accent-lime: #D4FF00;
+  --color-accent-cyan: #00E5FF;
+
+  --color-text-main: #FAFAFC;
+  --color-text-muted: #9BA3B4;
+
+  --ease-micro: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-orange);
+    color: var(--color-dark-bg);
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  a, button, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Tactile Micro-Interaction Physics */
+.btn-thunk {
+  transition: transform 180ms var(--ease-micro), background-color 200ms var(--ease-micro), border-color 200ms var(--ease-micro), color 200ms var(--ease-micro);
+}
+
+.btn-thunk:active {
+  transform: scale(0.97);
+}
+
+/* Services Discipline Tablist Hover & Tactile Physics */
+.service-tab-btn {
+  transition:
+    padding-inline 500ms var(--ease-reveal),
+    background-color 240ms var(--ease-micro),
+    border-color 240ms var(--ease-micro),
+    color 240ms var(--ease-micro),
+    transform 180ms var(--ease-micro);
+}
+
+.service-tab-btn:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-tab-btn:hover {
+    padding-inline: 2.5rem;
+  }
+
+  .service-tab-btn[aria-selected="false"]:hover {
+    background-color: var(--color-dark-surface);
+    border-left-color: rgb(255 255 255 / 0.45);
+  }
+}
+
+/* Framer-Style Dual-Label Kinetic Roll (Zero JS, GPU-only) */
+.btn-kinetic {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-kinetic-track {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+.btn-kinetic-track > span {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 320ms var(--ease-reveal);
+}
+
+.btn-kinetic-track > span[aria-hidden="true"] {
+  transform: translateY(100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-kinetic:hover .btn-kinetic-track > span:first-child {
+    transform: translateY(-100%);
+  }
+
+  .btn-kinetic:hover .btn-kinetic-track > span[aria-hidden="true"] {
+    transform: translateY(0);
+  }
+}
+
+/* Architectural Surface Strips & Cards (Preserved Colors & Borders) */
+.stage-strip {
+  background-color: var(--color-dark-surface);
+  border: 1px solid var(--color-dark-border);
+  border-left: 3px solid var(--color-accent-orange);
+  transition: transform 340ms var(--ease-reveal), border-color 240ms var(--ease-micro), background-color 240ms var(--ease-micro);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-strip:hover {
+    transform: translate3d(0, -3px, 0);
+    background-color: var(--color-dark-card);
+  }
+}
+
+.framer-card {
+  background-color: var(--color-dark-card);
+  border: 1px solid var(--color-dark-border);
+  transition: transform 340ms var(--ease-reveal), border-color 240ms var(--ease-micro);
+}
+
+.framer-card.is-gsap-animating {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .framer-card:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: var(--color-accent-orange);
+  }
+}
+
+/* Asymmetric Editorial Portfolio Layout (Desktop >= 1024px) */
+@media (min-width: 1024px) {
+  .project-card:not(.hidden)[data-layout="featured"],
+  .project-card:not(.hidden)[data-layout="featured-reverse"] {
+    grid-column: span 12 / span 12;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: stretch;
+  }
+
+  .project-card:not(.hidden)[data-layout="featured"] .project-media-col {
+    grid-column: 1 / span 7;
+    height: 100%;
+    min-height: 25rem;
+  }
+
+  .project-card:not(.hidden)[data-layout="featured"] .project-body-col {
+    grid-column: 8 / span 5;
+    border-top: 1px solid var(--color-dark-border);
+    padding-top: 1.5rem;
+  }
+
+  .project-card:not(.hidden)[data-layout="featured-reverse"] .project-body-col {
+    grid-column: 1 / span 5;
+    grid-row-start: 1;
+    border-top: 1px solid var(--color-dark-border);
+    padding-top: 1.5rem;
+  }
+
+  .project-card:not(.hidden)[data-layout="featured-reverse"] .project-media-col {
+    grid-column: 6 / span 7;
+    grid-row-start: 1;
+    height: 100%;
+    min-height: 25rem;
+  }
+
+  .project-card:not(.hidden)[data-layout="featured"] .project-title,
+  .project-card:not(.hidden)[data-layout="featured-reverse"] .project-title {
+    font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  }
+
+  .project-card:not(.hidden)[data-layout="wide"] {
+    grid-column: span 7 / span 7;
+  }
+
+  .project-card:not(.hidden)[data-layout="tall"] {
+    grid-column: span 5 / span 5;
+    margin-top: 4rem;
+  }
+
+  .project-card:not(.hidden)[data-layout="tall"] .project-media-col {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Native HTML5 Modal Scroll Containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(7 8 12 / 0.85);
+}
+
+/* Scroll-Driven CSS Progress & Media Depth (Zero JS Scroll Listeners) */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes scroll-progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* Below-the-fold IntersectionObserver Reveal with Stagger Support */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 680ms var(--ease-reveal), transform 680ms var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready [data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-orange);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes heroWordRise {
+    from {
+      transform: translate3d(0, 112%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes heroMetaSweep {
+    from {
+      clip-path: inset(0 100% 0 0);
+      transform: translate3d(-16px, 0, 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes heroSubcopyFlow {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translate3d(0, 24px, 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes heroCtaSettle {
+    from {
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hero-word {
+    animation: heroWordRise 720ms var(--ease-reveal) both;
+    animation-delay: calc(var(--w-idx, 0) * 55ms);
+    will-change: transform;
+  }
+
+  .hero-meta-sweep {
+    animation: heroMetaSweep 740ms var(--ease-reveal) both;
+    animation-delay: 220ms;
+    will-change: transform, clip-path;
+  }
+
+  .hero-subcopy-flow {
+    animation: heroSubcopyFlow 780ms var(--ease-reveal) both;
+    animation-delay: 340ms;
+    will-change: transform, clip-path;
+  }
+
+  .hero-cta-settle {
+    animation: heroCtaSettle 660ms var(--ease-reveal) both;
+    animation-delay: 440ms;
+    will-change: transform;
+  }
+
+  html.reveal-ready [data-motion="advantage-quote"]:not([data-motion-done="true"]) {
+    opacity: 0;
+  }
+
+  html.reveal-ready [data-motion="cta-split-title"]:not([data-motion-ready="true"]) {
+    opacity: 0;
+  }
+
+  html.reveal-ready [data-motion="workflow-head"]:not([data-motion-done="true"]),
+  html.reveal-ready [data-motion="leadership-head"]:not([data-motion-done="true"]) {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+    filter: blur(5px);
+  }
+
+  html.reveal-ready [data-motion="workflow-card"]:not([data-motion-done="true"]),
+  html.reveal-ready [data-motion="leadership-media"]:not([data-motion-done="true"]) {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+
+  html.reveal-ready [data-motion="leadership-caption"]:not([data-motion-done="true"]) {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(4px);
+  }
+
+  [data-motion="cta-split-title"][data-motion-ready="true"] {
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    html.reveal-ready [data-motion="closing-cta-box"]:not([data-motion-done="true"]) {
+      transform: scale(0.35);
+      opacity: 0.4;
+      transform-origin: center center;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .leadership-portrait {
+      filter: grayscale(100%);
+    }
+
+    [data-motion="leadership-item"]:hover .leadership-portrait {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-thunk,
+  .service-tab-btn,
+  .btn-kinetic-track > span,
+  .stage-strip,
+  .framer-card,
+  [data-motion],
+  html.reveal-ready [data-reveal] {
+    transition: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+  .hero-word,
+  .hero-meta-sweep,
+  .hero-subcopy-flow,
+  .hero-cta-settle,
+  .scroll-progress-bar {
+    animation: none;
+    transform: none;
+    clip-path: none;
+  }
+}

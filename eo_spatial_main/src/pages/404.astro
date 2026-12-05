@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroKineticLines from '../components/HeroKineticLines.astro';
+---
+
+<Layout
+  title="Page Not Found | Stagegrid Live Production"
+  description="The page you requested could not be found on Stagegrid Live Production."
+>
+  <section class="py-24 md:py-32">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+      <h1 class="text-4xl sm:text-6xl font-display font-bold text-text-main uppercase tracking-tight leading-tight">
+        <HeroKineticLines topText="Page Not Found" />
+      </h1>
+      <p class="hero-meta-sweep font-mono text-sm text-accent-orange uppercase tracking-wider">
+        Error 404 · Route unavailable
+      </p>
+      <p class="hero-subcopy-flow text-text-muted text-lg leading-relaxed max-w-xl">
+        The link may have moved or the URL may be typed incorrectly. Return to the main page or browse our recent event portfolio.
+      </p>
+      <div class="hero-cta-settle flex flex-wrap gap-4 pt-2">
+        <a
+          href="/"
+          class="btn-thunk btn-kinetic min-h-12 px-7 py-3 bg-accent-orange text-dark-bg font-mono font-bold text-sm uppercase hover:bg-accent-lime"
+        >
+          <span class="btn-kinetic-track">
+            <span>Back to Home</span>
+            <span aria-hidden="true">Back to Home</span>
+          </span>
+        </a>
+        <a
+          href="/portfolio"
+          class="btn-thunk min-h-12 px-7 py-3 border border-dark-border text-text-main font-mono font-bold text-sm uppercase inline-flex items-center hover:border-white/40 hover:text-accent-lime"
+        >
+          View Portfolio
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

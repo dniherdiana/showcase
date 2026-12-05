@@ -1,43 +1,164 @@
 ---
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
+import { getImage } from "astro:assets";
+import heroOgSource from "../assets/images/hero-reforestation.jpg";
+import Navbar from "../components/common/Navbar.astro";
+import Footer from "../components/common/Footer.astro";
+import { siteMeta } from "../data/site.js";
+import { safeJsonLd } from "../utils/safeJsonLd";
+import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = "Yayasan Bumi Bersama | Environmental Conservation & Rural Empowerment",
-  description = "Yayasan Bumi Bersama empowers rural communities across 145 partner villages through sustainable forest conservation, indigenous education, and regenerative development since 2012."
+  title = "Yayasan Bumi Bersama | Native Forest Conservation & Rural Livelihoods",
+  description = "Yayasan Bumi Bersama works alongside 145 rural villages on native forest conservation, off-grid solar education, and regenerative livelihoods since 2012.",
+  noindex = false,
 } = Astro.props;
+
+const baseSite = Astro.site ?? new URL(siteMeta.siteUrl);
+const rawPath = Astro.url.pathname;
+const normalizedPath =
+  rawPath === "/" ? "/" : rawPath.endsWith("/") ? rawPath : `${rawPath}/`;
+const canonicalUrl = new URL(normalizedPath, baseSite).toString();
+
+const ogImageAsset = await getImage({
+  src: heroOgSource,
+  width: 1200,
+  format: "webp",
+});
+const ogImageUrl = new URL(ogImageAsset.src, baseSite).toString();
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteMeta.siteUrl}/#organization`,
+      name: siteMeta.brandName,
+      url: `${siteMeta.siteUrl}/`,
+      email: siteMeta.email,
+      telephone: "+6281234567890",
+      foundingDate: "2012",
+      description,
+      logo: ogImageUrl,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteMeta.siteUrl}/#website`,
+      url: `${siteMeta.siteUrl}/`,
+      name: siteMeta.brandName,
+      publisher: { "@id": `${siteMeta.siteUrl}/#organization` },
+      inLanguage: "en",
+    },
+  ],
+};
 ---
 
-<!usr/bin/env html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>" />
+    <meta name="theme-color" content="#f7f6f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    
-    <!-- OpenGraph / Social Meta Tags -->
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    
-    <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:italic@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline type="application/ld+json" set:html={safeJsonLd(organizationSchema)} />
   </head>
-  <body class="bg-paper text-charcoal flex flex-col min-h-screen font-sans selection:bg-forest selection:text-paper">
+  <body class="flex min-h-screen flex-col bg-surface-ground font-sans text-ink-primary antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-button focus:bg-surface-forest focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-inverse"
+    >
+      Skip to main content
+    </a>
+
     <Navbar />
-    <main class="flex-grow">
+
+    <main id="main-content" class="grow overflow-x-clip pb-24 md:pb-0">
       <slot />
     </main>
+
     <Footer />
+
+    <script>
+      const isReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      document.addEventListener("click", (e) => {
+        if ((window as Window & { __lenisActive?: boolean }).__lenisActive) {
+          return;
+        }
+        const targetNode = e.target as HTMLElement | null;
+        const link = targetNode?.closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute("href");
+        if (!hash || hash === "#") return;
+        const section = document.querySelector<HTMLElement>(hash);
+        if (!section) return;
+        e.preventDefault();
+        const top = section.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: isReduced ? "auto" : "smooth",
+        });
+      });
+
+      let gsapLoaded = false;
+      function initDeferredMotion() {
+        if (gsapLoaded || isReduced) return;
+        const events: Array<keyof WindowEventMap> = [
+          "scroll",
+          "mousemove",
+          "touchstart",
+          "wheel",
+          "keydown",
+        ];
+        const load = () => {
+          if (gsapLoaded) return;
+          gsapLoaded = true;
+          events.forEach((evt) => window.removeEventListener(evt, load));
+          window.clearTimeout(fallbackTimer);
+          import("../scripts/GsapMotion").then(({ initGsapMotion }) => {
+            initGsapMotion();
+          });
+        };
+
+        events.forEach((evt) => {
+          window.addEventListener(evt, load, { passive: true, once: true });
+        });
+        const fallbackTimer = window.setTimeout(load, 3500);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initDeferredMotion, {
+          once: true,
+        });
+      } else {
+        initDeferredMotion();
+      }
+    </script>
   </body>
 </html>

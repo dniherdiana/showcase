@@ -1,0 +1,278 @@
+---
+import { Image } from "astro:assets";
+import HeroKineticLines from "../HeroKineticLines.astro";
+import aboutBackstageImg from "../../assets/images/about-backstage.webp";
+import leadOwenImg from "../../assets/images/lead-owen.webp";
+import leadHannahImg from "../../assets/images/lead-hannah.webp";
+import leadTomasImg from "../../assets/images/lead-tomas.webp";
+import leadKenjiImg from "../../assets/images/lead-kenji.webp";
+import {
+  aboutPageData,
+  companyTimeline,
+  workflowSteps,
+  leadershipTeam,
+} from "./About.data.js";
+
+const leadershipImages = {
+  owen: leadOwenImg,
+  hannah: leadHannahImg,
+  tomas: leadTomasImg,
+  kenji: leadKenjiImg,
+} as const;
+
+const stepColors: Record<string, string> = {
+  orange: "border-l-accent-orange text-accent-orange",
+  lime: "border-l-accent-lime text-accent-lime",
+  cyan: "border-l-accent-cyan text-accent-cyan",
+};
+---
+
+<!-- Editorial About Hero -->
+<section
+  class="relative overflow-x-clip py-14 md:py-20 lg:py-28 lg:min-h-[78svh] flex flex-col lg:flex-row lg:items-center"
+>
+  <!-- Right 60% Half-Bleed Backstage Image (No Figcaption) -->
+  <div
+    class="order-2 lg:order-0 mt-10 lg:mt-0 w-full aspect-16/10 lg:aspect-auto lg:w-3/5 lg:absolute lg:inset-y-0 lg:right-0 overflow-hidden bg-dark-surface z-0"
+  >
+    <Image
+      src={aboutBackstageImg}
+      alt="Stagegrid backstage floor managers coordinating show cues"
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      sizes="(max-width: 1024px) 100vw, 60vw"
+      class="w-full h-full object-cover object-center"
+    />
+    <!-- Narrow Feathered Left Seam (Lets Photo Show Directly Behind Overlapping Headline) -->
+    <div
+      aria-hidden="true"
+      class="hidden lg:block absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-dark-bg via-dark-bg/45 to-transparent pointer-events-none"
+    >
+    </div>
+    <!-- Subtle Top & Bottom Edge Vignettes -->
+    <div
+      aria-hidden="true"
+      class="hidden lg:block absolute inset-x-0 top-0 h-20 bg-linear-to-b from-dark-bg/55 to-transparent pointer-events-none"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-dark-bg/75 to-transparent pointer-events-none"
+    >
+    </div>
+  </div>
+
+  <!-- Copy Column (Overlaps Deeply Into Visible 60% Half-Bleed Photo on Desktop) -->
+  <div
+    class="order-1 lg:order-0 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+  >
+    <div class="lg:max-w-4xl flex flex-col gap-5 lg:pointer-events-none">
+      <h1
+        class="text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold tracking-tight leading-tight uppercase text-balance lg:mix-blend-difference"
+      >
+        <HeroKineticLines
+          topText={aboutPageData.heroTitle}
+          accentText={aboutPageData.heroTitleAccent}
+          topClass="text-text-main lg:text-text-main/85"
+          accentClass="text-accent-orange lg:text-text-main/90"
+        />
+      </h1>
+      <p
+        class="hero-meta-sweep font-mono text-xs uppercase tracking-widest text-accent-lime max-w-xl"
+      >
+        {aboutPageData.heroMeta}
+      </p>
+      <p
+        class="hero-subcopy-flow text-text-main/85 text-lg sm:text-xl leading-relaxed max-w-lg"
+      >
+        {aboutPageData.heroSubtitle}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Growth Timeline (Sticky Left + Vertical Ledger Right) -->
+<section class="py-20 md:py-24 bg-dark-surface" data-reveal>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-6">
+        <h2
+          class="text-4xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+        >
+          {aboutPageData.historyTitle}
+        </h2>
+        <p class="text-text-muted text-base leading-relaxed max-w-prose">
+          {aboutPageData.historySummary}
+        </p>
+
+        <div
+          class="p-6 bg-dark-card border border-dark-border border-l-4 border-l-accent-orange flex flex-col gap-2"
+        >
+          <h3
+            class="font-mono font-bold text-accent-orange text-xs uppercase tracking-wider"
+          >
+            {aboutPageData.missionTitle}
+          </h3>
+          <p class="text-text-main text-sm leading-relaxed">
+            {aboutPageData.missionQuote}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="lg:col-span-7 pl-6 sm:pl-8 border-l-2 border-accent-orange/40 flex flex-col gap-12 tabular-nums"
+      >
+        {
+          companyTimeline.map((item, idx) => (
+            <article
+              class="relative flex flex-col gap-2"
+              data-reveal
+              style={`--reveal-delay: ${idx * 60}ms;`}
+            >
+              <span
+                aria-hidden="true"
+                class="absolute -left-8.25 sm:-left-10.25 top-1.5 w-4 h-4 bg-dark-bg border-2 border-accent-orange"
+              />
+              <h3 class="text-2xl sm:text-3xl font-display font-bold text-text-main">
+                {item.title}
+              </h3>
+              <p class="text-sm font-mono text-accent-orange font-bold uppercase">
+                {item.year}
+              </p>
+              <p class="text-text-muted text-base leading-relaxed max-w-prose">
+                {item.desc}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Five-Stage Workflow (Zero Icons) -->
+<section class="py-20 md:py-24" data-motion="workflow-section">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-14 flex flex-col gap-3" data-motion="workflow-head">
+      <h2
+        class="text-4xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+      >
+        Five-Stage Production Process
+      </h2>
+      <p class="font-mono text-xs uppercase tracking-widest text-accent-orange">
+        Structured Milestones From Survey To Load-Out
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      {
+        workflowSteps.map((step) => {
+          const accent = stepColors[step.accent] ?? stepColors.orange;
+          return (
+            <article
+              class={`border-l p-6 flex flex-col gap-3 will-change-transform ${accent.split(" ")[0]}`}
+              data-motion="workflow-card"
+            >
+              <h3 class="font-display font-bold text-text-main text-lg">
+                {step.title}
+              </h3>
+              <p
+                class={`font-mono text-xs uppercase font-bold ${accent.split(" ")[1]}`}
+              >
+                {step.phase}
+              </p>
+              <p class="text-text-muted text-sm leading-relaxed">{step.desc}</p>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Leadership Directory -->
+<section class="py-20 md:py-24 bg-dark" data-motion="leadership-section">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-14 flex flex-col gap-2" data-motion="leadership-head">
+      <h2
+        class="text-4xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+      >
+        Production Leadership
+      </h2>
+      <p class="font-mono text-xs uppercase tracking-widest text-accent-lime">
+        Department Leads Directing Every Build
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+      {
+        leadershipTeam.map((member) => {
+          const portraitImg =
+            leadershipImages[member.imageKey as keyof typeof leadershipImages];
+          return (
+            <figure
+              class="group flex flex-col gap-5"
+              data-motion="leadership-item"
+            >
+              <div class="aspect-3/4 overflow-hidden ">
+                <div
+                  class="w-full h-full will-change-transform"
+                  data-motion="leadership-media"
+                >
+                  <Image
+                    src={portraitImg}
+                    alt={member.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    class="leadership-portrait w-full h-full object-cover object-top transition-[transform,filter] duration-700 ease-reveal"
+                  />
+                </div>
+              </div>
+              <figcaption
+                class="flex flex-col gap-3 pt-4 border-t border-dark-border"
+                data-motion="leadership-caption"
+              >
+                <div class="flex flex-col gap-1">
+                  <h3 class="text-xl font-display font-bold text-text-main group-hover:text-accent-orange transition-colors duration-150">
+                    {member.name}
+                  </h3>
+                  <p class="text-xs font-mono text-accent-lime uppercase tracking-wider">
+                    {member.role}
+                  </p>
+                </div>
+                <p class="text-text-muted text-sm leading-relaxed">
+                  {member.bio}
+                </p>
+              </figcaption>
+            </figure>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA -->
+<section class="py-20 text-center" data-reveal>
+  <div
+    class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-6"
+  >
+    <h2
+      data-motion="cta-split-title"
+      class="text-3xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+    >
+      {aboutPageData.ctaHeading}
+    </h2>
+    <a
+      href="/contact"
+      class="btn-thunk btn-kinetic min-h-12 px-8 py-4 bg-accent-orange text-dark-bg font-mono font-bold text-sm uppercase hover:bg-accent-lime"
+    >
+      <span class="btn-kinetic-track">
+        <span>{aboutPageData.ctaButton}</span>
+        <span aria-hidden="true">{aboutPageData.ctaButton}</span>
+      </span>
+    </a>
+  </div>
+</section>

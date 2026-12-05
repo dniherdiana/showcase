@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://grandsamudraresidence.co.id/sitemap-index.xml

@@ -1,0 +1,55 @@
+---
+// CardPricingUniversal: Standardized pricing table adapting to tokens
+---
+<section class="py-24 bg-(--color-background)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-(--color-text-primary)">Simple, transparent pricing</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      
+      <!-- Basic Plan -->
+      <div class="bg-(--color-surface) border border-(--color-border) rounded-(--radius-card) p-8 flex flex-col">
+        <h3 class="text-xl font-medium text-(--color-text-secondary)">Basic</h3>
+        <div class="mt-4 flex items-baseline text-(--color-text-primary)">
+          <span class="text-4xl font-extrabold tracking-tight">$19</span>
+          <span class="ml-1 text-xl font-medium">/mo</span>
+        </div>
+        <ul class="mt-8 space-y-4 flex-1">
+          <li class="flex items-center text-(--color-text-secondary)">
+            <svg class="w-5 h-5 text-(--color-accent) mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+            Up to 5 Projects
+          </li>
+        </ul>
+        <button class="mt-8 w-full bg-transparent border border-(--color-border) text-(--color-text-primary) py-3 rounded-(--radius-button) font-medium hover:bg-(--color-surface-dark) hover:text-(--color-background) transition">
+          Choose Basic
+        </button>
+      </div>
+
+      <!-- Pro Plan (Highlighted) -->
+      <div class="bg-(--color-surface-dark) rounded-(--radius-card) p-8 flex flex-col transform md:-translate-y-4 shadow-xl border border-(--color-accent) relative">
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+          <span class="bg-(--color-accent) text-(--color-surface) text-xs font-bold uppercase tracking-widest py-1 px-3 rounded-(--radius-pill)">
+            Most Popular
+          </span>
+        </div>
+        <h3 class="text-xl font-medium text-(--color-background)">Professional</h3>
+        <div class="mt-4 flex items-baseline text-(--color-background)">
+          <span class="text-4xl font-extrabold tracking-tight">$49</span>
+          <span class="ml-1 text-xl font-medium opacity-80">/mo</span>
+        </div>
+        <ul class="mt-8 space-y-4 flex-1">
+          <li class="flex items-center text-(--color-background)">
+            <svg class="w-5 h-5 text-(--color-accent) mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+            Unlimited Projects
+          </li>
+        </ul>
+        <button class="mt-8 w-full bg-(--color-accent) text-(--color-surface) py-3 rounded-(--radius-button) font-bold hover:opacity-90 transition">
+          Choose Pro
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>

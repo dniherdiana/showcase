@@ -1,0 +1,22 @@
+---
+// CardTestimonial: Social proof card with avatar
+---
+<div class="bg-(--color-surface-dark) text-(--color-background) p-8 md:p-10 rounded-(--radius-card) flex flex-col justify-between h-full">
+  <!-- Rating Stars -->
+  <div class="flex text-(--color-accent) mb-6">
+    {'★★★★★'.split('').map(star => <span>{star}</span>)}
+  </div>
+  <blockquote class="text-lg md:text-xl font-medium leading-relaxed mb-8 flex-1">
+    "This platform completely transformed our workflow. The token-driven architecture allowed us to scale from 1 to 60 themes in a matter of days."
+  </blockquote>
+  <div class="flex items-center gap-4">
+    <div class="w-12 h-12 bg-(--color-border) rounded-full overflow-hidden">
+      <!-- Avatar Placeholder -->
+      <div class="w-full h-full bg-(--color-accent) opacity-50"></div>
+    </div>
+    <div>
+      <div class="font-bold text-(--color-background)">Sarah Connor</div>
+      <div class="text-sm opacity-70">Director of Design, TechCorp</div>
+    </div>
+  </div>
+</div>

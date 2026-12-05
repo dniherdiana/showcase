@@ -1,0 +1,108 @@
+---
+import { homeFaqs, homeCtaData } from './HomeSections.data.js';
+---
+
+<!-- FAQ Accordion -->
+<section class="py-20 md:py-28" data-reveal>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12 flex flex-col gap-3">
+      <h2 class="text-4xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight">
+        Common Questions
+      </h2>
+      <p class="font-mono text-xs uppercase tracking-widest text-accent-orange">
+        Lead Times · International Touring · Billing Terms
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-4" id="faq-accordion">
+      {homeFaqs.map((faq, idx) => {
+        const borderClass =
+          faq.accent === 'orange'
+            ? 'border-l-accent-orange text-accent-orange'
+            : faq.accent === 'lime'
+              ? 'border-l-accent-lime text-accent-lime'
+              : 'border-l-accent-cyan text-accent-cyan';
+        return (
+          <div class={`bg-dark-surface border border-dark-border border-l-4 ${borderClass.split(' ')[0]}`}>
+            <button
+              type="button"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              class="faq-btn w-full min-h-14 p-6 text-left flex items-center justify-between gap-4 font-display font-bold text-lg sm:text-xl text-text-main focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-[-2px]"
+            >
+              <span>{faq.question}</span>
+              <span class={`faq-icon font-mono text-2xl shrink-0 ${borderClass.split(' ')[1]}`} aria-hidden="true">
+                {idx === 0 ? '−' : '+'}
+              </span>
+            </button>
+            <div class={`faq-content px-6 pb-6 pt-4 text-text-muted text-base leading-relaxed border-t border-dark-border ${idx === 0 ? 'block' : 'hidden'}`}>
+              {faq.answer}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA Band -->
+<section class="py-20 md:py-28 overflow-x-clip" data-reveal>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" data-motion="closing-cta-trigger">
+    <div
+      data-motion="closing-cta-box"
+      class="bg-dark-surface p-8 sm:p-16 border border-accent-orange flex flex-col items-start md:items-center md:text-center gap-6 will-change-transform"
+    >
+      <h2 class="text-4xl sm:text-6xl font-display font-bold text-text-main tracking-tight uppercase leading-tight">
+        {homeCtaData.headingLineOne}
+        <span class="text-accent-orange block">{homeCtaData.headingAccent}</span>
+      </h2>
+
+      <p class="text-text-muted text-base sm:text-lg max-w-xl leading-relaxed">
+        {homeCtaData.subtext}
+      </p>
+
+      <div class="flex flex-wrap items-center md:justify-center gap-4 pt-2">
+        <a
+          href="/contact"
+          class="btn-thunk btn-kinetic min-h-12 px-8 py-4 bg-accent-orange text-dark-bg font-mono font-bold text-sm uppercase hover:bg-accent-lime"
+        >
+          <span class="btn-kinetic-track">
+            <span>{homeCtaData.primaryCta}</span>
+            <span aria-hidden="true">{homeCtaData.primaryCta}</span>
+          </span>
+        </a>
+        <a
+          href="tel:+442079460821"
+          class="btn-thunk min-h-12 px-8 py-4 border border-dark-border text-text-main font-mono font-bold text-sm uppercase hover:border-white/40 hover:text-accent-lime inline-flex items-center"
+        >
+          {homeCtaData.secondaryCta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqBtns = document.querySelectorAll<HTMLButtonElement>('.faq-btn');
+  faqBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const content = btn.nextElementSibling as HTMLElement | null;
+      const icon = btn.querySelector('.faq-icon');
+      if (!content || !icon) return;
+
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      faqBtns.forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        const c = b.nextElementSibling;
+        const i = b.querySelector('.faq-icon');
+        if (c) c.classList.add('hidden');
+        if (i) i.textContent = '+';
+      });
+
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        content.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    });
+  });
+</script>

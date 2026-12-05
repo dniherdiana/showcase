@@ -1,0 +1,215 @@
+---
+import { getImage, Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import BeforeAfterSlider from "../islands/BeforeAfterSlider.svelte";
+import { mediaLibrary, type MediaKey } from "../../utils/media";
+import { homeData } from "./home.data.js";
+
+const beforeSliderOpt = await getImage({
+  src: mediaLibrary.eroded,
+  width: 960,
+  format: "webp",
+});
+const afterSliderOpt = await getImage({
+  src: mediaLibrary.canopy,
+  width: 960,
+  format: "webp",
+});
+
+const cardImageKeys: MediaKey[] = ["ridgeNursery", "solar", "farming", "water"];
+---
+
+<section class="bg-surface-ground py-24 md:py-36">
+  <Container>
+    <div class="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+      <h2
+        data-motion="split-headline"
+        class="font-display text-3xl font-light leading-snug tracking-tight text-ink-primary sm:text-4xl md:text-5xl text-balance"
+      >
+        {homeData.metricsBand.title}
+      </h2>
+      <p
+        data-motion="text-rise"
+        class="max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg"
+      >
+        {homeData.metricsBand.description}
+      </p>
+
+      <div
+        data-motion="chapter-group"
+        class="mt-8 grid w-full grid-cols-2 gap-8 pt-6 text-left md:grid-cols-4"
+      >
+        {
+          homeData.metricsBand.items.map((item) => (
+            <div data-motion-item class="flex flex-col gap-1.5 tabular-nums">
+              <span
+                data-motion="count-up"
+                data-target={item.value}
+                class="font-display text-3xl font-light text-ink-primary sm:text-4xl"
+              >
+                {item.value}
+              </span>
+              <span class="font-mono text-xs font-medium uppercase tracking-wider text-brand-accent">
+                {item.label}
+              </span>
+              <p class="text-xs leading-relaxed text-ink-muted">
+                {item.note}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section class="bg-surface-ground pb-24 md:pb-32">
+  <Container>
+    <div class="flex flex-col gap-12">
+      <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <SectionHeader
+            title={homeData.featuredPrograms.title}
+            description={homeData.featuredPrograms.description}
+          />
+        </div>
+        <div class="flex lg:col-span-7 lg:justify-end">
+          <a
+            href={homeData.featuredPrograms.ctaHref}
+            data-motion="magnetic-cta"
+            class="btn-thunk inline-flex min-h-11 items-center gap-2 rounded-button bg-surface-muted px-5 py-2.5 text-xs font-medium text-ink-primary hover:bg-surface-forest hover:text-ink-inverse"
+          >
+            <span>{homeData.featuredPrograms.ctaLabel}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div
+        data-motion="chapter-group"
+        class="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2"
+      >
+        {
+          homeData.featuredPrograms.cards.map((card, idx) => {
+            const imgAsset = mediaLibrary[cardImageKeys[idx % cardImageKeys.length]];
+            return (
+              <article data-motion-item class="group flex flex-col gap-5">
+                <a
+                  href={card.href}
+                  data-motion="image-parallax"
+                  class="block aspect-4/3 overflow-hidden bg-surface-muted"
+                >
+                  <div data-motion-media class="h-full w-full">
+                    <Image
+                      src={imgAsset}
+                      alt={card.title}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 768px) 100vw, 48vw"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                </a>
+
+                <div class="flex flex-col gap-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-muted tabular-nums">
+                    <span class="text-brand-accent">{card.category}</span>
+                    <span>{card.metric}</span>
+                  </div>
+
+                  <h3
+                    data-motion="split-headline"
+                    class="font-display text-2xl font-light leading-snug text-ink-primary sm:text-3xl"
+                  >
+                    <a href={card.href} class="hover:text-brand-accent transition-colors">
+                      {card.title}
+                    </a>
+                  </h3>
+
+                  <p
+                    data-motion="text-rise"
+                    class="max-w-prose text-sm leading-relaxed text-ink-muted"
+                  >
+                    {card.description}
+                  </p>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-medium tabular-nums">
+                    <span class="text-ink-muted">{card.footerStat}</span>
+                    <a
+                      href={card.href}
+                      class="inline-flex min-h-11 items-center gap-1.5 text-cta-primary hover:underline"
+                    >
+                      <span>Explore Program</span>
+                      <Icon name="arrow-right" class="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section class="bg-surface-muted py-24 md:py-32">
+  <Container>
+    <div class="flex flex-col gap-16">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+        <div class="flex flex-col gap-2 lg:col-span-4">
+          <h2
+            data-motion="split-headline"
+            class="section-headline font-light text-ink-primary"
+          >
+            {homeData.restorationCase.title}
+          </h2>
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">
+            {homeData.restorationCase.location}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 lg:col-start-6">
+          <p
+            data-motion="text-rise"
+            class="max-w-2xl font-display text-xl font-light leading-relaxed text-ink-primary sm:text-2xl"
+          >
+            {homeData.restorationCase.description}
+          </p>
+        </div>
+      </div>
+
+      <div class="w-full overflow-hidden">
+        <BeforeAfterSlider
+          client:visible
+          beforeSrc={beforeSliderOpt.src}
+          afterSrc={afterSliderOpt.src}
+          beforeTitle={homeData.restorationCase.beforeTitle}
+          afterTitle={homeData.restorationCase.afterTitle}
+          location={homeData.restorationCase.location}
+        />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section class="bg-surface-ground py-16 md:py-24">
+  <Container>
+    <div class="flex flex-col items-center gap-6 text-center">
+      <h2 class="font-mono text-xs font-medium uppercase tracking-wider text-ink-muted">
+        {homeData.partners.heading}
+      </h2>
+      <ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+        {
+          homeData.partners.names.map((name) => (
+            <li class="font-display text-base font-light text-ink-primary">
+              {name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>

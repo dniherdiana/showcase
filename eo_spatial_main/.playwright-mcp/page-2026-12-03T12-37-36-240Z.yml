@@ -1,0 +1,207 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - link "SG STAGEGRID" [ref=f13e3] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f13e4]: SG
+      - generic [ref=f13e5]: STAGEGRID
+    - link "Book Call" [ref=f13e6] [cursor=pointer]:
+      - /url: /contact
+  - navigation "Mobile navigation" [ref=f13e7]:
+    - generic [aria-hidden]:
+      - generic:
+        - generic: Stagegrid Live
+        - button: Close
+      - list:
+        - listitem:
+          - link:
+            - /url: /
+            - generic: Home
+        - listitem:
+          - link:
+            - /url: /portfolio
+            - generic: Portfolio
+        - listitem:
+          - link:
+            - /url: /services
+            - generic: Services
+        - listitem:
+          - link:
+            - /url: /about
+            - generic: About
+        - listitem:
+          - link:
+            - /url: /contact
+            - generic: Contact
+    - button "Stagegrid · Navigation Menu" [ref=f13e8]:
+      - generic [ref=f13e9]: Stagegrid · Navigation
+      - generic [ref=f13e10]: Menu
+  - main [ref=f13e11]:
+    - generic [ref=f13e14]:
+      - generic [ref=f13e15]:
+        - heading "Schedule a Planning Consultation" [level=1] [ref=f13e16]:
+          - text: Schedule a Planning
+          - generic [ref=f13e17]: Consultation
+        - paragraph [ref=f13e18]: London HQ · Berlin · New York · Singapore
+        - paragraph [ref=f13e19]: Share your target show dates, host city, and estimated venue capacity so our producers can prepare a practical scope and budget range.
+      - generic [ref=f13e21]:
+        - paragraph [ref=f13e22]: Producer Availability
+        - paragraph [ref=f13e23]: Inquiries received during studio hours (Monday to Friday, 09:00 to 18:00 GMT) receive a reply within 30 minutes.
+    - generic [ref=f13e26]:
+      - generic [ref=f13e28]:
+        - generic [ref=f13e29]:
+          - heading "Event Brief Details" [level=2] [ref=f13e30]
+          - paragraph [ref=f13e31]: Consultation & Estimate Builder
+        - generic [ref=f13e32]:
+          - generic [ref=f13e33]:
+            - generic [ref=f13e34]:
+              - generic [ref=f13e35]: Full Name *
+              - textbox "Full Name *" [ref=f13e36]:
+                - /placeholder: e.g. Claire Bennett
+            - generic [ref=f13e37]:
+              - generic [ref=f13e38]: Company or Promoter
+              - textbox "Company or Promoter" [ref=f13e39]:
+                - /placeholder: e.g. Northbridge Group
+          - generic [ref=f13e40]:
+            - generic [ref=f13e41]:
+              - generic [ref=f13e42]: Work Email *
+              - textbox "Work Email *" [ref=f13e43]:
+                - /placeholder: name@company.com
+            - generic [ref=f13e44]:
+              - generic [ref=f13e45]: Direct Phone *
+              - textbox "Direct Phone *" [ref=f13e46]:
+                - /placeholder: +44 20 7946 0000
+          - generic [ref=f13e47]:
+            - generic [ref=f13e48]:
+              - generic [ref=f13e49]: Event Type *
+              - combobox "Event Type *" [ref=f13e50]:
+                - option "Select an event type" [disabled] [selected]
+                - option "Stage Engineering & Rigging"
+                - option "Concert & Arena Tour"
+                - option "Nightlife & Warehouse Show"
+                - option "Big Corporate Launch / Keynote"
+                - option "Premium Brand Event / Patron Gala"
+                - option "Touring AV & Power Only"
+            - generic [ref=f13e51]:
+              - generic [ref=f13e52]: Target Event Date
+              - textbox "Target Event Date" [ref=f13e53]
+          - generic [ref=f13e54]:
+            - generic [ref=f13e55]: Event Scope & Questions *
+            - textbox "Event Scope & Questions *" [ref=f13e56]:
+              - /placeholder: Include expected guest count, host city, curfew hours, and stage or audio requirements.
+          - group "Preferred Call Window (GMT)" [ref=f13e57]:
+            - generic [ref=f13e59]:
+              - button "09:00 GMT" [ref=f13e60]
+              - button "11:00 GMT" [ref=f13e61]
+              - button "14:00 GMT" [pressed] [ref=f13e62]
+              - button "16:00 GMT" [ref=f13e63]
+          - button "Prepare Consultation Request" [ref=f13e64]:
+            - generic [ref=f13e65]:
+              - generic [ref=f13e66]: Prepare Consultation Request
+              - generic [aria-hidden] [ref=f13e67]: Prepare Consultation Request
+      - generic [ref=f13e68]:
+        - link "Direct Studio Phone +44 20 7946 0821 For urgent venue checks and touring holds" [ref=f13e69] [cursor=pointer]:
+          - /url: tel:+442079460821
+          - generic [ref=f13e70]: Direct Studio Phone
+          - generic [ref=f13e71]: +44 20 7946 0821
+          - generic [ref=f13e72]: For urgent venue checks and touring holds
+        - link "Official Email hello@stagegrid.co For RFP documents, CAD plots, and tender briefs" [ref=f13e73] [cursor=pointer]:
+          - /url: mailto:hello@stagegrid.co
+          - generic [ref=f13e74]: Official Email
+          - generic [ref=f13e75]: hello@stagegrid.co
+          - generic [ref=f13e76]: For RFP documents, CAD plots, and tender briefs
+        - generic [ref=f13e77]:
+          - heading "Stagegrid London Studio" [level=3] [ref=f13e78]
+          - generic [ref=f13e79]:
+            - generic [ref=f13e80]:
+              - strong [ref=f13e81]: Address
+              - text: 27 Clerkenwell Close, London EC1R 0AT, United Kingdom
+            - generic [ref=f13e82]:
+              - strong [ref=f13e83]: Studio Hours
+              - text: Monday to Friday, 09:00 to 18:00 GMT
+        - figure "Clerkenwell, London 27 Clerkenwell Close, EC1R Open Map" [ref=f13e84]:
+          - img "Clerkenwell architectural skyline in London" [ref=f13e86]
+          - generic [ref=f13e87]:
+            - generic [ref=f13e88]:
+              - text: Clerkenwell, London
+              - paragraph [ref=f13e89]: 27 Clerkenwell Close, EC1R
+            - link "Open Map" [ref=f13e90] [cursor=pointer]:
+              - /url: https://maps.google.com/?q=Clerkenwell+London+EC1R+0AT
+  - contentinfo [ref=f13e91]:
+    - generic [ref=f13e92]:
+      - generic [ref=f13e93]:
+        - generic [ref=f13e94]:
+          - heading "Planning an upcoming show? Let us review the brief." [level=2] [ref=f13e95]
+          - paragraph [ref=f13e96]: Share your target dates, host city, and venue capacity for a written production estimate and rigging walkthrough.
+        - link "Schedule a Consultation" [ref=f13e98] [cursor=pointer]:
+          - /url: /contact
+          - generic [ref=f13e99]:
+            - generic [ref=f13e100]: Schedule a Consultation
+            - generic [aria-hidden] [ref=f13e101]: Schedule a Consultation
+      - generic [ref=f13e102]:
+        - generic [ref=f13e103]:
+          - generic [ref=f13e104]:
+            - generic [ref=f13e105]: SG
+            - generic [ref=f13e106]: STAGEGRID
+          - paragraph [ref=f13e107]: Stagegrid engineers arena concert stages, warehouse nightlife productions, flagship corporate product launches, and private patron galas across Europe, North America, and Asia-Pacific.
+          - paragraph [ref=f13e108]: London · Berlin · New York · Singapore
+        - generic [ref=f13e109]:
+          - heading "Navigation" [level=3] [ref=f13e110]
+          - list [ref=f13e111]:
+            - listitem [ref=f13e112]:
+              - link "Home" [ref=f13e113] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f13e114]:
+              - link "Event Portfolio" [ref=f13e115] [cursor=pointer]:
+                - /url: /portfolio
+            - listitem [ref=f13e116]:
+              - link "Services & Equipment" [ref=f13e117] [cursor=pointer]:
+                - /url: /services
+            - listitem [ref=f13e118]:
+              - link "About Stagegrid" [ref=f13e119] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=f13e120]:
+              - link "Contact & Office" [ref=f13e121] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=f13e122]:
+          - heading "Disciplines" [level=3] [ref=f13e123]
+          - list [ref=f13e124]:
+            - listitem [ref=f13e125]:
+              - link "Stage Engineering" [ref=f13e126] [cursor=pointer]:
+                - /url: /services#staging
+            - listitem [ref=f13e127]:
+              - link "Concerts & Tours" [ref=f13e128] [cursor=pointer]:
+                - /url: /services#concert
+            - listitem [ref=f13e129]:
+              - link "Nightlife & Club Stages" [ref=f13e130] [cursor=pointer]:
+                - /url: /services#nightlife
+            - listitem [ref=f13e131]:
+              - link "Corporate Launches" [ref=f13e132] [cursor=pointer]:
+                - /url: /services#corporate
+            - listitem [ref=f13e133]:
+              - link "Premium Brand Galas" [ref=f13e134] [cursor=pointer]:
+                - /url: /services#premium
+        - generic [ref=f13e135]:
+          - heading "London Studio" [level=3] [ref=f13e136]
+          - generic [ref=f13e137]:
+            - paragraph [ref=f13e138]:
+              - strong [ref=f13e139]: Headquarters
+              - text: 27 Clerkenwell Close, London EC1R 0AT, United Kingdom
+            - paragraph [ref=f13e140]:
+              - strong [ref=f13e141]: Direct Line
+              - link "+44 20 7946 0821" [ref=f13e142] [cursor=pointer]:
+                - /url: tel:+442079460821
+            - paragraph [ref=f13e143]:
+              - strong [ref=f13e144]: Email Inquiries
+              - link "hello@stagegrid.co" [ref=f13e145] [cursor=pointer]:
+                - /url: mailto:hello@stagegrid.co
+      - generic [ref=f13e146]:
+        - generic [ref=f13e147]: © 2026 Stagegrid Live Production. All rights reserved.
+        - generic [ref=f13e148]:
+          - generic [ref=f13e149]: "LONDON TIME: 12:37:35 GMT"
+          - link "Back to Top" [ref=f13e151] [cursor=pointer]:
+            - /url: "#main-header"
+  - generic [ref=f13e154]:
+    - button "Menu" [ref=f13e155]
+    - button "Inspect" [ref=f13e161]
+    - button "Audit" [ref=f13e165]
+    - button "Settings" [ref=f13e170]

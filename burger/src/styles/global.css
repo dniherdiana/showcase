@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  /* Preset 44 Pop-Culture Maximalism Colors */
+  --color-bg-canvas: oklch(85% 0.18 90); /* Mustard Yellow */
+  --color-surface-panel: oklch(95% 0.01 250); /* Pure White */
+  --color-surface-contrast: oklch(70% 0.25 330); /* Hot Magenta */
+  --color-brand-accent: oklch(75% 0.18 200); /* Electric Cyan */
+  --color-border-subtle: oklch(15% 0.05 250); /* Deep Black / Ink */
+  
+  /* Text */
+  --color-text-primary: oklch(15% 0.05 250);
+  --color-text-inverted: oklch(95% 0.01 250);
+
+  /* Radius */
+  --radius-hero: 0px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Animation (L1/L2) */
+  --animate-reveal: reveal 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+:root {
+  /* Transitions.dev Micro-Interaction Standards */
+  --t-duration-fast: 150ms;
+  --t-duration-base: 300ms;
+  --t-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes reveal {
+  0% { opacity: 0; transform: translateY(40px) rotate(-2deg) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@layer utilities {
+  .border-brutal {
+    border: 3px solid var(--color-border-subtle);
+  }
+  
+  .shadow-brutal {
+    box-shadow: 6px 6px 0px var(--color-border-subtle);
+  }
+  
+  .shadow-brutal-hover {
+    box-shadow: 8px 8px 0px var(--color-border-subtle);
+  }
+  
+  .shadow-brutal-active {
+    box-shadow: 2px 2px 0px var(--color-border-subtle);
+  }
+
+  .btn-thunk {
+    background-color: var(--color-surface-contrast);
+    color: var(--color-text-inverted);
+    border-radius: var(--radius-pill);
+    border: 3px solid var(--color-border-subtle);
+    box-shadow: 6px 6px 0px var(--color-border-subtle);
+    text-transform: uppercase;
+    transition: transform var(--t-duration-fast) var(--t-ease-spring),
+                box-shadow var(--t-duration-fast) var(--t-ease-spring),
+                background-color var(--t-duration-fast) ease;
+  }
+  
+  .btn-thunk-secondary {
+    background-color: var(--color-brand-accent);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-pill);
+    border: 3px solid var(--color-border-subtle);
+    box-shadow: 6px 6px 0px var(--color-border-subtle);
+    text-transform: uppercase;
+    transition: transform var(--t-duration-fast) var(--t-ease-spring),
+                box-shadow var(--t-duration-fast) var(--t-ease-spring),
+                background-color var(--t-duration-fast) ease;
+  }
+
+  .card-thunk {
+    background-color: var(--color-surface-panel);
+    border: 3px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow: 8px 8px 0px var(--color-border-subtle);
+    transition: transform var(--t-duration-base) var(--t-ease-spring),
+                box-shadow var(--t-duration-base) var(--t-ease-spring);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-thunk:hover {
+      transform: translate(-2px, -2px) rotate(-1deg);
+      box-shadow: 8px 8px 0px var(--color-border-subtle);
+      background-color: oklch(65% 0.25 330);
+    }
+    .btn-thunk:active {
+      transform: translate(4px, 4px) rotate(1deg);
+      box-shadow: 2px 2px 0px var(--color-border-subtle);
+    }
+
+    .btn-thunk-secondary:hover {
+      transform: translate(-2px, -2px) rotate(-1deg);
+      box-shadow: 8px 8px 0px var(--color-border-subtle);
+      background-color: oklch(70% 0.18 200);
+    }
+    .btn-thunk-secondary:active {
+      transform: translate(4px, 4px) rotate(1deg);
+      box-shadow: 2px 2px 0px var(--color-border-subtle);
+    }
+
+    .card-thunk:hover {
+      transform: translate(-4px, -4px) rotate(-1deg);
+      box-shadow: 12px 12px 0px var(--color-border-subtle);
+    }
+  }
+}
+
+body {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}

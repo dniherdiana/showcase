@@ -1,0 +1,27 @@
+---
+// NavbarGlass: Sticky top navigation with backdrop blur
+---
+<nav class="fixed top-0 w-full z-50 bg-(--color-background)/80 backdrop-blur-md border-b border-(--color-border)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center">
+        <span class="text-xl font-black text-(--color-text-primary) tracking-tighter">EXACTA.</span>
+      </div>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8">
+        <a href="#" class="text-(--color-text-secondary) hover:text-(--color-accent) font-medium text-sm transition">Features</a>
+        <a href="#" class="text-(--color-text-secondary) hover:text-(--color-accent) font-medium text-sm transition">Pricing</a>
+        <a href="#" class="text-(--color-text-secondary) hover:text-(--color-accent) font-medium text-sm transition">About</a>
+      </div>
+
+      <!-- Action -->
+      <div class="hidden md:flex items-center">
+        <a href="#" class="px-4 py-2 bg-(--color-surface-dark) text-(--color-background) rounded-(--radius-pill) text-sm font-semibold hover:bg-(--color-accent) transition">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

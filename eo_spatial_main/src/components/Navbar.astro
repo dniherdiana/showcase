@@ -4,48 +4,45 @@ const pathname = new URL(Astro.request.url).pathname;
 const navItems = [
   { name: 'Home', href: '/' },
   { name: 'Portfolio', href: '/portfolio' },
-  { name: 'Layanan', href: '/services' },
-  { name: 'Tentang Kami', href: '/about' },
-  { name: 'Kontak', href: '/contact' },
+  { name: 'Services', href: '/services' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' },
 ];
 
-function isActive(href: string) {
-  if (href === '/') {
-    return pathname === '/' || pathname === '';
-  }
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/' || pathname === '';
   return pathname.startsWith(href);
 }
 ---
 
-<header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
-  <div class="max-w-7xl mx-auto flex items-center justify-between bg-dark-surface/90 backdrop-blur-2xl px-6 py-4 border-2 border-white/10 shadow-2xl">
-    
-    <!-- Brand Logo -->
-    <a href="/" class="flex items-center gap-3 group">
-      <div class="w-10 h-10 bg-accent-orange text-dark-bg font-mono font-extrabold text-2xl flex items-center justify-center transform transition-transform group-hover:rotate-6">
-        E
-      </div>
-      <div class="flex flex-col">
-        <span class="font-display text-xl font-extrabold tracking-tighter text-text-main group-hover:text-accent-orange transition-colors">
-          ELEVATE
+<!-- Desktop Sticky Header -->
+<header id="main-header" class="hidden md:block sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 group shrink-0">
+      <span class="w-10 h-10 bg-accent-orange text-dark-bg font-mono font-bold text-base flex items-center justify-center transition-colors duration-150 group-hover:bg-accent-lime">
+        SG
+      </span>
+      <span class="flex flex-col">
+        <span class="font-display text-lg font-bold tracking-tight text-text-main">
+          STAGEGRID
         </span>
-        <span class="text-[10px] font-mono tracking-widest text-text-muted uppercase">
-          // EVENT ORGANIZER
+        <span class="text-xs font-mono tracking-wider text-text-muted uppercase">
+          Showcase Demo
         </span>
-      </div>
+      </span>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-1 font-mono text-sm">
+    <nav aria-label="Primary navigation" class="flex items-center gap-1 font-mono text-sm">
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
           <a
             href={item.href}
-            class={`px-4 py-2 transition-all font-bold ${
-              active 
-                ? 'text-dark-bg bg-accent-orange' 
-                : 'text-text-muted hover:text-white hover:bg-white/5'
+            aria-current={active ? 'page' : undefined}
+            class={`px-4 py-2.5 min-h-11 inline-flex items-center font-semibold transition-colors duration-150 border-b-2 ${
+              active
+                ? 'text-accent-orange border-accent-orange bg-dark-surface'
+                : 'text-text-muted border-transparent hover:text-text-main hover:bg-white/5'
             }`}
           >
             {item.name}
@@ -54,92 +51,132 @@ function isActive(href: string) {
       })}
     </nav>
 
-    <!-- Header Actions -->
-    <div class="hidden sm:flex items-center gap-4">
+    <div class="shrink-0">
       <a
         href="/contact"
-        class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-lime text-dark-bg font-mono font-bold text-xs hover:bg-white transition-all shadow-lg"
+        class="btn-thunk btn-kinetic min-h-11 px-5 py-2.5 bg-accent-lime text-dark-bg font-mono font-bold text-xs uppercase tracking-wide hover:bg-text-main"
       >
-        <span>JADWALKAN MEETING</span>
-        <span class="text-sm">→</span>
+        <span class="btn-kinetic-track">
+          <span>Schedule Meeting</span>
+          <span aria-hidden="true">Schedule Meeting</span>
+        </span>
       </a>
-    </div>
-
-    <!-- Mobile Menu Button -->
-    <button
-      id="mobile-menu-btn"
-      aria-label="Toggle Navigation Menu"
-      class="md:hidden w-10 h-10 flex items-center justify-center text-text-main hover:text-accent-orange focus:outline-none"
-    >
-      <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-      <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-      </svg>
-    </button>
-
-  </div>
-
-  <!-- Mobile Overlay Menu -->
-  <div
-    id="mobile-menu"
-    class="fixed inset-0 top-[88px] bg-dark-bg/95 backdrop-blur-2xl z-40 hidden flex-col p-6 border-t-2 border-white/10 md:hidden transition-all duration-300"
-  >
-    <div class="flex flex-col gap-4 my-auto font-mono">
-      <span class="text-xs text-text-muted uppercase tracking-widest mb-2">// NAVIGASI UTAMA</span>
-      {navItems.map((item) => {
-        const active = isActive(item.href);
-        return (
-          <a
-            href={item.href}
-            class={`px-5 py-4 text-2xl font-bold transition-all ${
-              active 
-                ? 'bg-accent-orange text-dark-bg' 
-                : 'text-text-main hover:bg-white/5 hover:text-accent-orange'
-            }`}
-          >
-            {item.name}
-          </a>
-        );
-      })}
-    </div>
-
-    <div class="pt-6 border-t border-white/10 flex flex-col gap-3 font-mono">
-      <a
-        href="/contact"
-        class="w-full py-4 bg-accent-lime text-dark-bg font-bold text-center text-lg hover:bg-white transition-all"
-      >
-        JADWALKAN MEETING →
-      </a>
-      <div class="flex items-center justify-between text-xs text-text-muted pt-2">
-        <span>EST. 2015 • JAKARTA</span>
-        <span>RATING 4.9 / 5.0</span>
-      </div>
     </div>
   </div>
 </header>
 
-<script>
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const iconMenu = document.getElementById('icon-menu');
-  const iconClose = document.getElementById('icon-close');
+<!-- Mobile Top Compact Brand Bar -->
+<div class="md:hidden bg-dark-bg px-4 py-3 flex items-center justify-between">
+  <a href="/" class="flex items-center gap-2.5">
+    <span class="w-8 h-8 bg-accent-orange text-dark-bg font-mono font-bold text-xs flex items-center justify-center">
+      SG
+    </span>
+    <span class="font-display text-base font-bold tracking-tight text-text-main">
+      STAGEGRID
+    </span>
+  </a>
+  <a
+    href="/contact"
+    class="btn-thunk min-h-11 px-4 inline-flex items-center bg-accent-lime text-dark-bg font-mono font-bold text-xs uppercase"
+  >
+    Book Call
+  </a>
+</div>
 
-  if (menuBtn && mobileMenu && iconMenu && iconClose) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      if (isOpen) {
-        mobileMenu.classList.add('hidden');
-        mobileMenu.classList.remove('flex');
-        iconMenu.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      } else {
-        mobileMenu.classList.remove('hidden');
-        mobileMenu.classList.add('flex');
-        iconMenu.classList.add('hidden');
-        iconClose.classList.remove('hidden');
-      }
-    });
-  }
+<!-- Mobile Bottom Dynamic Capsule Navigation -->
+<nav
+  id="mobile-nav-container"
+  aria-label="Mobile navigation"
+  class="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 flex flex-col items-center md:hidden w-[92vw] max-w-md"
+>
+  <div
+    id="mobile-menu-expanded"
+    aria-hidden="true"
+    class="w-full bg-dark-surface/95 backdrop-blur-xl border border-dark-border p-4 origin-bottom transition-[transform,opacity] duration-200 ease-(--ease-micro) scale-95 opacity-0 pointer-events-none"
+  >
+    <div class="flex items-center justify-between border-b border-dark-border pb-3 mb-3">
+      <span class="font-display font-bold text-sm text-text-main uppercase tracking-wide">
+        Stagegrid Live
+      </span>
+      <button
+        id="btn-close-menu"
+        type="button"
+        aria-label="Close navigation menu"
+        class="btn-thunk min-h-11 min-w-11 px-3 inline-flex items-center justify-center border border-dark-border bg-dark-card text-text-main font-mono text-xs uppercase"
+      >
+        Close
+      </button>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-2 font-mono text-xs uppercase">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <li>
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class={`min-h-11 px-3.5 py-2.5 flex items-center justify-between border transition-colors duration-150 ${
+                active
+                  ? 'bg-accent-orange text-dark-bg border-accent-orange font-bold'
+                  : 'bg-dark-card text-text-main border-dark-border hover:border-white/40'
+              }`}
+            >
+              <span>{item.name}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <button
+    id="btn-open-menu"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu-expanded"
+    class="btn-thunk absolute bottom-0 w-full min-h-12 bg-dark-surface/95 backdrop-blur-xl border border-dark-border px-5 flex items-center justify-between transition-[transform,opacity] duration-200 ease-(--ease-micro)"
+  >
+    <span class="font-mono text-xs font-bold uppercase tracking-wider text-text-main">
+      Stagegrid · Navigation
+    </span>
+    <span class="font-mono text-xs font-bold uppercase text-accent-lime">
+      Menu
+    </span>
+  </button>
+</nav>
+
+<script>
+  const openBtn = document.getElementById('btn-open-menu');
+  const closeBtn = document.getElementById('btn-close-menu');
+  const panel = document.getElementById('mobile-menu-expanded');
+  const navContainer = document.getElementById('mobile-nav-container');
+
+  const setOpen = (isOpen: boolean) => {
+    if (!openBtn || !panel) return;
+    openBtn.setAttribute('aria-expanded', String(isOpen));
+    panel.setAttribute('aria-hidden', String(!isOpen));
+
+    panel.classList.toggle('opacity-100', isOpen);
+    panel.classList.toggle('scale-100', isOpen);
+    panel.classList.toggle('pointer-events-auto', isOpen);
+    panel.classList.toggle('opacity-0', !isOpen);
+    panel.classList.toggle('scale-95', !isOpen);
+    panel.classList.toggle('pointer-events-none', !isOpen);
+
+    openBtn.classList.toggle('opacity-0', isOpen);
+    openBtn.classList.toggle('translate-y-4', isOpen);
+    openBtn.classList.toggle('pointer-events-none', isOpen);
+  };
+
+  openBtn?.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (navContainer && !navContainer.contains(e.target as Node)) {
+      setOpen(false);
+    }
+  });
 </script>

@@ -1,0 +1,51 @@
+@keyframes heroTextGlide {
+  0% {
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* LCP & CLS safe: opacity stays 1 from frame 0, GPU transform only on text/CTA layers */
+.hero-text-step-1 {
+  animation: heroTextGlide 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform;
+}
+
+.hero-text-step-2 {
+  animation: heroTextGlide 680ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  will-change: transform;
+}
+
+.hero-text-step-3 {
+  animation: heroTextGlide 740ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+  will-change: transform;
+}
+
+[data-motion="split-headline"] {
+  text-wrap: normal;
+}
+
+[data-motion-media] {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text-step-1,
+  .hero-text-step-2,
+  .hero-text-step-3 {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  [data-motion],
+  [data-motion-item],
+  [data-motion-media] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

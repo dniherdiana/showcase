@@ -1,0 +1,410 @@
+---
+import { Image } from "astro:assets";
+import Button from "../base/Button.astro";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { mediaLibrary, type MediaKey } from "../../utils/media";
+import { aboutData } from "./about.data.js";
+---
+
+<section class="bg-surface-ground pt-16 pb-14 md:pt-24 md:pb-20">
+  <Container>
+    <div class="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+      <h1 class="hero-headline hero-text-step-1 font-light text-ink-primary">
+        {aboutData.hero.headlineLead}{" "}
+        <span class="text-brand-accent">
+          {aboutData.hero.headlineAccent}
+        </span>
+      </h1>
+      <p class="hero-text-step-2 max-w-2xl text-base leading-relaxed text-ink-muted md:text-xl">
+        {aboutData.hero.leadCopy}
+      </p>
+    </div>
+  </Container>
+
+  <div class="mt-14 w-full overflow-hidden bg-surface-muted md:mt-20">
+    <div class="aspect-16/10 w-full overflow-hidden md:aspect-21/9">
+      <Image
+        src={mediaLibrary.elders}
+        alt={aboutData.hero.imageAlt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+        sizes="100vw"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+</section>
+
+<section id="governance" class="scroll-mt-24 bg-surface-muted py-24 md:py-32">
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-primary"
+        >
+          {aboutData.hero.philosophyTitle}
+        </h2>
+      </div>
+      <div class="lg:col-span-7 lg:col-start-6">
+        <p
+          data-motion="text-rise"
+          class="font-display text-xl font-light leading-relaxed text-ink-primary sm:text-2xl"
+        >
+          {aboutData.hero.philosophyBody}
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section class="section-wrapper bg-surface-ground">
+  <Container>
+    <div class="flex flex-col gap-16">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <h2
+            data-motion="split-headline"
+            class="section-headline font-light text-ink-primary"
+          >
+            {aboutData.milestonesSection.title}
+          </h2>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6">
+          <p
+            class="max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg"
+          >
+            {aboutData.milestonesSection.description}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-16">
+        {
+          aboutData.milestonesSection.items.map((item, idx) => {
+            const imgAsset = mediaLibrary[item.imageKey as MediaKey];
+            const mediaFirst = idx % 2 === 0;
+            return (
+              <article class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div
+                  data-motion="curtain-stage"
+                  class={`aspect-4/3 overflow-hidden bg-surface-muted lg:col-span-6 ${
+                    mediaFirst ? "" : "lg:order-2"
+                  }`}
+                >
+                  <div data-motion-media class="h-full w-full">
+                    <Image
+                      src={imgAsset}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  class={`flex flex-col gap-3 lg:col-span-5 ${
+                    mediaFirst ? "lg:col-start-8" : "lg:order-1"
+                  }`}
+                >
+                  <h3
+                    data-motion="split-headline"
+                    class="font-display text-2xl font-light text-ink-primary sm:text-3xl"
+                  >
+                    {item.title}
+                  </h3>
+                  <p class="font-mono text-xs font-medium uppercase tracking-wider text-brand-accent tabular-nums">
+                    Year {item.year}
+                  </p>
+                  <p
+                    data-motion="text-rise"
+                    class="max-w-prose text-base leading-relaxed text-ink-muted"
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section class="section-wrapper bg-surface-muted">
+  <Container>
+    <div class="flex flex-col gap-14">
+      <SectionHeader
+        title={aboutData.leadershipSection.title}
+        description={aboutData.leadershipSection.description}
+      />
+
+      <div
+        data-motion="chapter-group"
+        class="grid grid-cols-1 gap-8 md:grid-cols-3"
+      >
+        {
+          aboutData.leadershipSection.members.map((member) => {
+            const initials = member.name
+              .replace(/^(Dr\.|Bapak)\s+/i, "")
+              .split(/\s+/)
+              .slice(0, 2)
+              .map((part) => part[0]?.toUpperCase() ?? "")
+              .join("");
+            return (
+              <article
+                data-motion-item
+                class="flex flex-col justify-between gap-6 bg-surface-panel p-8"
+              >
+                <div class="flex flex-col gap-3">
+                  <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-surface-forest font-display text-sm font-medium text-accent-amber">
+                    {initials}
+                  </span>
+                  <h3
+                    data-motion="split-headline"
+                    class="pt-2 font-display text-2xl font-light text-ink-primary"
+                  >
+                    {member.name}
+                  </h3>
+                  <p class="font-mono text-xs font-medium text-brand-accent">
+                    {member.role}
+                  </p>
+                </div>
+                <p
+                  data-motion="text-rise"
+                  class="text-sm leading-relaxed text-ink-muted"
+                >
+                  {member.bio}
+                </p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section id="stories" class="section-wrapper scroll-mt-24 bg-surface-sage">
+  <Container>
+    <div class="flex flex-col gap-16">
+      <SectionHeader
+        title={aboutData.storiesSection.title}
+        description={aboutData.storiesSection.description}
+      />
+
+      <div class="flex flex-col gap-16">
+        {
+          aboutData.storiesSection.stories.map((story, idx) => {
+            const imgAsset = mediaLibrary[story.imageKey as MediaKey];
+            const mediaFirst = idx % 2 === 1;
+            return (
+              <article
+                id={story.id}
+                class="grid scroll-mt-24 grid-cols-1 items-center gap-10 lg:grid-cols-12"
+              >
+                <div
+                  data-motion="curtain-stage"
+                  class={`aspect-4/3 overflow-hidden bg-surface-muted lg:col-span-6 ${
+                    mediaFirst ? "" : "lg:order-2"
+                  }`}
+                >
+                  <div data-motion-media class="h-full w-full">
+                    <Image
+                      src={imgAsset}
+                      alt={story.title}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      class="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  class={`flex flex-col gap-4 lg:col-span-5 ${
+                    mediaFirst ? "lg:col-start-8" : "lg:order-1"
+                  }`}
+                >
+                  <h3
+                    data-motion="split-headline"
+                    class="font-display text-2xl font-light leading-snug text-ink-primary sm:text-3xl"
+                  >
+                    {story.title}
+                  </h3>
+
+                  <div class="flex flex-wrap items-center gap-4 font-mono text-xs text-ink-muted">
+                    <span class="font-medium text-brand-accent">
+                      {story.category}
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <Icon
+                        name="map-pin"
+                        class="h-3.5 w-3.5 text-brand-accent"
+                      />
+                      <span>{story.village}</span>
+                    </span>
+                  </div>
+
+                  <blockquote
+                    data-motion="text-rise"
+                    class="bg-surface-panel p-6 font-display text-lg font-light leading-relaxed text-ink-primary"
+                  >
+                    "{story.quote}"
+                  </blockquote>
+
+                  <p class="font-display text-sm font-medium text-ink-primary">
+                    {story.person}
+                  </p>
+                  <p class="bg-surface-ground px-4 py-3 text-xs leading-relaxed text-ink-muted">
+                    <strong class="text-brand-accent">
+                      Verified Field Impact:
+                    </strong>{" "}
+                    {story.impactText}
+                  </p>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="bg-surface-forest p-10 text-center text-ink-inverse md:p-14">
+        <blockquote
+          data-motion="split-headline"
+          class="mx-auto max-w-3xl font-display text-xl font-light leading-snug text-ink-inverse sm:text-3xl"
+        >
+          "{aboutData.storiesSection.charterQuote}"
+        </blockquote>
+        <p class="mt-4 font-mono text-xs text-accent-amber">
+          {aboutData.storiesSection.charterAttribution}
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section id="updates" class="section-wrapper scroll-mt-24 bg-surface-ground">
+  <Container>
+    <div class="flex flex-col gap-12">
+      <SectionHeader
+        title={aboutData.dispatchesSection.title}
+        description={aboutData.dispatchesSection.description}
+      />
+
+      <div
+        data-motion="chapter-group"
+        class="grid grid-cols-1 gap-10 md:grid-cols-3"
+      >
+        {
+          aboutData.dispatchesSection.items.map((item) => (
+            <article
+              data-motion-item
+              class="flex flex-col gap-3 bg-surface-muted p-7"
+            >
+              <h3
+                data-motion="split-headline"
+                class="font-display text-xl font-light leading-snug text-ink-primary"
+              >
+                {item.title}
+              </h3>
+              <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">
+                <span class="font-medium text-brand-accent">
+                  {item.category}
+                </span>
+                <time>{item.date}</time>
+              </div>
+              <p class="text-sm leading-relaxed text-ink-muted">
+                {item.summary}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section
+  id="transparency"
+  class="section-wrapper scroll-mt-24 bg-surface-earth text-ink-inverse"
+>
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-inverse"
+        >
+          {aboutData.transparencySection.title}
+        </h2>
+        <p class="max-w-prose text-base leading-relaxed text-ink-inverse-muted">
+          {aboutData.transparencySection.body}
+        </p>
+
+        <div class="flex flex-col gap-3 bg-surface-forest p-6 tabular-nums">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-ink-inverse-muted">
+              Direct Program Implementation
+            </span>
+            <span class="font-mono text-lg font-medium text-accent-amber">
+              {aboutData.transparencySection.directPercent}
+            </span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+            <div class="h-full w-[96%] rounded-full bg-accent-amber"></div>
+          </div>
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-inverse-muted"
+          >
+            <span>
+              Administration and Statutory Compliance:{" "}
+              {aboutData.transparencySection.adminPercent}
+            </span>
+            <span>{aboutData.transparencySection.auditNote}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-5 lg:col-span-6 lg:col-start-7">
+        <h3 class="font-display text-xl font-light text-ink-inverse">
+          {aboutData.transparencySection.reportsHeading}
+        </h3>
+
+        <div class="flex flex-col gap-3">
+          {
+            aboutData.transparencySection.reports.map((report) => (
+              <div class="flex flex-col justify-between gap-3 bg-surface-forest p-5 sm:flex-row sm:items-center">
+                <div class="flex flex-col gap-1">
+                  <h4 class="font-display text-base font-medium text-accent-amber">
+                    {report.title}
+                  </h4>
+                  <p class="text-xs leading-relaxed text-ink-inverse-muted">
+                    {report.summary}
+                  </p>
+                </div>
+                <Icon name="file-text" class="h-5 w-5 text-accent-amber" />
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="pt-3">
+          <Button
+            href={aboutData.transparencySection.reportActionHref}
+            variant="primary"
+          >
+            <span>{aboutData.transparencySection.reportActionLabel}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

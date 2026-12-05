@@ -1,0 +1,46 @@
+---
+// HeroBentoGrid: Asymmetrical modular grid layout
+---
+<section class="w-full min-h-[80vh] p-4 md:p-8 bg-(--color-background)">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+    
+    <!-- Main Big Bento Box -->
+    <div class="md:col-span-2 bg-(--color-surface) border border-(--color-border) rounded-(--radius-card) p-8 md:p-12 flex flex-col justify-between overflow-hidden relative min-h-[400px]">
+      <div class="z-10 relative max-w-xl">
+        <span class="inline-block py-1 px-3 mb-6 bg-(--color-accent) text-(--color-surface) rounded-(--radius-pill) text-xs font-bold tracking-wider uppercase">
+          New Release
+        </span>
+        <h1 class="text-4xl md:text-6xl font-bold text-(--color-text-primary) leading-tight mb-4">
+          Redefining Digital Experience.
+        </h1>
+        <p class="text-lg text-(--color-text-secondary) mb-8">
+          A seamless integration of modular components tailored for modern workflows.
+        </p>
+        <a href="#" class="inline-flex items-center justify-center px-6 py-3 bg-(--color-surface-dark) text-(--color-background) rounded-(--radius-button) font-medium transition-opacity hover:opacity-90">
+          Get Started
+        </a>
+      </div>
+      <!-- Decorative Gradient/Image Area -->
+      <div class="absolute bottom-0 right-0 w-2/3 h-2/3 bg-gradient-to-tl from-(--color-accent) to-transparent opacity-10 rounded-tl-(--radius-card)"></div>
+    </div>
+
+    <!-- Right Column (Stacked Small Bentos) -->
+    <div class="grid grid-cols-1 gap-4 md:gap-6">
+      
+      <!-- Top Small Box -->
+      <div class="bg-(--color-surface-dark) text-(--color-background) rounded-(--radius-card) p-8 flex flex-col justify-center">
+        <h3 class="text-2xl font-semibold mb-2">Metrics</h3>
+        <p class="text-4xl font-bold text-(--color-accent)">99.9%</p>
+        <span class="text-sm opacity-80 mt-2">Uptime guaranteed.</span>
+      </div>
+
+      <!-- Bottom Small Box -->
+      <div class="bg-(--color-surface) border border-(--color-border) rounded-(--radius-card) p-8 flex flex-col justify-center">
+        <h3 class="text-xl font-bold text-(--color-text-primary) mb-2">Integration</h3>
+        <p class="text-(--color-text-secondary) text-sm mb-4">Connect with your favorite tools seamlessly.</p>
+        <a href="#" class="text-(--color-accent) font-semibold text-sm hover:underline">Learn more &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+</section>
