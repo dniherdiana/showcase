@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactHero from "../components/contactPage/ContactHero.astro";
+import ContactDeskSection from "../components/contactPage/ContactDeskSection.astro";
+import ContactFaqSection from "../components/contactPage/ContactFaqSection.astro";
+import { contactHeroData } from "../components/contactPage/ContactHero.data.js";
+---
+
+<Layout
+  title={contactHeroData.meta.title}
+  description={contactHeroData.meta.description}
+  breadcrumbs={contactHeroData.breadcrumbs}
+>
+  <ContactHero />
+  <ContactDeskSection />
+  <ContactFaqSection />
+</Layout>

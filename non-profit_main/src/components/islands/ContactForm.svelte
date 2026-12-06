@@ -15,7 +15,7 @@
 
   const roles = [
     "Volunteer Application",
-    "Donor & Philanthropy",
+    "Grant & Institutional Support",
     "Corporate Partnership",
     "Media & Press Inquiry",
     "General Inquiry",
@@ -110,7 +110,7 @@
         <p
           role="alert"
           aria-live="polite"
-          class="border border-cta-primary/40 bg-surface-muted px-4 py-3 text-xs font-medium text-cta-primary"
+          class="border border-cta-primary/40 bg-surface-muted px-4 py-3 text-xs font-medium text-cta-hover"
         >
           {errorMessage}
         </p>

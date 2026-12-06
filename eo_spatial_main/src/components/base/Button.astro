@@ -1,0 +1,72 @@
+---
+interface Props {
+  label: string;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'lime' | 'outline';
+  size?: 'xs' | 'sm' | 'md' | 'hero' | 'compact-lg' | 'lg' | 'full';
+  kinetic?: boolean;
+  id?: string;
+  target?: string;
+  rel?: string;
+  class?: string;
+}
+
+const {
+  label,
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  kinetic = true,
+  id,
+  target,
+  rel,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  primary: 'bg-accent-orange text-dark-bg hover:bg-accent-lime',
+  lime: 'bg-accent-lime text-dark-bg hover:bg-text-main',
+  outline: 'border border-dark-border text-text-main hover:border-white/40 hover:text-accent-lime',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  xs: 'min-h-11 px-4 py-2 text-xs',
+  sm: 'min-h-11 px-5 py-2.5 text-xs',
+  md: 'min-h-11 px-6 py-3 text-xs',
+  hero: 'min-h-12 px-7 py-3.5 text-xs',
+  'compact-lg': 'min-h-12 px-7 py-3 text-sm',
+  lg: 'min-h-12 px-8 py-4 text-sm',
+  full: 'w-full min-h-13 py-4 text-sm',
+};
+
+const baseClasses = `btn-thunk ${kinetic ? 'btn-kinetic' : 'inline-flex items-center'} font-mono font-bold uppercase ${sizeClasses[size]} ${variantClasses[variant]} ${className}`.trim();
+const resolvedRel = target === '_blank' ? rel ?? 'noopener noreferrer' : rel;
+---
+
+{
+  href ? (
+    <a id={id} href={href} target={target} rel={resolvedRel} class={baseClasses}>
+      {kinetic ? (
+        <span class="btn-kinetic-track">
+          <span>{label}</span>
+          <span aria-hidden="true">{label}</span>
+        </span>
+      ) : (
+        label
+      )}
+    </a>
+  ) : (
+    <button id={id} type={type} class={baseClasses}>
+      {kinetic ? (
+        <span class="btn-kinetic-track">
+          <span>{label}</span>
+          <span aria-hidden="true">{label}</span>
+        </span>
+      ) : (
+        label
+      )}
+    </button>
+  )
+}

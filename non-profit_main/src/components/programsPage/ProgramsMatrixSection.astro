@@ -1,0 +1,72 @@
+---
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import { programsMatrixSectionData } from "./ProgramsMatrixSection.data.js";
+---
+
+<section class="section-wrapper overflow-x-clip bg-surface-ground">
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-4">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-primary"
+        >
+          {programsMatrixSectionData.title}
+        </h2>
+        <p
+          data-motion="text-rise"
+          class="max-w-prose text-base leading-relaxed text-ink-muted"
+        >
+          {programsMatrixSectionData.description}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5 lg:col-span-8">
+        <div class="flex items-center justify-between font-mono text-xs text-ink-muted md:hidden">
+          <span class="text-cta-hover">0{programsMatrixSectionData.rows.length} Pillars</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span>Swipe table</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 text-cta-primary" />
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-135 text-left text-xs sm:text-sm">
+          <thead class="bg-surface-earth font-mono text-xs uppercase tracking-wider text-ink-inverse">
+            <tr>
+              <th class="p-4 sm:p-5">Program Area</th>
+              <th class="p-4 sm:p-5">What the Program Covers</th>
+              <th class="p-4 sm:p-5">Reported Result</th>
+              <th class="p-4 sm:p-5">Village Group</th>
+              <th class="p-4 sm:p-5 text-right">Funding Share</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-subtle border-b border-border-subtle">
+            {
+              programsMatrixSectionData.rows.map((row, idx) => (
+                <tr
+                  class={`transition-colors hover:bg-surface-sage/50 ${
+                    idx % 2 === 1 ? "bg-surface-muted/50" : ""
+                  }`}
+                >
+                  <td class="p-4 font-display text-base font-normal text-ink-primary sm:p-5">
+                    {row.pillar}
+                  </td>
+                  <td class="p-4 text-ink-muted sm:p-5">{row.focus}</td>
+                  <td class="p-4 font-medium text-brand-accent tabular-nums sm:p-5">
+                    {row.metric}
+                  </td>
+                  <td class="p-4 text-ink-muted sm:p-5">{row.leadership}</td>
+                  <td class="p-4 text-right font-mono font-medium text-cta-primary tabular-nums sm:p-5">
+                    {row.share}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

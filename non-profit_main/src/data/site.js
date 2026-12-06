@@ -1,6 +1,6 @@
 export const siteMeta = {
   brandName: "Yayasan Bumi Bersama",
-  shortSubtitle: "Forest Conservation & Rural Livelihoods",
+  shortSubtitle: "Forest Care & Rural Livelihoods",
   siteUrl: "https://bumibersama.org",
   email: "info@bumibersama.org",
   phoneDisplay: "+62 812-3456-7890",
@@ -21,20 +21,20 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About & Stories" },
   { href: "/programs/", label: "Programs & Join" },
-  { href: "/donate/#contact", label: "Contact" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export const footerDirectory = {
-  calloutTitle: "Support 145 Partner Villages Protecting Forests and Rural Schools.",
+  calloutTitle: "Support village-led forest care and rural schools.",
   calloutBody:
-    "Village councils co-design and manage each field project directly. Out of every contribution, 96% funds field materials, seedlings, and local stipends.",
-  primaryCta: { label: "Donate (96% Direct Impact)", href: "/donate/" },
+    "Village councils plan and oversee each field project. Ninety-six percent of program funds pay for field materials, seedlings, and local stipends.",
+  primaryCta: { label: "Contact the Field Desk", href: "/contact/" },
   secondaryCta: { label: "Become a Volunteer", href: "/programs/#get-involved" },
   accountabilityLinks: [
-    { label: "96% Program Fund Ratio", href: "/donate/" },
+    { label: "Program Fund Allocation", href: "/programs/" },
     { label: "Public Annual Reports", href: "/about/#transparency" },
     { label: "Documentary Case Studies", href: "/about/#stories" },
-    { label: "Field Operations Contact", href: "/donate/#contact" },
+    { label: "Field Operations Contact", href: "/contact/" },
   ],
   legalNotice:
     "2012 to 2026 Yayasan Bumi Bersama. Non-profit foundation governed with local village councils.",
@@ -42,23 +42,23 @@ export const footerDirectory = {
 
 export const faqItems = [
   {
-    q: "Where does my donation actually go?",
-    a: "Ninety-six percent of every contribution pays directly for native seeds, clean water piping, solar classroom gear, and fair stipends for village stewards. The remaining 4% covers statutory filings and independent CPA audits.",
+      q: "How are donations used across field programs?",
+    a: "Ninety-six percent of program funding goes to field materials, seedlings, and local stipends. The remaining 4% covers statutory filings and independent CPA audits.",
   },
   {
-    q: "How are village partner sites selected?",
-    a: "We begin work only after local elders and village councils invite us in. Each partnership opens with a three-month field review alongside residents to verify watershed needs and local leadership readiness.",
+      q: "How does a village partnership begin?",
+    a: "Work begins after local elders and village councils invite the foundation. Residents and field staff then spend three months reviewing watershed needs and local leadership plans.",
   },
   {
-    q: "Can I inspect your financial reports and audits?",
-    a: "Yes. Every December we compile CPA-audited financial statements and field survival evaluations, available publicly through our transparency section and secretariat.",
+      q: "Where can I read your financial reports?",
+    a: "Annual financial statements and field survival evaluations are published each December in the transparency section. Copies are also available from the secretariat.",
   },
   {
-    q: "How can I volunteer in person or remotely?",
-    a: "Contributors with skills in ecology, rural education, documentary reporting, or renewable energy can apply for two to eight week village stays or remote advisory roles on our Programs & Join page.",
+      q: "Can I volunteer in a village or remotely?",
+    a: "People with experience in ecology, rural education, documentary reporting, or renewable energy can apply for village placements lasting two to eight weeks or for remote advisory roles. See Programs & Join for details.",
   },
   {
-    q: "Is Yayasan Bumi Bersama legally registered?",
-    a: "Yes. Established in 2012, Yayasan Bumi Bersama operates as a registered Indonesian non-profit foundation with statutory documentation available from our secretariat on request.",
+      q: "Is Yayasan Bumi Bersama registered in Indonesia?",
+    a: "Yes. The foundation was established in 2012 and holds Indonesian non-profit registration. Statutory documents are available from the secretariat on request.",
   },
 ];

@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import KineticHeading from "../base/KineticHeading.astro";
+import { mediaLibrary } from "../../utils/media";
+import { aboutHeroData } from "./AboutHero.data.js";
+---
+
+<section
+  data-motion="about-hero-story"
+  class="relative overflow-x-clip bg-surface-ground pt-16 pb-14 md:pt-24 md:pb-20"
+>
+  <Container>
+    <div
+      data-motion-hero-fg
+      class="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center"
+    >
+      <KineticHeading
+        class="subpage-headline font-light text-ink-primary"
+        segments={[
+          { text: aboutHeroData.headlineLead },
+          {
+            text: aboutHeroData.headlineAccent,
+            accentClass: "font-normal italic text-cta-primary",
+          },
+        ]}
+      />
+      <p
+        class="hero-text-step-2 max-w-2xl text-base leading-relaxed text-ink-muted md:text-xl"
+      >
+        {aboutHeroData.leadCopy}
+      </p>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="hero-text-step-3 mt-8 flex justify-center md:mt-10"
+    >
+      <div
+        data-motion-story-thread
+        class="h-12 w-px origin-top bg-surface-forest/30 md:h-16"
+      >
+      </div>
+    </div>
+  </Container>
+
+  <div class="mt-6 w-full px-4 sm:px-6 lg:mt-8 lg:px-0">
+    <div
+      data-motion-bleed-frame
+      class="relative aspect-16/10 w-full overflow-hidden bg-surface-muted md:aspect-21/9 lg:aspect-auto lg:h-[76svh] lg:min-h-130 lg:max-h-190"
+    >
+      <div data-motion-hero-bg class="absolute inset-0 h-full w-full">
+        <Image
+          src={mediaLibrary.elders}
+          alt={aboutHeroData.imageAlt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          sizes="100vw"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+
+  <Container class="mt-5 md:mt-6">
+    <div
+      data-motion-story-caption
+      class="flex flex-col items-start justify-between gap-2 border-t border-border-subtle pt-4 font-mono text-xs text-ink-muted sm:flex-row sm:items-center"
+    >
+      <span>{aboutHeroData.plateCaption}</span>
+      <span class="tabular-nums text-cta-primary">{aboutHeroData.plateMeta}</span>
+    </div>
+  </Container>
+</section>
+
+<section
+  id="governance"
+  class="scroll-mt-24 overflow-x-clip bg-surface-muted py-14 md:py-28 lg:py-32"
+>
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-primary"
+        >
+          {aboutHeroData.philosophyTitle}
+        </h2>
+      </div>
+      <div class="flex flex-col gap-6 lg:col-span-7 lg:col-start-6">
+        <div
+          data-motion="hairline-draw"
+          aria-hidden="true"
+          class="h-px w-full bg-border-subtle"
+        >
+        </div>
+        <p
+          data-motion="text-rise"
+          data-mobile-text="reading-focus"
+          class="font-display text-2xl font-light leading-relaxed text-ink-primary sm:text-3xl"
+        >
+          {aboutHeroData.philosophyBody}
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

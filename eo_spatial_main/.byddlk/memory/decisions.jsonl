@@ -1,1 +1,3 @@
 {"date":"2026-12-03","type":"bugfix","summary":"Replaced fixed 1.25em height on .btn-kinetic-track with inline-grid line-height: 1.5 and raised Syne/IBM Plex Mono tight line-heights (0.92-1.02, leading-none, text-4xl/5xl defaults) to leading-tight/leading-snug so descenders like 'g' and wrapped button labels never clip."}
+
+{"date":"2026-12-06","type":"bugfix","summary":"Added pointer-events-none to fixed #mobile-nav-container in Navbar.astro because its in-flow closed #mobile-menu-expanded (~250px) otherwise kept the nav box intercepting taps on lower-viewport elements such as HomeHero CTAs on mobile; interactive children (#btn-open-menu and open #mobile-menu-expanded) re-enable pointer-events: auto."}

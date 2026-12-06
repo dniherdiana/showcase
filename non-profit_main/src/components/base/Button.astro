@@ -3,6 +3,7 @@ interface Props {
   href?: string;
   variant?: "primary" | "secondary" | "outline" | "dark";
   magnetic?: boolean;
+  cursor?: string;
   class?: string;
 }
 
@@ -10,6 +11,7 @@ const {
   href,
   variant = "primary",
   magnetic = variant === "primary" || variant === "secondary",
+  cursor,
   class: className = "",
 } = Astro.props;
 
@@ -32,6 +34,7 @@ const classes = `btn-thunk inline-flex min-h-12 items-center justify-center gap-
     <a
       href={href}
       data-motion={magnetic ? "magnetic-cta" : undefined}
+      data-cursor={cursor}
       class={classes}
     >
       <slot />
@@ -40,6 +43,7 @@ const classes = `btn-thunk inline-flex min-h-12 items-center justify-center gap-
     <button
       type="button"
       data-motion={magnetic ? "magnetic-cta" : undefined}
+      data-cursor={cursor}
       class={classes}
     >
       <slot />

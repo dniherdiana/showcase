@@ -1,0 +1,76 @@
+---
+import Container from "../base/Container.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { servicesInventoryHeader, equipmentSpecs } from "./ServicesInventory.data.js";
+---
+
+<!-- Equipment Specification Table -->
+<section class="py-12 md:py-20 bg-dark-surface" data-reveal>
+  <Container>
+    <SectionHeader
+      title={servicesInventoryHeader.title}
+      subtitle={servicesInventoryHeader.subtitle}
+      subtitleAccent="lime"
+      titleClass="text-3xl sm:text-5xl"
+      class="mb-7 md:mb-12"
+    />
+
+    <div class="md:overflow-x-auto md:border md:border-dark-border md:bg-dark-bg">
+      <table
+        class="mobile-spec-table w-full text-left border-collapse font-mono text-sm tabular-nums"
+      >
+        <thead>
+          <tr class="border-b border-dark-border bg-dark-card">
+            <th
+              scope="col"
+              class="p-4 sm:p-5 text-accent-orange uppercase text-xs"
+            >
+              {servicesInventoryHeader.columns.equipment}
+            </th>
+            <th scope="col" class="p-4 sm:p-5 text-text-main uppercase text-xs">
+              {servicesInventoryHeader.columns.spec}
+            </th>
+            <th
+              scope="col"
+              class="p-4 sm:p-5 text-accent-lime uppercase text-xs"
+            >
+              {servicesInventoryHeader.columns.capacity}
+            </th>
+            <th scope="col" class="p-4 sm:p-5 text-text-main uppercase text-xs">
+              {servicesInventoryHeader.columns.redundancy}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="md:divide-y md:divide-dark-border">
+          {
+            equipmentSpecs.map((row) => (
+              <tr class="hover:bg-dark-surface transition-colors duration-150">
+                <td class="p-4 sm:p-5 font-bold text-text-main">
+                  {row.equipment}
+                </td>
+                <td
+                  data-label={servicesInventoryHeader.columns.spec}
+                  class="p-4 sm:p-5 text-text-muted"
+                >
+                  {row.spec}
+                </td>
+                <td
+                  data-label={servicesInventoryHeader.columns.capacity}
+                  class="p-4 sm:p-5 text-accent-lime"
+                >
+                  {row.capacity}
+                </td>
+                <td
+                  data-label={servicesInventoryHeader.columns.redundancy}
+                  class="p-4 sm:p-5 text-text-muted"
+                >
+                  {row.redundancy}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Container>
+</section>

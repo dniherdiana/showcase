@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import HeroKineticLines from "../HeroKineticLines.astro";
+import Container from "../base/Container.astro";
+import Button from "../base/Button.astro";
+import HeroKineticLines from "../common/HeroKineticLines.astro";
 import heroStageImg from "../../assets/images/hero-stage.webp";
-import { homeHeroData, proofMetrics } from "./HomeSections.data.js";
+import { homeHeroData, proofMetrics } from "./HomeHero.data.js";
 
 const accentBorder: Record<string, string> = {
   orange: "border-accent-orange text-accent-orange",
@@ -15,15 +17,15 @@ const accentBorder: Record<string, string> = {
 
 <!-- Hero Section: Immediate LCP Paint (60% Half-Bleed + Overlapping Translucent Copy) -->
 <section
-  class="relative overflow-x-clip py-12 md:py-16 lg:py-10 lg:min-h-[84svh] flex flex-col lg:flex-row lg:items-center"
+  class="relative overflow-x-clip py-6 md:py-16 lg:py-10 lg:min-h-[84svh] flex flex-col lg:flex-row lg:items-center"
 >
   <!-- Visual Column (60% Right Half-Bleed Stage Frame on Desktop) -->
   <div
-    class="order-2 lg:order-0 mt-10 lg:mt-0 w-full aspect-16/10 lg:aspect-auto lg:w-3/5 lg:absolute lg:inset-y-0 lg:right-0 overflow-hidden bg-dark-surface group z-0"
+    class="order-2 lg:order-0 mt-7 md:mt-10 lg:mt-0 w-full aspect-16/10 lg:aspect-auto lg:w-3/5 lg:absolute lg:inset-y-0 lg:right-0 overflow-hidden bg-dark-surface group z-0"
   >
     <Image
       src={heroStageImg}
-      alt="Main auditorium stage production lighting rig"
+      alt={homeHeroData.heroImageAlt}
       loading="eager"
       fetchpriority="high"
       decoding="sync"
@@ -50,12 +52,10 @@ const accentBorder: Record<string, string> = {
   </div>
 
   <!-- Copy Column (Overlaps Left Edge of 60% Half-Bleed Image on Desktop) -->
-  <div
-    class="order-1 lg:order-0 relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
-  >
-    <div class="lg:max-w-4xl flex flex-col gap-6 lg:pointer-events-none">
+  <Container class="order-1 lg:order-0 relative z-20 w-full">
+    <div class="lg:max-w-4xl flex flex-col gap-4 md:gap-6 lg:pointer-events-none">
       <h1
-        class="text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold tracking-tight leading-tight uppercase text-balance lg:mix-blend-difference"
+        class="text-[clamp(2rem,8.2vw,2.75rem)] md:text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold tracking-tight leading-tight uppercase text-balance lg:mix-blend-difference"
       >
         <HeroKineticLines
           topText={homeHeroData.headlineTop}
@@ -68,51 +68,47 @@ const accentBorder: Record<string, string> = {
       <p
         class="hero-meta-sweep font-mono text-xs uppercase tracking-widest text-accent-lime max-w-xl"
       >
-        Staging · Concerts · Nightlife · Corporate Launches · Premium Events
+        {homeHeroData.heroMeta}
       </p>
 
       <p
-        class="hero-subcopy-flow text-lg sm:text-xl text-text-main/85 max-w-md leading-relaxed"
+        class="hero-subcopy-flow text-base sm:text-xl text-text-main/85 max-w-md leading-relaxed"
       >
         {homeHeroData.subheadline}
       </p>
 
       <div
-        class="hero-cta-settle flex flex-wrap items-center gap-4 pt-2 lg:pointer-events-auto"
+        class="hero-cta-settle flex flex-wrap items-center gap-3 md:gap-4 pt-1 md:pt-2 lg:pointer-events-auto"
       >
-        <a
-          href="/contact"
-          class="btn-thunk btn-kinetic min-h-12 px-7 py-3.5 bg-accent-orange text-dark-bg font-mono font-bold text-xs uppercase hover:bg-accent-lime"
-        >
-          <span class="btn-kinetic-track">
-            <span>{homeHeroData.primaryCta}</span>
-            <span aria-hidden="true">{homeHeroData.primaryCta}</span>
-          </span>
-        </a>
-
-        <a
-          href="/portfolio"
-          class="btn-thunk btn-kinetic min-h-12 px-7 py-3.5 border border-dark-border bg-dark-bg/85 text-text-main font-mono font-bold text-xs uppercase hover:border-white/40 hover:text-accent-lime"
-        >
-          <span class="btn-kinetic-track">
-            <span>{homeHeroData.secondaryCta}</span>
-            <span aria-hidden="true">{homeHeroData.secondaryCta}</span>
-          </span>
-        </a>
+        <Button
+          href={homeHeroData.primaryCtaHref}
+          label={homeHeroData.primaryCta}
+          variant="primary"
+          size="hero"
+        />
+        <Button
+          href={homeHeroData.secondaryCtaHref}
+          label={homeHeroData.secondaryCta}
+          variant="outline"
+          size="hero"
+          class="bg-dark-bg/85"
+        />
       </div>
     </div>
-  </div>
+  </Container>
 </section>
 
 <!-- Single Proof Metrics Strip (Count-Up on Viewport Entry) -->
-<section id="hero-metrics" class="py-12 mt-10 scroll-mt-24" data-reveal>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-6 tabular-nums">
+<section id="hero-metrics" class="py-8 mt-4 md:py-12 md:mt-10 scroll-mt-24" data-reveal>
+  <Container>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 tabular-nums">
       {
-        proofMetrics.map((metric) => {
+        proofMetrics.map((metric, idx) => {
           const styleClass = accentBorder[metric.accent] ?? accentBorder.main;
+          const isOddLast =
+            proofMetrics.length % 2 === 1 && idx === proofMetrics.length - 1;
           return (
-            <div class={`border-l-2 pl-4 ${styleClass.split(" ")[0]}`}>
+            <div class={`border-l-2 pl-3.5 md:pl-4 ${styleClass.split(" ")[0]} ${isOddLast ? "col-span-2 md:col-span-1" : ""}`}>
               <div
                 class={`metric-counter text-2xl sm:text-4xl font-mono font-bold leading-snug ${styleClass.split(" ")[1]}`}
                 data-start={metric.countStart}
@@ -122,7 +118,7 @@ const accentBorder: Record<string, string> = {
               >
                 {metric.value}
               </div>
-              <div class="text-xs font-mono text-text-muted mt-2 uppercase tracking-wider">
+              <div class="text-xs font-mono text-text-muted mt-1 md:mt-2 uppercase tracking-wider">
                 {metric.label}
               </div>
             </div>
@@ -130,7 +126,7 @@ const accentBorder: Record<string, string> = {
         })
       }
     </div>
-  </div>
+  </Container>
 </section>
 
 <script>

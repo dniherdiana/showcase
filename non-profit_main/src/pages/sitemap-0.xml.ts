@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { siteMeta } from "../data/site.js";
 
-const routes = ["/", "/about/", "/programs/", "/donate/"];
+const routes = ["/", "/about/", "/programs/", "/contact/"];
 
 export const GET: APIRoute = () => {
   const urls = routes

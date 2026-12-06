@@ -1,0 +1,35 @@
+---
+import Container from '../base/Container.astro';
+import Button from '../base/Button.astro';
+import HeroKineticLines from '../common/HeroKineticLines.astro';
+import { notFoundData } from './NotFound.data.js';
+---
+
+<section class="py-24 md:py-32">
+  <Container size="narrow" class="flex flex-col gap-6">
+    <h1 class="text-4xl sm:text-6xl font-display font-bold text-text-main uppercase tracking-tight leading-tight">
+      <HeroKineticLines topText={notFoundData.heroTitle} />
+    </h1>
+    <p class="hero-meta-sweep font-mono text-sm text-accent-orange uppercase tracking-wider">
+      {notFoundData.metaLine}
+    </p>
+    <p class="hero-subcopy-flow text-text-muted text-lg leading-relaxed max-w-xl">
+      {notFoundData.description}
+    </p>
+    <div class="hero-cta-settle flex flex-wrap gap-4 pt-2">
+      <Button
+        href={notFoundData.primaryCtaHref}
+        label={notFoundData.primaryCtaLabel}
+        variant="primary"
+        size="compact-lg"
+      />
+      <Button
+        href={notFoundData.secondaryCtaHref}
+        label={notFoundData.secondaryCtaLabel}
+        variant="outline"
+        size="compact-lg"
+        kinetic={false}
+      />
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,19 @@
+---
+import Container from "../base/Container.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import FaqAccordion from "../common/FaqAccordion.astro";
+import { faqItems } from "../../data/site.js";
+import { contactFaqSectionData } from "./ContactFaqSection.data.js";
+---
+
+<section
+  id="faq"
+  class="section-wrapper scroll-mt-24 overflow-x-clip bg-surface-ground"
+>
+  <Container>
+    <div class="mx-auto flex max-w-4xl flex-col gap-10">
+      <SectionHeader title={contactFaqSectionData.title} align="center" />
+      <FaqAccordion items={faqItems} />
+    </div>
+  </Container>
+</section>

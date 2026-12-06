@@ -1,22 +1,17 @@
-# V4.0 Redesign & Post-Rebuild Audit Log
+# V4.0 Tier 3 Storytelling Redesign & Post-Rebuild Audit Log
 
 ## Scope
 
-- Upgraded [non-profit_main](file:///home/dni/DevHub/Showcase/non-profit_main) through `REDESIGN_v4.md` (Step 1 Blueprint -> Step 2 Total DOM Mutation & V4 Rebuild -> Step 3 Security, SEO & Build Gates).
-- Target Preset: **Preset 29 — Organic Modern** (`BOTANICAL_MASK`) preserving Yayasan Bumi Bersama's parchment (`#f7f6f0`) and highland forest (`#1e3a2b` / `#172a21`) identity with WCAG-calibrated terracotta CTA (`#b54b25`).
+- Rebuilt [non-profit_main](file:///home/dni/DevHub/Showcase/non-profit_main) as a **Tier 3 Interactive Storytelling Architecture (`HIGH_RATE_STORYTELLING_GSAP`)** locked to **Preset 73: Archival Fieldwork Monolith** (`typography_alt`: `Newsreader` + `Commissioner` + `JetBrains Mono`) with a **Hybrid Limestone (`#f7f6f0` / `#eceae0`) + Deep Forest (`#13241b` / `#193024`)** pacing arc.
+- Replaced the horizontal card track in [HomeProgramRail.astro](file:///home/dni/DevHub/Showcase/non-profit_main/src/components/homePage/HomeProgramRail.astro) with an airy 3D film-roll intro (`perspective: 800px`), a sticky expanding aperture stage (`lg:h-[360vh]` + `lg:sticky lg:top-20`) with GPU `clip-path` dwell-and-wipe transitions across all 4 field programs + interactive chapter selector buttons, and a `1px` vertical hairline charter outro (`aperture-outro`).
+- Upgraded [AboutMilestoneChronicle.astro](file:///home/dni/DevHub/Showcase/non-profit_main/src/components/aboutPage/AboutMilestoneChronicle.astro) and `bindArchChronicle` in [GsapMotion.ts](file:///home/dni/DevHub/Showcase/non-profit_main/src/scripts/GsapMotion.ts) to CSS `lg:sticky lg:top-20` + scrubbed `ScrollTrigger` upward `clipPath` mask peels, `yPercent` parallax, and `surfaceTone` transitions with zero-JS mobile interleaving; fixed cold Lighthouse CLS on [AboutHero.astro](file:///home/dni/DevHub/Showcase/non-profit_main/src/components/aboutPage/AboutHero.astro) (`subpage-headline` + outer `aspect-21/9` container + `decoding="async"`) and WCAG AA contrast (`text-cta-hover` `#963b1a`) on `#eceae0` / `#e4ebe5` labels.
+- Generated bespoke `3:4` documentary fieldwork portraits for Dr. Maya Lin (`leader-maya-lin.jpg`), Bapak Made Suarta (`leader-made-suarta.jpg`), and Rina Kusumastuti, M.Ed (`leader-rina-kusumastuti.jpg`) in `src/assets/images/`, rebuilt [AboutLeadershipRoster.astro](file:///home/dni/DevHub/Showcase/non-profit_main/src/components/aboutPage/AboutLeadershipRoster.astro) with staggered `aspect-4/5` frames (`md:mt-10` center elder elevation) and Mandate/Territory ledgers, and implemented `bindLeadershipRoster` in [GsapMotion.ts](file:///home/dni/DevHub/Showcase/non-profit_main/src/scripts/GsapMotion.ts) (`scaleX` top rule draw, `clip-path` upward folio unveil, and scrubbed counterweight ridge parallax on desktop).
 
-## Key Fixes Applied
+## Final Verification Evidence
 
-- Replaced malformed `<!usr/bin/env html>`, missing canonicals, missing `og:image`, and missing `robots.txt` / `sitemap-0.xml` / `404.astro` / `public/_headers`.
-- Replaced top hamburger drawer with Bottom Dynamic Capsule (`id="mobile-nav-container"`) and `pb-24 md:pb-0` clearance.
-- Migrated all interactive components to Svelte 5 Runes (`$props()`, `$state()`, `$derived()`, native events, keyed `{#each}`) and converted static FAQs to 0-JS `<details>` (`4/4` islands ceiling met).
-- Replaced 12+ external Unsplash image URLs and raw `<img>` tags in `.astro` with 8 cohesive local images in `src/assets/images/` optimized via Astro `<Image />` and `getImage()`.
-- Removed all Tailwind v3 utilities, blacklisted `'Plus Jakarta Sans'`, eyebrows above headings, em/en-dashes, `example.com` strings, and blinking `[PERLU DATA CLIENT]` placeholders.
-- Added `publicHoistPattern: ["*sharp*"]` in `pnpm-workspace.yaml` so Astro's build prerender chunks resolve the installed `sharp@0.35.3` package cleanly.
-
-## Final Verification Status
-
-- `vp check`: PASS (0 warnings, 0 errors)
-- `vp run build` (`astro build`): PASS (9 pages + `sitemap-0.xml`, 0 errors, 0 warnings)
-- `audit-code-security.mjs`: PASS (`4/4` islands, `0` errors, `0` warnings, `23.7 KB` gzip JS)
-- `google-seo-shield/scripts/audit-dist.mjs ./dist --strict-launch`: PASS (`0` errors, `0` warnings)
+- `pnpm exec vp check`: **PASS** (`40` files formatted, `0` warnings, `0` lint/type errors in `63` files)
+- `pnpm run build`: **PASS** (`5` static pages + `sitemap-0.xml`, `0` errors, `0` warnings)
+- `node ~/.gemini/config/plugins/byddlk-v4-guardrails/scripts/audit-code-security.mjs . --tier=3`: **PASS** (`80` src files scanned, `4/4` Svelte islands, `0` errors, `0` warnings, `26.7 KB` gzip non-deferred JS within `<= 30 KB` budget, largest image `351.6 KB`; leadership WebPs `99 KB`, `120 KB`, `131 KB`)
+- `node /home/dni/.gemini/config/skills/google-seo-shield/scripts/audit-dist.mjs ./dist --strict-launch`: **PASS** (`0` errors, `0` warnings, `1%` max 4-gram route overlap)
+- **Chrome DevTools MCP Lighthouse (`/about/`, Desktop):** Accessibility `100`, Best Practices `100`, SEO `100`, Agentic Browsing `100` (`51` passed, `0` failed; `desktop_about_leadership.png` & `mobile_about_leadership_375.png` verified)
+- **Mobile `375x812` & `prefers-reduced-motion: reduce` (`/about/` `#leadership`):** `overflowX: false`, `lenisActive: false`, `pinSpacers: 0`, all 3 portraits loaded (`896x1200`), `mediaTransforms: ["none",...]`; under `prefers-reduced-motion: reduce`, `lenisActive: false`, `cardTransforms: ["none",...]`, `frameClips: ["none",...]`, `hiddenCount: 0`.

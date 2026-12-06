@@ -1,0 +1,52 @@
+---
+import Container from "../base/Container.astro";
+import KineticHeading from "../base/KineticHeading.astro";
+import { contactHeroData } from "./ContactHero.data.js";
+---
+
+<section
+  data-motion="hero-exit"
+  class="relative overflow-x-clip bg-surface-ground pt-16 pb-20 md:pt-24 md:pb-28"
+>
+  <Container>
+    <div
+      data-motion-hero-fg
+      class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
+    >
+      <div class="lg:col-span-6">
+        <KineticHeading
+          class="subpage-headline font-light text-ink-primary"
+          segments={[
+            { text: contactHeroData.headlineLead },
+            {
+              text: contactHeroData.headlineAccent,
+              accentClass: "font-normal italic text-cta-primary",
+            },
+          ]}
+        />
+      </div>
+
+      <div class="hero-text-step-2 flex flex-col gap-6 lg:col-span-6">
+        <p class="font-display text-2xl font-light leading-relaxed text-ink-muted md:text-3xl">
+          {contactHeroData.leadCopy}
+        </p>
+
+        <nav
+          aria-label="Contact page sections"
+          class="hero-text-step-3 flex flex-wrap gap-2.5 pt-2"
+        >
+          {
+            contactHeroData.anchors.map((anchor) => (
+              <a
+                href={anchor.href}
+                class="btn-thunk inline-flex min-h-11 items-center rounded-button border border-border-subtle bg-surface-panel px-4 py-2 text-xs font-medium text-ink-primary hover:bg-surface-forest hover:text-ink-inverse"
+              >
+                {anchor.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+  </Container>
+</section>

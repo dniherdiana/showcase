@@ -19,7 +19,7 @@ const {
 ---
 
 <div
-  class={`flex flex-col gap-3 ${align === "center" ? "mx-auto max-w-3xl text-center items-center" : "max-w-2xl"} ${className}`}
+  class={`flex flex-col gap-4 ${align === "center" ? "mx-auto max-w-3xl text-center items-center" : "max-w-2xl"} ${className}`}
 >
   <h2
     data-motion={split ? "split-headline" : undefined}
@@ -30,7 +30,8 @@ const {
   {
     description && (
       <p
-        class={`text-base leading-relaxed max-w-prose ${inverse ? "text-ink-inverse-muted" : "text-ink-muted"}`}
+        data-motion="text-rise"
+        class={`max-w-prose text-base leading-relaxed ${inverse ? "text-ink-inverse-muted" : "text-ink-muted"}`}
       >
         {description}
       </p>

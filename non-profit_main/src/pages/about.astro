@@ -1,9 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import AboutContent from "../components/aboutPage/AboutContent.astro";
-import { aboutData } from "../components/aboutPage/about.data.js";
+import AboutHero from "../components/aboutPage/AboutHero.astro";
+import AboutMilestoneChronicle from "../components/aboutPage/AboutMilestoneChronicle.astro";
+import AboutLeadershipRoster from "../components/aboutPage/AboutLeadershipRoster.astro";
+import AboutFieldStories from "../components/aboutPage/AboutFieldStories.astro";
+import AboutDispatchLedger from "../components/aboutPage/AboutDispatchLedger.astro";
+import { aboutHeroData } from "../components/aboutPage/AboutHero.data.js";
 ---
 
-<Layout title={aboutData.meta.title} description={aboutData.meta.description}>
-  <AboutContent />
+<Layout
+  title={aboutHeroData.meta.title}
+  description={aboutHeroData.meta.description}
+  breadcrumbs={aboutHeroData.breadcrumbs}
+>
+  <AboutHero />
+  <AboutMilestoneChronicle />
+  <AboutLeadershipRoster />
+  <AboutFieldStories />
+  <AboutDispatchLedger />
 </Layout>

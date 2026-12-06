@@ -1,80 +1,118 @@
 ---
-import { Image } from 'astro:assets';
-import contactLondonImg from '../../assets/images/contact-london.webp';
-import { contactPageData } from './Contact.data.js';
-import { sanitizeUrl } from '../../utils/sanitizeUrl';
+import { Image } from "astro:assets";
+import contactLondonImg from "../../assets/images/contact-london.webp";
+import { contactChannelsData } from "./ContactChannels.data.js";
+import { sanitizeUrl } from "../../utils/sanitizeUrl";
 
-const mapsHref = sanitizeUrl('https://maps.google.com/?q=London');
+const mapsHref = sanitizeUrl(contactChannelsData.locationFigure.mapsUrl);
 ---
 
-<div class="lg:col-span-5 flex flex-col gap-6">
+<div
+  class="lg:col-span-5 flex flex-col gap-4 md:gap-6 will-change-transform"
+  data-motion="contact-channels"
+>
   <a
-    href="tel:+442079460821"
-    class="framer-card p-6 border-l-4 border-l-emerald-400 flex flex-col gap-1.5 group"
+    href={contactChannelsData.phoneCard.href}
+    data-motion="contact-channel-card"
+    class="p-4 md:p-6 border-l border-l-emerald-400 flex flex-col gap-1.5 group"
   >
     <span class="text-xs font-mono text-emerald-400 font-bold uppercase">
-      Direct Studio Phone
+      {contactChannelsData.phoneCard.label}
     </span>
-    <span class="font-display font-bold text-2xl text-text-main group-hover:text-emerald-400 transition-colors duration-150">
-      {contactPageData.phoneDisplay}
+    <span
+      class="font-display font-bold text-lg md:text-2xl text-text-main group-hover:text-emerald-400 transition-colors duration-150"
+    >
+      {contactChannelsData.phoneCard.display}
     </span>
-    <span class="text-xs font-mono text-text-muted">For urgent venue checks and touring holds</span>
+    <span class="text-xs font-mono text-text-muted">
+      {contactChannelsData.phoneCard.note}
+    </span>
   </a>
 
   <a
-    href={`mailto:${contactPageData.emailDisplay}`}
-    class="framer-card p-6 border-l-4 border-l-accent-orange flex flex-col gap-1.5 group"
+    href={contactChannelsData.emailCard.href}
+    data-motion="contact-channel-card"
+    class="p-4 md:p-6 border-l border-l-accent-orange flex flex-col gap-1.5 group"
   >
     <span class="text-xs font-mono text-accent-orange font-bold uppercase">
-      Official Email
+      {contactChannelsData.emailCard.label}
     </span>
-    <span class="font-display font-bold text-xl sm:text-2xl text-text-main group-hover:text-accent-orange transition-colors duration-150 break-all">
-      {contactPageData.emailDisplay}
+    <span
+      class="font-display font-bold text-lg sm:text-2xl text-text-main group-hover:text-accent-orange transition-colors duration-150 break-all"
+    >
+      {contactChannelsData.emailCard.display}
     </span>
-    <span class="text-xs font-mono text-text-muted">For RFP documents, CAD plots, and tender briefs</span>
+    <span class="text-xs font-mono text-text-muted">
+      {contactChannelsData.emailCard.note}
+    </span>
   </a>
 
-  <div class="bg-dark-card p-6 sm:p-8 border border-dark-border border-l-4 border-l-accent-lime flex flex-col gap-4 font-mono">
+  <div
+    data-motion="contact-channel-card"
+    class="bg-dark-card p-4 sm:p-8 border-l border-l-accent-lime flex flex-col gap-3 md:gap-4 font-mono"
+  >
     <h3 class="font-bold text-text-main uppercase text-sm">
-      {contactPageData.officeName}
+      {contactChannelsData.officeCard.name}
     </h3>
     <div class="flex flex-col gap-3 text-xs text-text-muted">
       <div>
-        <strong class="text-text-main block mb-1">Address</strong>
-        <span>{contactPageData.officeAddress}</span>
+        <strong class="text-text-main block mb-1">
+          {contactChannelsData.officeCard.addressLabel}
+        </strong>
+        <span>{contactChannelsData.officeCard.address}</span>
       </div>
       <div>
-        <strong class="text-text-main block mb-1">Studio Hours</strong>
-        <span class="text-text-main">{contactPageData.officeHours}</span>
+        <strong class="text-text-main block mb-1">
+          {contactChannelsData.officeCard.hoursLabel}
+        </strong>
+        <span class="text-text-main"
+          >{contactChannelsData.officeCard.hours}</span
+        >
       </div>
     </div>
   </div>
 
-  <figure class="border border-dark-border bg-dark-surface overflow-hidden">
-    <div class="aspect-video overflow-hidden">
-      <Image
-        src={contactLondonImg}
-        alt="London studio district architectural skyline"
-        loading="lazy"
-        decoding="async"
-        sizes="(max-width: 1024px) 100vw, 40vw"
-        class="w-full h-full object-cover"
-      />
+  <figure
+    class="bg-dark-surface overflow-hidden"
+    data-motion="contact-map-figure"
+  >
+    <div
+      class="aspect-video overflow-hidden will-change-transform"
+      data-motion="contact-map-frame"
+    >
+      <div
+        class="w-full h-full will-change-transform"
+        data-motion="contact-map-media"
+      >
+        <Image
+          src={contactLondonImg}
+          alt={contactChannelsData.locationFigure.imageAlt}
+          loading="lazy"
+          decoding="async"
+          sizes="(max-width: 1024px) 100vw, 40vw"
+          class="w-full h-full object-cover"
+        />
+      </div>
     </div>
-    <figcaption class="p-5 border-t border-dark-border flex items-center justify-between gap-4 font-mono">
+    <figcaption
+      data-motion="contact-map-caption"
+      class="p-4 md:p-5 flex items-center justify-between gap-4 font-mono"
+    >
       <div>
         <span class="text-xs text-accent-orange font-bold uppercase">
-          North Dock District, London
+          {contactChannelsData.locationFigure.district}
         </span>
-        <p class="text-xs text-text-main font-bold mt-1">100 Sample Yard, E0 0XX</p>
+        <p class="text-xs text-text-main font-bold mt-1">
+          {contactChannelsData.locationFigure.shortAddress}
+        </p>
       </div>
       <a
         href={mapsHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-thunk min-h-11 px-4 py-2 border border-dark-border text-xs text-accent-lime font-bold uppercase hover:border-white/40 inline-flex items-center shrink-0"
+        class="btn-thunk min-h-11 px-4 py-2 text-xs text-accent-lime font-bold uppercase inline-flex items-center shrink-0"
       >
-        Open Map
+        {contactChannelsData.locationFigure.mapCtaLabel}
       </a>
     </figcaption>
   </figure>

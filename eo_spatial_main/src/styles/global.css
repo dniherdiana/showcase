@@ -391,6 +391,226 @@ html.reveal-ready [data-reveal="visible"] {
   }
 }
 
+@media (max-width: 767px) {
+  /* Native Horizontal Scroll-Snap Rails (Mobile Only) */
+  .mobile-snap-rail {
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-snap-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Responsive Equipment Spec Table -> Stacked Mobile Cards (Zero Duplicate DOM) */
+  .mobile-spec-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .mobile-spec-table,
+  .mobile-spec-table tbody,
+  .mobile-spec-table tr,
+  .mobile-spec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .mobile-spec-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background-color: var(--color-dark-surface);
+  }
+
+  .mobile-spec-table tr {
+    background-color: var(--color-dark-bg);
+    border: 1px solid var(--color-dark-border);
+    border-left: 3px solid var(--color-accent-orange);
+    padding: 0.875rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-spec-table td {
+    padding: 0;
+    border: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .mobile-spec-table td:first-child {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.125rem;
+    border-bottom: 1px solid var(--color-dark-border);
+  }
+
+  .mobile-spec-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .mobile-spec-table td:first-child::before {
+    display: none;
+  }
+
+  /* Premium Mobile Floating Menu Open/Close Choreography (GPU-Only) */
+  .mobile-nav-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 220ms cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 220ms;
+  }
+
+  .mobile-nav-backdrop[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 320ms var(--ease-reveal),
+      visibility 0s linear 0s;
+  }
+
+  .mobile-nav-sheet {
+    transform-origin: bottom center;
+    will-change: transform, opacity, clip-path;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    clip-path: inset(24% 4% 0% 4%);
+    transition:
+      transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+      clip-path 240ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 190ms cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 250ms;
+  }
+
+  #mobile-nav-container[data-menu-open="true"] .mobile-nav-sheet {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0% 0% 0% 0%);
+    transition:
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      clip-path 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms ease-out,
+      visibility 0s linear 0s;
+    transition:
+      transform 440ms linear(0, 0.38 14%, 0.92 36%, 1.025 58%, 0.996 78%, 1),
+      clip-path 380ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 240ms ease-out,
+      visibility 0s linear 0s;
+  }
+
+  .mobile-nav-beam {
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition:
+      transform 180ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 160ms ease-out;
+  }
+
+  #mobile-nav-container[data-menu-open="true"] .mobile-nav-beam {
+    transform: scaleX(1);
+    opacity: 1;
+    transition:
+      transform 420ms var(--ease-reveal) 70ms,
+      opacity 200ms ease-out 50ms;
+  }
+
+  .mobile-nav-header {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition:
+      transform 160ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 140ms ease-out;
+  }
+
+  #mobile-nav-container[data-menu-open="true"] .mobile-nav-header {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 320ms var(--ease-reveal) 45ms,
+      opacity 240ms ease-out 45ms;
+  }
+
+  .mobile-nav-close-icon {
+    transform: rotate(-90deg) scale(0.75);
+    transition: transform 180ms cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  #mobile-nav-container[data-menu-open="true"] .mobile-nav-close-icon {
+    transform: rotate(0deg) scale(1);
+    transition: transform 380ms var(--ease-reveal) 90ms;
+  }
+
+  .mobile-nav-item {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      transform 140ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 120ms ease-out;
+  }
+
+  #mobile-nav-container[data-menu-open="true"] .mobile-nav-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 360ms var(--ease-reveal) calc(85ms + var(--nav-i, 0) * 42ms),
+      opacity 260ms ease-out calc(85ms + var(--nav-i, 0) * 42ms);
+  }
+
+  .mobile-nav-capsule {
+    transform-origin: bottom center;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1) 70ms,
+      opacity 240ms ease-out 70ms,
+      visibility 0s linear 0s;
+    transition:
+      transform 360ms linear(0, 0.42 16%, 0.94 40%, 1.02 62%, 1) 70ms,
+      opacity 240ms ease-out 70ms,
+      visibility 0s linear 0s;
+  }
+
+  #mobile-nav-container[data-menu-open="true"] .mobile-nav-capsule {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 12px, 0) scale(0.94);
+    transition:
+      transform 200ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 160ms ease-out,
+      visibility 0s linear 200ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -408,6 +628,17 @@ html.reveal-ready [data-reveal="visible"] {
     transform: none;
     clip-path: none;
     filter: none;
+  }
+  .mobile-nav-backdrop,
+  .mobile-nav-sheet,
+  .mobile-nav-beam,
+  .mobile-nav-header,
+  .mobile-nav-close-icon,
+  .mobile-nav-item,
+  .mobile-nav-capsule {
+    transition: none;
+    transform: none;
+    clip-path: none;
   }
   .hero-word,
   .hero-meta-sweep,

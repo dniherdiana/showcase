@@ -1,0 +1,41 @@
+import { siteBrand, siteContact } from './Site.data.js';
+
+export const footerData = {
+  shortMark: siteBrand.shortMark,
+  brandName: siteBrand.name,
+  demoBanner: siteBrand.demoBanner,
+  summary:
+    'From arena concerts and warehouse shows to corporate launches and private galas, Stagegrid brings creative and technical production together under one lead.',
+  regions: siteContact.regions,
+  navigationHeading: 'Explore Stagegrid',
+  navigationLinks: [
+    { label: 'Home', href: '/' },
+    { label: 'Event Portfolio', href: '/portfolio' },
+    { label: 'Services & Equipment', href: '/services' },
+    { label: 'About Stagegrid', href: '/about' },
+    { label: 'Contact & Office', href: '/contact' },
+  ],
+  disciplinesHeading: 'Disciplines',
+  disciplineLinks: [
+    { label: 'Stage Engineering', href: '/services#staging' },
+    { label: 'Concerts & Tours', href: '/services#concert' },
+    { label: 'Nightlife & Club Stages', href: '/services#nightlife' },
+    { label: 'Corporate Launches', href: '/services#corporate' },
+    { label: 'Premium Brand Galas', href: '/services#premium' },
+  ],
+  studioHeading: siteContact.officeShortName,
+  headquartersLabel: 'Headquarters',
+  headquartersAddress: siteContact.officeAddress,
+  phoneLabel: 'Call the studio',
+  phoneDisplay: siteContact.phoneDisplay,
+  phoneHref: siteContact.phoneHref,
+  emailLabel: 'Email our team',
+  emailDisplay: siteContact.emailDisplay,
+  emailHref: siteContact.emailHref,
+  legalName: siteBrand.legalName,
+  legalDisclaimer: siteBrand.legalDisclaimer,
+  clockPrefix: 'LONDON TIME',
+  clockFallback: '09:00:00 GMT',
+  backToTopLabel: 'Back to Top',
+  backToTopHref: '#main-header',
+};

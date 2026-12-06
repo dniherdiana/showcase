@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import { mediaLibrary, type MediaKey } from "../../utils/media";
+import { aboutMilestoneChronicleData } from "./AboutMilestoneChronicle.data.js";
+
+const mobileColClasses = [
+  "col-start-1",
+  "col-start-2",
+  "col-start-3",
+  "col-start-4",
+];
+const desktopLayerClasses = ["lg:z-40", "lg:z-30", "lg:z-20", "lg:z-10"];
+---
+
+<section
+  data-motion="arch-chronicle"
+  class="section-wrapper relative overflow-x-clip bg-surface-ground transition-colors duration-700 ease-(--ease-editorial) scroll-mt-24"
+>
+  <Container>
+    <div class="mx-auto mb-6 flex max-w-3xl flex-col gap-3 lg:mb-16 lg:max-w-none lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div class="lg:col-span-6">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-primary"
+        >
+          {aboutMilestoneChronicleData.title}
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <p
+          data-motion="text-rise"
+          class="max-w-prose text-base leading-relaxed text-ink-muted md:text-lg"
+        >
+          {aboutMilestoneChronicleData.description}
+        </p>
+      </div>
+    </div>
+
+    <div class="mb-3 flex items-center justify-between font-mono text-xs text-ink-muted lg:hidden">
+      <span class="tabular-nums text-cta-hover">0{aboutMilestoneChronicleData.items.length} Milestones</span>
+      <span class="inline-flex items-center gap-1.5">
+        <span>Swipe timeline</span>
+        <Icon name="arrow-right" class="h-3.5 w-3.5 text-cta-primary" />
+      </span>
+    </div>
+
+    <div class="mobile-rail-snap -mx-4 grid grid-flow-col auto-cols-[84vw] grid-rows-[auto_auto] gap-x-4 gap-y-4 overflow-x-auto snap-x snap-mandatory px-4 pb-2 sm:-mx-6 sm:auto-cols-[72vw] sm:px-6 lg:mx-0 lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-12 lg:grid-rows-none lg:items-stretch lg:gap-16 lg:overflow-visible lg:px-0 lg:pb-0">
+      <div
+        data-motion-arch-left
+        class="contents lg:col-span-5 lg:flex lg:flex-col"
+      >
+        {
+          aboutMilestoneChronicleData.items.map((item, idx) => (
+            <article
+              data-motion-arch-step
+              data-tone={item.surfaceTone}
+              class={`row-start-2 ${mobileColClasses[idx] ?? "col-start-1"} flex flex-col justify-start gap-3 pb-2 lg:row-auto lg:col-auto lg:min-h-[78vh] lg:justify-center lg:gap-4 lg:pb-0`}
+            >
+              <h3 class="font-display text-2xl font-light leading-snug text-ink-primary sm:text-3xl lg:text-4xl">
+                {item.title}
+              </h3>
+
+              <p class="font-mono text-xs font-medium uppercase tracking-wider text-cta-hover tabular-nums">
+                Year {item.year}
+              </p>
+
+              <p class="max-w-prose text-base leading-relaxed text-ink-muted">
+                {item.description}
+              </p>
+
+              <div class="pt-2">
+                <a
+                  href={item.ctaHref}
+                  data-motion="magnetic-cta"
+                  data-cursor="Explore"
+                  class="btn-thunk inline-flex min-h-11 items-center gap-2 rounded-button border border-border-subtle bg-surface-panel px-5 py-2.5 text-xs font-medium text-ink-primary hover:border-surface-forest hover:bg-surface-forest hover:text-ink-inverse"
+                >
+                  <span>{item.ctaLabel}</span>
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="contents lg:col-span-7 lg:block lg:self-stretch">
+        <div
+          data-motion-arch-right
+          class="contents lg:sticky lg:top-20 lg:flex lg:h-[calc(100svh-5rem)] lg:items-center"
+        >
+          <div class="contents lg:relative lg:aspect-4/3 lg:w-full lg:max-h-[580px] lg:overflow-hidden lg:bg-surface-muted">
+            {
+              aboutMilestoneChronicleData.items.map((item, idx) => {
+                const imgAsset = mediaLibrary[item.imageKey as MediaKey];
+                return (
+                  <figure
+                    data-motion-arch-plate
+                    data-index={aboutMilestoneChronicleData.items.length - idx}
+                    class={`row-start-1 ${mobileColClasses[idx] ?? "col-start-1"} snap-start ${desktopLayerClasses[idx] ?? "lg:z-10"} aspect-16/10 w-full overflow-hidden bg-surface-muted lg:row-auto lg:col-auto lg:aspect-auto lg:absolute lg:inset-0`}
+                  >
+                    <div data-motion-arch-media class="h-full w-full">
+                      <Image
+                        src={imgAsset}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        sizes="(max-width: 1024px) 100vw, 56vw"
+                        class="h-full w-full object-cover"
+                      />
+                    </div>
+                  </figure>
+                );
+              })
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

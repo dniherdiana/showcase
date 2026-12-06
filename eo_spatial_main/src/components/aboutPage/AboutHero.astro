@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import HeroKineticLines from "../common/HeroKineticLines.astro";
+import aboutBackstageImg from "../../assets/images/about-backstage.webp";
+import { aboutHeroData } from "./AboutHero.data.js";
+---
+
+<!-- Editorial About Hero -->
+<section
+  class="relative overflow-x-clip py-6 md:py-20 lg:py-28 lg:min-h-[78svh] flex flex-col lg:flex-row lg:items-center"
+>
+  <!-- Right 60% Half-Bleed Backstage Image (No Figcaption) -->
+  <div
+    class="order-2 lg:order-0 mt-7 md:mt-10 lg:mt-0 w-full aspect-16/10 lg:aspect-auto lg:w-3/5 lg:absolute lg:inset-y-0 lg:right-0 overflow-hidden bg-dark-surface z-0"
+  >
+    <Image
+      src={aboutBackstageImg}
+      alt={aboutHeroData.heroImageAlt}
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      sizes="(max-width: 1024px) 100vw, 60vw"
+      class="w-full h-full object-cover object-center"
+    />
+    <!-- Narrow Feathered Left Seam (Lets Photo Show Directly Behind Overlapping Headline) -->
+    <div
+      aria-hidden="true"
+      class="hidden lg:block absolute inset-y-0 left-0 w-1/4 bg-linear-to-r from-dark-bg via-dark-bg/45 to-transparent pointer-events-none"
+    >
+    </div>
+    <!-- Subtle Top & Bottom Edge Vignettes -->
+    <div
+      aria-hidden="true"
+      class="hidden lg:block absolute inset-x-0 top-0 h-20 bg-linear-to-b from-dark-bg/55 to-transparent pointer-events-none"
+    >
+    </div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-dark-bg/75 to-transparent pointer-events-none"
+    >
+    </div>
+  </div>
+
+  <!-- Copy Column (Overlaps Deeply Into Visible 60% Half-Bleed Photo on Desktop) -->
+  <Container class="order-1 lg:order-0 relative z-20 w-full">
+    <div class="lg:max-w-4xl flex flex-col gap-3.5 md:gap-5 lg:pointer-events-none">
+      <h1
+        class="text-[clamp(2rem,8.2vw,2.75rem)] md:text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold tracking-tight leading-tight uppercase text-balance lg:mix-blend-difference"
+      >
+        <HeroKineticLines
+          topText={aboutHeroData.heroTitle}
+          accentText={aboutHeroData.heroTitleAccent}
+          topClass="text-text-main lg:text-text-main/85"
+          accentClass="text-accent-orange lg:text-text-main/90"
+        />
+      </h1>
+      <p
+        class="hero-meta-sweep font-mono text-xs uppercase tracking-widest text-accent-lime max-w-xl"
+      >
+        {aboutHeroData.heroMeta}
+      </p>
+      <p
+        class="hero-subcopy-flow text-text-main/85 text-base sm:text-xl leading-relaxed max-w-lg"
+      >
+        {aboutHeroData.heroSubtitle}
+      </p>
+    </div>
+  </Container>
+</section>

@@ -1,9 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PortfolioSection from '../components/portfolioPage/PortfolioSection.astro';
-import { portfolioPageData } from '../components/portfolioPage/Portfolio.data.js';
+import PortfolioHero from '../components/portfolioPage/PortfolioHero.astro';
+import PortfolioCatalog from '../components/portfolioPage/PortfolioCatalog.astro';
+import ClosingCta from '../components/common/ClosingCta.astro';
+import { portfolioPageMeta, portfolioCtaData } from '../components/portfolioPage/PortfolioHero.data.js';
 ---
 
-<Layout title={portfolioPageData.metaTitle} description={portfolioPageData.metaDescription}>
-  <PortfolioSection />
+<Layout title={portfolioPageMeta.metaTitle} description={portfolioPageMeta.metaDescription}>
+  <PortfolioHero />
+  <PortfolioCatalog />
+  <ClosingCta
+    heading={portfolioCtaData.heading}
+    ctaLabel={portfolioCtaData.ctaLabel}
+    ctaHref={portfolioCtaData.ctaHref}
+  />
 </Layout>

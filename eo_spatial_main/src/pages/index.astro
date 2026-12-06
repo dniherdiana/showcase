@@ -2,9 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import HomeHero from "../components/homePage/HomeHero.astro";
 import HomeShowcase from "../components/homePage/HomeShowcase.astro";
-import HomeCapabilities from "../components/homePage/HomeCapabilities.astro";
-import HomeFaqCta from "../components/homePage/HomeFaqCta.astro";
-import { homeHeroData } from "../components/homePage/HomeSections.data.js";
+import HomeFormats from "../components/homePage/HomeFormats.astro";
+import HomeAdvantages from "../components/homePage/HomeAdvantages.astro";
+import HomeCrewGallery from "../components/homePage/HomeCrewGallery.astro";
+import HomeFaq from "../components/homePage/HomeFaq.astro";
+import HomeCta from "../components/homePage/HomeCta.astro";
+import { homeHeroData } from "../components/homePage/HomeHero.data.js";
 ---
 
 <Layout
@@ -13,6 +16,9 @@ import { homeHeroData } from "../components/homePage/HomeSections.data.js";
 >
   <HomeHero />
   <HomeShowcase />
-  <HomeCapabilities />
-  <HomeFaqCta />
+  <HomeFormats />
+  <HomeAdvantages />
+  <HomeCrewGallery />
+  <HomeFaq />
+  <HomeCta />
 </Layout>

@@ -1,9 +1,11 @@
 ---
 import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import Button from "../base/Button.astro";
 import concertImg from "../../assets/images/concert-arena.webp";
 import premiumImg from "../../assets/images/premium-salon.webp";
 import launchImg from "../../assets/images/product-launch.webp";
-import { signatureBuilds } from "./HomeSections.data.js";
+import { homeShowcaseData, signatureBuilds } from "./HomeShowcase.data.js";
 
 const imageMap = {
   concertArena: concertImg,
@@ -18,38 +20,33 @@ const badgeStyles: Record<string, string> = {
 };
 ---
 
-<!-- 2-Column Pinned GSAP ScrollTrigger Card Stack (Desktop >= 1024px; Mobile Native Vertical Stack) -->
+<!-- 2-Column Pinned GSAP ScrollTrigger Card Stack (Desktop >= 1024px; Mobile Native Swipe Deck) -->
 <section
-  class="py-16 md:py-24 lg:py-0 lg:h-dvh lg:pt-20 lg:pb-6 lg:flex lg:items-center relative overflow-x-clip scroll-mt-20"
+  class="py-12 md:py-24 lg:py-0 lg:h-dvh lg:pt-20 lg:pb-6 lg:flex lg:items-center relative overflow-x-clip scroll-mt-20"
   data-motion="showcase-section"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+  <Container class="w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 lg:gap-12 items-center">
       <!-- Left Narrative Column -->
-      <div class="lg:col-span-4 flex flex-col gap-5">
+      <div class="lg:col-span-4 flex flex-col gap-3.5 md:gap-5">
         <h2
-          class="text-4xl sm:text-4xl font-display font-bold text-text-main tracking-tight uppercase leading-tight"
+          class="text-3xl md:text-4xl font-display font-bold text-text-main tracking-tight uppercase leading-tight"
         >
-          Signature Live <span class="text-accent-orange block">Builds</span>
+          {homeShowcaseData.headingTop}{" "}
+          <span class="text-accent-orange block">{homeShowcaseData.headingAccent}</span>
         </h2>
         <p class="font-mono text-xs uppercase tracking-widest text-accent-lime">
-          Arenas · Patron Galas · Keynote Reveals
+          {homeShowcaseData.subtitle}
         </p>
-        <p class="text-text-muted text-base leading-relaxed">
-          Three recent flagship productions built from raw structural CAD to
-          live show calling across London and San Francisco.
+        <p class="text-text-muted text-sm md:text-base leading-relaxed">
+          {homeShowcaseData.description}
         </p>
 
         <!-- Active Stack Indicator (Desktop Scroll Progress) -->
         <div class="hidden lg:flex flex-col gap-2 pt-2">
-          <div
-            class="flex items-center justify-between font-mono text-xs tabular-nums"
-          >
-            <span class="text-text-muted uppercase tracking-wider"
-              >Active Build</span
-            >
-            <span class="text-text-main font-bold">
-              <span data-motion-index>01</span> / 0{signatureBuilds.length}
+          <div class="font-mono text-xs">
+            <span class="text-text-muted uppercase tracking-wider">
+              {homeShowcaseData.activeBuildLabel}
             </span>
           </div>
           <div class="h-0.5 w-full bg-dark-border overflow-hidden">
@@ -62,22 +59,19 @@ const badgeStyles: Record<string, string> = {
           </div>
         </div>
 
-        <div class="pt-2">
-          <a
-            href="/portfolio"
-            class="btn-thunk btn-kinetic min-h-11 px-6 py-3 border border-dark-border text-text-main font-mono font-bold text-xs uppercase hover:border-white/40 hover:text-accent-lime"
-          >
-            <span class="btn-kinetic-track">
-              <span>View 6 Full Case Studies</span>
-              <span aria-hidden="true">View 6 Full Case Studies</span>
-            </span>
-          </a>
+        <div class="pt-1 md:pt-2">
+          <Button
+            href={homeShowcaseData.ctaHref}
+            label={homeShowcaseData.ctaLabel}
+            variant="outline"
+            size="md"
+          />
         </div>
       </div>
 
       <!-- Right Column: Viewport-Fitted Stacked Card Flip Deck -->
       <div
-        class="lg:col-span-8 flex flex-col gap-8 lg:block lg:relative lg:h-[min(520px,calc(100dvh-10rem))] perspective-[1400px]"
+        class="lg:col-span-8 mobile-snap-rail flex flex-row overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-1 gap-3.5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:flex-col md:gap-8 lg:block lg:relative lg:h-[min(520px,calc(100dvh-10rem))] perspective-[1400px]"
         data-motion="showcase-deck"
       >
         {
@@ -86,7 +80,7 @@ const badgeStyles: Record<string, string> = {
             const badgeColor = badgeStyles[proj.accent] ?? badgeStyles.orange;
             return (
               <article
-                class="bg-dark-bg border border-dark-bg border-l-accent-orange p-5 sm:p-6 lg:p-7 group flex flex-col gap-4 lg:absolute lg:inset-0 lg:h-full will-change-transform"
+                class="w-[84vw] shrink-0 snap-start md:w-auto md:shrink bg-dark-surface md:bg-dark-bg border border-dark-border md:border-dark-bg border-l-2 md:border-l border-l-accent-orange p-4 sm:p-6 lg:p-7 group flex flex-col gap-3 md:gap-4 lg:absolute lg:inset-0 lg:h-full will-change-transform"
                 data-motion="stack-card"
                 data-card-index={idx}
               >
@@ -96,23 +90,23 @@ const badgeStyles: Record<string, string> = {
                     alt={proj.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    sizes="(max-width: 1024px) 84vw, 55vw"
                     class="w-full h-full object-cover transition-transform duration-700 ease-reveal group-hover:scale-103"
                   />
                 </div>
 
-                <div class="shrink-0 flex flex-col gap-2">
-                  <h3 class="text-xl sm:text-2xl font-display font-bold text-text-main group-hover:text-accent-orange transition-colors duration-150">
+                <div class="shrink-0 flex flex-col gap-1.5 md:gap-2">
+                  <h3 class="text-lg sm:text-2xl font-display font-bold text-text-main group-hover:text-accent-orange transition-colors duration-150">
                     {proj.title}
                   </h3>
-                  <p class="text-xs font-mono text-text-muted uppercase tracking-wider">
+                  <p class="text-[11px] md:text-xs font-mono text-text-muted uppercase tracking-wider">
                     {proj.category}
                   </p>
                   <p class="text-text-muted text-sm sm:text-base leading-relaxed max-w-2xl line-clamp-2">
                     {proj.summary}
                   </p>
                   <div
-                    class={`inline-flex w-fit border px-3 py-1 font-mono text-xs font-bold uppercase ${badgeColor}`}
+                    class={`inline-flex w-fit border px-2.5 md:px-3 py-1 font-mono text-[11px] md:text-xs font-bold uppercase ${badgeColor}`}
                   >
                     {proj.outcome}
                   </div>
@@ -122,6 +116,13 @@ const badgeStyles: Record<string, string> = {
           })
         }
       </div>
+
+      <p
+        aria-hidden="true"
+        class="md:hidden font-mono text-[11px] uppercase tracking-widest text-text-muted pt-1"
+      >
+        Swipe to browse productions
+      </p>
     </div>
-  </div>
+  </Container>
 </section>

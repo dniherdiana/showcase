@@ -1,0 +1,24 @@
+---
+import Container from '../base/Container.astro';
+import Button from '../base/Button.astro';
+
+interface Props {
+  heading: string;
+  ctaLabel: string;
+  ctaHref?: string;
+}
+
+const { heading, ctaLabel, ctaHref = '/contact' } = Astro.props;
+---
+
+<section class="py-12 md:py-20 text-center" data-reveal>
+  <Container size="narrow" class="flex flex-col items-center gap-4 md:gap-6">
+    <h2
+      data-motion="cta-split-title"
+      class="text-2xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+    >
+      {heading}
+    </h2>
+    <Button href={ctaHref} label={ctaLabel} variant="primary" size="lg" />
+  </Container>
+</section>

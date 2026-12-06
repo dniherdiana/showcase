@@ -1,0 +1,372 @@
+---
+import Button from "../base/Button.astro";
+import {
+  contactFormData,
+  meetingSlots,
+  eventCategoryOptions,
+} from "./ContactForm.data.js";
+
+const contactClientConfig = {
+  defaultSlot: contactFormData.defaultSlot,
+  emailHref: contactFormData.status.emailHref,
+  subjectPrefix: contactFormData.subjectPrefix,
+  validation: contactFormData.validation,
+};
+---
+
+<!-- Consultation Form -->
+<div class="lg:col-span-7">
+  <div
+    class="bg-dark-surface p-4 sm:p-10 border border-dark-border"
+    data-motion="contact-form-panel"
+  >
+    <div class="mb-5 md:mb-8 flex flex-col gap-1.5 md:gap-2" data-motion="contact-form-head">
+      <h2 class="text-xl sm:text-3xl font-display font-bold text-text-main">
+        {contactFormData.heading}
+      </h2>
+      <p class="font-mono text-xs text-accent-orange uppercase tracking-wider">
+        {contactFormData.subheading}
+      </p>
+    </div>
+
+    <form id="contact-form" class="flex flex-col gap-4 md:gap-6" novalidate>
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5"
+        data-motion="contact-form-row"
+      >
+        <div class="flex flex-col gap-2">
+          <label
+            for="contact-name"
+            class="text-xs font-mono text-text-muted uppercase"
+          >
+            {contactFormData.fields.nameLabel}
+          </label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            required
+            minlength="2"
+            autocomplete="name"
+            placeholder={contactFormData.fields.namePlaceholder}
+            class="w-full min-h-12 bg-dark-card border border-dark-border px-4 py-3 text-text-main placeholder-text-muted/50 focus-visible:outline-2 focus-visible:outline-accent-orange font-mono text-sm"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label
+            for="contact-company"
+            class="text-xs font-mono text-text-muted uppercase"
+          >
+            {contactFormData.fields.companyLabel}
+          </label>
+          <input
+            type="text"
+            id="contact-company"
+            name="company"
+            autocomplete="organization"
+            placeholder={contactFormData.fields.companyPlaceholder}
+            class="w-full min-h-12 bg-dark-card border border-dark-border px-4 py-3 text-text-main placeholder-text-muted/50 focus-visible:outline-2 focus-visible:outline-accent-orange font-mono text-sm"
+          />
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5"
+        data-motion="contact-form-row"
+      >
+        <div class="flex flex-col gap-2">
+          <label
+            for="contact-email"
+            class="text-xs font-mono text-text-muted uppercase"
+          >
+            {contactFormData.fields.emailLabel}
+          </label>
+          <input
+            type="email"
+            id="contact-email"
+            name="email"
+            required
+            inputmode="email"
+            spellcheck="false"
+            autocomplete="email"
+            placeholder={contactFormData.fields.emailPlaceholder}
+            class="w-full min-h-12 bg-dark-card border border-dark-border px-4 py-3 text-text-main placeholder-text-muted/50 focus-visible:outline-2 focus-visible:outline-accent-orange font-mono text-sm"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label
+            for="contact-phone"
+            class="text-xs font-mono text-text-muted uppercase"
+          >
+            {contactFormData.fields.phoneLabel}
+          </label>
+          <input
+            type="tel"
+            id="contact-phone"
+            name="phone"
+            required
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder={contactFormData.fields.phonePlaceholder}
+            class="w-full min-h-12 bg-dark-card border border-dark-border px-4 py-3 text-text-main placeholder-text-muted/50 focus-visible:outline-2 focus-visible:outline-accent-orange font-mono text-sm"
+          />
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5"
+        data-motion="contact-form-row"
+      >
+        <div class="flex flex-col gap-2">
+          <label
+            for="contact-category"
+            class="text-xs font-mono text-text-muted uppercase"
+          >
+            {contactFormData.fields.categoryLabel}
+          </label>
+          <select
+            id="contact-category"
+            name="category"
+            required
+            class="w-full min-h-12 bg-dark-card border border-dark-border px-4 py-3 text-text-main focus-visible:outline-2 focus-visible:outline-accent-orange font-mono text-sm"
+          >
+            <option value="" disabled selected>
+              {contactFormData.fields.categoryPlaceholder}
+            </option>
+            {
+              eventCategoryOptions.map((opt) => (
+                <option value={opt.value}>{opt.label}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label
+            for="contact-date"
+            class="text-xs font-mono text-text-muted uppercase"
+          >
+            {contactFormData.fields.dateLabel}
+          </label>
+          <input
+            type="date"
+            id="contact-date"
+            name="date"
+            class="w-full min-h-12 bg-dark-card border border-dark-border px-4 py-3 text-text-main focus-visible:outline-2 focus-visible:outline-accent-orange font-mono text-sm"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2" data-motion="contact-form-row">
+        <label
+          for="contact-message"
+          class="text-xs font-mono text-text-muted uppercase"
+        >
+          {contactFormData.fields.messageLabel}
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          required
+          minlength="10"
+          rows="4"
+          placeholder={contactFormData.fields.messagePlaceholder}
+          class="w-full bg-dark-card border border-dark-border p-4 text-text-main placeholder-text-muted/50 focus-visible:outline-2 focus-visible:outline-accent-orange font-sans text-base"
+        ></textarea>
+      </div>
+
+      <fieldset
+        data-motion="contact-form-row"
+        class="bg-dark-card p-4 md:p-5 border border-dark-border border-l-4 border-l-accent-lime flex flex-col gap-3"
+      >
+        <legend
+          class="text-xs font-mono text-accent-lime uppercase font-bold px-1"
+        >
+          {contactFormData.fields.slotsLegend}
+        </legend>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
+          {
+            meetingSlots.map((slot, idx) => (
+              <button
+                type="button"
+                data-slot={slot}
+                aria-pressed={idx === 2 ? "true" : "false"}
+                class={`slot-btn btn-thunk min-h-11 py-2.5 px-3 border font-bold ${
+                  idx === 2
+                    ? "border-accent-orange bg-accent-orange text-dark-bg"
+                    : "border-dark-border bg-dark-surface text-text-main hover:border-white/40"
+                }`}
+              >
+                {slot}
+              </button>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div data-motion="contact-form-row">
+        <Button
+          type="submit"
+          label={contactFormData.submitLabel}
+          variant="primary"
+          size="full"
+        />
+      </div>
+
+      <div
+        id="form-error"
+        role="alert"
+        class="hidden p-4 bg-dark-card border-l-4 border-l-accent-orange text-accent-orange text-xs font-mono font-bold"
+      >
+      </div>
+
+      <div
+        id="form-status"
+        role="status"
+        aria-live="polite"
+        class="hidden p-5 bg-dark-card border border-dark-border border-l-4 border-l-accent-lime flex flex-col gap-3"
+      >
+        <p class="text-accent-lime text-xs font-mono font-bold uppercase">
+          {contactFormData.status.heading}
+        </p>
+        <p class="text-text-muted text-sm leading-relaxed">
+          {contactFormData.status.description}
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            id="dispatch-email"
+            href={contactFormData.status.emailHref}
+            class="btn-thunk min-h-11 px-5 py-2.5 bg-accent-lime text-dark-bg font-mono font-bold text-xs uppercase inline-flex items-center"
+          >
+            {contactFormData.status.emailCtaLabel}
+          </a>
+          <a
+            href={contactFormData.status.phoneHref}
+            class="btn-thunk min-h-11 px-5 py-2.5 border border-dark-border text-text-main font-mono font-bold text-xs uppercase inline-flex items-center hover:border-white/40"
+          >
+            {contactFormData.status.phoneCtaLabel}
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script define:vars={{ contactClientConfig }}>
+  const form = document.getElementById("contact-form");
+  const errorBox = document.getElementById("form-error");
+  const statusBox = document.getElementById("form-status");
+  const emailLink = document.getElementById("dispatch-email");
+  const categorySelect = document.getElementById("contact-category");
+  const slotBtns = Array.from(document.querySelectorAll(".slot-btn"));
+
+  let selectedSlot = contactClientConfig.defaultSlot;
+
+  // Pre-select service category if ?service= query param matches an allowed option
+  const requestedService =
+    new URLSearchParams(window.location.search).get("service") ?? "";
+  if (categorySelect && requestedService) {
+    const validValues = Array.from(categorySelect.options).map((o) => o.value);
+    if (validValues.includes(requestedService)) {
+      categorySelect.value = requestedService;
+    }
+  }
+
+  slotBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedSlot =
+        btn.getAttribute("data-slot") || contactClientConfig.defaultSlot;
+      slotBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", "false");
+        b.classList.remove(
+          "border-accent-orange",
+          "bg-accent-orange",
+          "text-dark-bg",
+        );
+        b.classList.add(
+          "border-dark-border",
+          "bg-dark-surface",
+          "text-text-main",
+        );
+      });
+      btn.setAttribute("aria-pressed", "true");
+      btn.classList.add(
+        "border-accent-orange",
+        "bg-accent-orange",
+        "text-dark-bg",
+      );
+      btn.classList.remove(
+        "border-dark-border",
+        "bg-dark-surface",
+        "text-text-main",
+      );
+    });
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form) return;
+
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "").trim();
+    const company = String(data.get("company") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phoneDigits = String(data.get("phone") ?? "").replace(/[^0-9]/g, "");
+    const category = String(data.get("category") ?? "").trim();
+    const eventDate = String(data.get("date") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    let validationError = "";
+    let invalidFieldId = "";
+    if (name.length < 2) {
+      validationError = contactClientConfig.validation.name;
+      invalidFieldId = "contact-name";
+    } else if (!email.includes("@") || email.length < 5) {
+      validationError = contactClientConfig.validation.email;
+      invalidFieldId = "contact-email";
+    } else if (phoneDigits.length < 8) {
+      validationError = contactClientConfig.validation.phone;
+      invalidFieldId = "contact-phone";
+    } else if (!category) {
+      validationError = contactClientConfig.validation.category;
+      invalidFieldId = "contact-category";
+    } else if (message.length < 10) {
+      validationError = contactClientConfig.validation.message;
+      invalidFieldId = "contact-message";
+    }
+
+    if (validationError) {
+      if (errorBox) {
+        errorBox.textContent = validationError;
+        errorBox.classList.remove("hidden");
+      }
+      statusBox?.classList.add("hidden");
+      if (invalidFieldId) {
+        document.getElementById(invalidFieldId)?.focus();
+      }
+      return;
+    }
+
+    errorBox?.classList.add("hidden");
+
+    const summaryLines = [
+      `Name: ${name}`,
+      company ? `Organization: ${company}` : null,
+      `Email: ${email}`,
+      `Phone: +${phoneDigits}`,
+      `Category: ${category}`,
+      eventDate ? `Target Date: ${eventDate}` : null,
+      `Preferred Call Window: ${selectedSlot}`,
+      `Brief: ${message}`,
+    ].filter(Boolean);
+
+    const bodyText = summaryLines.join("\n");
+    if (emailLink) {
+      emailLink.href = `${contactClientConfig.emailHref}?subject=${encodeURIComponent(`${contactClientConfig.subjectPrefix} ${name}`)}&body=${encodeURIComponent(bodyText)}`;
+    }
+
+    statusBox?.classList.remove("hidden");
+  });
+</script>

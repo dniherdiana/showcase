@@ -1,0 +1,127 @@
+---
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { programsInvolvementData } from "./ProgramsInvolvement.data.js";
+---
+
+<section
+  id="get-involved"
+  class="section-wrapper scroll-mt-24 overflow-x-clip bg-surface-sage"
+>
+  <Container>
+    <div class="flex flex-col gap-10 lg:gap-16">
+      <SectionHeader
+        title={programsInvolvementData.title}
+        description={programsInvolvementData.description}
+      />
+
+      <div
+        data-motion="masked-track-reveal"
+        class="divide-y divide-border-subtle border-y border-border-subtle"
+      >
+        {
+          programsInvolvementData.tracks.map((track) => (
+            <article
+              id={track.id}
+              data-masked-track
+              class="grid scroll-mt-24 grid-cols-1 items-center gap-5 py-7 lg:grid-cols-12 lg:gap-10 lg:py-10"
+            >
+              <div class="flex flex-col gap-2 lg:col-span-4">
+                <h3
+                  data-split-track="words"
+                  class="font-display text-2xl font-light text-ink-primary sm:text-3xl"
+                >
+                  {track.title}
+                </h3>
+                <p
+                  data-split-track="words"
+                  data-split-delay="0.06"
+                  class="font-mono text-xs font-medium text-cta-hover tabular-nums"
+                >
+                  {track.metric}
+                </p>
+              </div>
+
+              <div class="flex items-start gap-4 lg:col-span-5">
+                <Icon
+                  name={track.icon as "users" | "building" | "graduation-cap"}
+                  class="mt-1 h-5 w-5 shrink-0 text-brand-accent"
+                />
+                <p
+                  data-split-track="lines"
+                  data-split-delay="0.1"
+                  class="text-sm leading-relaxed text-ink-muted md:text-base"
+                >
+                  {track.description}
+                </p>
+              </div>
+
+              <div
+                data-masked-cta
+                class="flex lg:col-span-3 lg:justify-end"
+              >
+                <a
+                  href={track.href}
+                  data-motion="magnetic-cta"
+                  data-cursor="Apply"
+                  class="btn-thunk inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-button bg-surface-forest px-6 py-3 text-xs font-medium text-ink-inverse hover:bg-surface-earth lg:w-auto"
+                >
+                  <span>{track.ctaLabel}</span>
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-col gap-4 lg:gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <h3
+            data-motion="split-headline"
+            class="font-display text-2xl font-light text-ink-primary sm:text-3xl"
+          >
+            {programsInvolvementData.tiersHeading}
+          </h3>
+          <span class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-muted md:hidden">
+            <span>Swipe table</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 text-cta-primary" />
+          </span>
+        </div>
+        <div class="overflow-x-auto bg-surface-panel">
+          <table class="w-full min-w-135 text-left text-xs sm:text-sm">
+            <thead
+              class="bg-surface-forest font-mono text-xs uppercase tracking-wider text-ink-inverse"
+            >
+              <tr>
+                <th class="p-4 sm:p-5">Partnership</th>
+                <th class="p-4 sm:p-5">Annual Contribution</th>
+                <th class="p-4 sm:p-5">What It Supports</th>
+                <th class="p-4 sm:p-5">Updates and Visits</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-subtle">
+              {
+                programsInvolvementData.tiers.map((tier, idx) => (
+                  <tr class={idx % 2 === 1 ? "bg-surface-ground" : ""}>
+                    <td class="p-4 font-display text-base font-normal text-ink-primary sm:p-5">
+                      {tier.name}
+                    </td>
+                    <td class="p-4 font-mono font-medium text-cta-primary tabular-nums sm:p-5">
+                      {tier.annualGift}
+                    </td>
+                    <td class="p-4 text-ink-muted sm:p-5">
+                      {tier.deliverables}
+                    </td>
+                    <td class="p-4 text-ink-muted sm:p-5">{tier.benefits}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

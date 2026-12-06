@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { mediaLibrary, type MediaKey } from "../../utils/media";
+import { aboutLeadershipRosterData } from "./AboutLeadershipRoster.data.js";
+---
+
+<section
+  id="leadership"
+  class="section-wrapper scroll-mt-24 overflow-x-clip bg-surface-muted"
+>
+  <Container>
+    <div class="flex flex-col gap-8 md:gap-16">
+      <div class="flex flex-col gap-5 md:gap-8">
+        <SectionHeader
+          title={aboutLeadershipRosterData.title}
+          description={aboutLeadershipRosterData.description}
+        />
+        <div
+          data-motion="hairline-draw"
+          aria-hidden="true"
+          class="h-px w-full bg-border-subtle"
+        ></div>
+        <div class="flex items-center justify-between font-mono text-xs text-ink-muted md:hidden">
+          <span class="tabular-nums text-cta-hover">0{aboutLeadershipRosterData.members.length} Field Leaders</span>
+          <span class="inline-flex items-center gap-1.5">
+            <span>Swipe profiles</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 text-cta-primary" />
+          </span>
+        </div>
+      </div>
+
+      <div
+        data-motion="leadership-roster"
+        class="mobile-rail-snap -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-8 md:overflow-visible md:px-0 md:pb-0 lg:gap-10"
+      >
+        {
+          aboutLeadershipRosterData.members.map((member, idx) => {
+            const portraitAsset = mediaLibrary[member.imageKey as MediaKey];
+            return (
+              <article
+                id={member.id}
+                data-motion-roster-card
+                class={
+                  idx === 1
+                    ? "flex w-[78vw] max-w-xs shrink-0 snap-start flex-col gap-4 scroll-mt-24 md:mt-10 md:w-auto md:max-w-none md:gap-6"
+                    : "flex w-[78vw] max-w-xs shrink-0 snap-start flex-col gap-4 scroll-mt-24 md:w-auto md:max-w-none md:gap-6"
+                }
+              >
+                <div
+                  data-motion-roster-rule
+                  aria-hidden="true"
+                  class="h-0.5 w-full bg-surface-forest"
+                ></div>
+
+                <figure
+                  data-motion-roster-frame
+                  class="aspect-square w-full overflow-hidden bg-surface-ground md:aspect-4/5"
+                >
+                  <div data-motion-roster-media class="h-full w-full">
+                    <Image
+                      src={portraitAsset}
+                      alt={member.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(max-width: 767px) 100vw, 31vw"
+                      class="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </figure>
+
+                <div data-motion-roster-copy class="flex flex-col gap-3">
+                  <h3 class="font-display text-2xl font-normal text-ink-primary sm:text-3xl">
+                    {member.name}
+                  </h3>
+                  <p class="font-mono text-xs font-medium text-cta-hover">
+                    {member.role}
+                  </p>
+                  <p class="text-sm leading-relaxed text-ink-muted md:text-base">
+                    {member.bio}
+                  </p>
+
+                  <dl class="mt-2 grid grid-cols-2 gap-4 border-t border-border-subtle pt-4 text-xs">
+                    <div class="flex flex-col gap-1">
+                      <dt class="font-mono text-ink-muted">Focus</dt>
+                      <dd class="font-medium text-ink-primary">
+                        {member.fieldScope}
+                      </dd>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <dt class="font-mono text-ink-muted">Region</dt>
+                      <dd class="font-medium text-ink-primary">
+                        {member.territory}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </Container>
+</section>

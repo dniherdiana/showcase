@@ -1,9 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ContactSection from '../components/contactPage/ContactSection.astro';
-import { contactPageData } from '../components/contactPage/Contact.data.js';
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/base/Container.astro";
+import ContactHero from "../components/contactPage/ContactHero.astro";
+import ContactForm from "../components/contactPage/ContactForm.astro";
+import ContactChannels from "../components/contactPage/ContactChannels.astro";
+import { contactPageMeta } from "../components/contactPage/ContactHero.data.js";
 ---
 
-<Layout title={contactPageData.metaTitle} description={contactPageData.metaDescription}>
-  <ContactSection />
+<Layout
+  title={contactPageMeta.metaTitle}
+  description={contactPageMeta.metaDescription}
+>
+  <ContactHero />
+  <section class="py-8 md:py-20 overflow-x-clip" data-motion="contact-section">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 lg:gap-12">
+        <ContactForm />
+        <ContactChannels />
+      </div>
+    </Container>
+  </section>
 </Layout>

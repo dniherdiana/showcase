@@ -1,0 +1,63 @@
+---
+import Container from "../base/Container.astro";
+import { aboutTimelineHeader, companyTimeline } from "./AboutTimeline.data.js";
+---
+
+<!-- Growth Timeline (Sticky Left + Vertical Ledger Right) -->
+<section class="py-12 md:py-24 bg-dark-surface" data-reveal>
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+      <div class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-4 md:gap-6">
+        <h2
+          class="text-3xl sm:text-5xl font-display font-bold text-text-main uppercase leading-tight"
+        >
+          {aboutTimelineHeader.historyTitle}
+        </h2>
+        <p class="text-text-muted text-sm md:text-base leading-relaxed max-w-prose">
+          {aboutTimelineHeader.historySummary}
+        </p>
+
+        <div
+          class="p-4 md:p-6 bg-dark-card border border-dark-border border-l-4 border-l-accent-orange flex flex-col gap-2"
+        >
+          <h3
+            class="font-mono font-bold text-accent-orange text-xs uppercase tracking-wider"
+          >
+            {aboutTimelineHeader.missionTitle}
+          </h3>
+          <p class="text-text-main text-sm leading-relaxed">
+            {aboutTimelineHeader.missionQuote}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="lg:col-span-7 pl-6 sm:pl-8 border-l-2 border-accent-orange/40 flex flex-col gap-7 md:gap-12 tabular-nums"
+      >
+        {
+          companyTimeline.map((item, idx) => (
+            <article
+              class="relative flex flex-col gap-1.5 md:gap-2"
+              data-reveal
+              style={`--reveal-delay: ${idx * 60}ms;`}
+            >
+              <span
+                aria-hidden="true"
+                class="absolute -left-8.25 sm:-left-10.25 top-1.5 w-4 h-4 bg-dark-bg border-2 border-accent-orange"
+              />
+              <h3 class="text-xl sm:text-3xl font-display font-bold text-text-main">
+                {item.title}
+              </h3>
+              <p class="text-xs md:text-sm font-mono text-accent-orange font-bold uppercase">
+                {item.year}
+              </p>
+              <p class="text-text-muted text-sm md:text-base leading-relaxed max-w-prose">
+                {item.desc}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>

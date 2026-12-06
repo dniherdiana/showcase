@@ -1,0 +1,54 @@
+---
+import Container from "../base/Container.astro";
+import { programsWorkflowData } from "./ProgramsWorkflow.data.js";
+---
+
+<section class="section-wrapper overflow-x-clip bg-surface-muted">
+  <Container>
+    <div class="flex flex-col gap-14">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-primary"
+        >
+          {programsWorkflowData.title}
+        </h2>
+        <p
+          data-motion="text-rise"
+          class="max-w-prose text-base leading-relaxed text-ink-muted"
+        >
+          {programsWorkflowData.description}
+        </p>
+      </div>
+
+      <div class="relative">
+        <div
+          data-motion="spine-draw"
+          aria-hidden="true"
+          class="hidden h-px w-full origin-left bg-surface-forest md:block"
+        ></div>
+
+        <ol
+          data-motion="chapter-group"
+          class="grid grid-cols-1 gap-8 border-l border-border-subtle pl-6 md:grid-cols-5 md:gap-8 md:border-l-0 md:pt-8 md:pl-0"
+        >
+          {
+            programsWorkflowData.steps.map((step) => (
+              <li
+                data-motion-item
+                class="flex flex-col gap-3"
+              >
+                <h3 class="font-display text-xl font-normal text-ink-primary">
+                  {step.title}
+                </h3>
+                <p class="text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  {step.description}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </Container>
+</section>

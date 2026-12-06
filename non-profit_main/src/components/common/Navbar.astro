@@ -2,34 +2,43 @@
 import Icon from "../base/Icon.astro";
 import { navLinks, siteMeta } from "../../data/site.js";
 
-const pathname = Astro.url.pathname;
+const normalizePath = (path: string) =>
+  path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
+
+const pathname = normalizePath(Astro.url.pathname);
+const isHome = pathname === "/";
 const isActiveLink = (href: string) => {
-  const cleanHref = href.split("#")[0] || "/";
-  return cleanHref === "/"
-    ? pathname === "/"
-    : pathname.startsWith(cleanHref) && !href.includes("#");
+  const cleanHref = normalizePath(href.split("#")[0] || "/");
+  return cleanHref === "/" ? pathname === "/" : pathname.startsWith(cleanHref);
 };
 ---
 
 <header
-  class="hidden md:block sticky top-0 z-50 w-full bg-surface-ground/88 backdrop-blur-md"
+  id="site-header"
+  data-home-header={isHome ? "true" : undefined}
+  data-over-hero={isHome ? "true" : "false"}
+  class={`group hidden md:block top-0 z-50 w-full bg-surface-ground/96 transition-colors duration-200 ease-(--ease-thunk) data-[over-hero=true]:border-transparent data-[over-hero=true]:bg-transparent ${
+    isHome ? "fixed inset-x-0" : "sticky"
+  }`}
 >
   <div
-    class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:px-12"
+    class="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6 px-6 lg:px-12"
   >
-    <a href="/" class="flex items-center gap-3 group">
+    <a href="/" class="flex items-center gap-3">
       <span
-        class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-forest text-accent-amber"
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-surface-forest text-accent-amber transition-colors duration-200 group-data-[over-hero=true]:bg-surface-earth/65 group-data-[over-hero=true]:ring-1 group-data-[over-hero=true]:ring-white/20"
       >
         <Icon name="sprout" class="h-4 w-4" />
       </span>
       <span class="flex flex-col">
         <span
-          class="font-display text-base font-medium leading-none tracking-tight text-ink-primary"
+          class="font-display text-lg font-normal leading-none tracking-tight text-ink-primary transition-colors duration-200 group-data-[over-hero=true]:text-white"
         >
           {siteMeta.brandName}
         </span>
-        <span class="mt-1 font-mono text-xs text-ink-muted">
+        <span
+          class="mt-1 font-mono text-xs text-ink-muted transition-colors duration-200 group-data-[over-hero=true]:text-white/80"
+        >
           {siteMeta.shortSubtitle}
         </span>
       </span>
@@ -37,7 +46,7 @@ const isActiveLink = (href: string) => {
 
     <nav
       aria-label="Primary navigation"
-      class="flex items-center gap-1 rounded-button bg-surface-muted/95 p-1.5"
+      class="flex items-center gap-1 rounded-button bg-surface-muted/95 p-1.5 transition-colors duration-200 group-data-[over-hero=true]:bg-surface-earth/75 group-data-[over-hero=true]:ring-1 group-data-[over-hero=true]:ring-white/15"
     >
       {
         navLinks.map((link) => {
@@ -48,8 +57,8 @@ const isActiveLink = (href: string) => {
               aria-current={active ? "page" : undefined}
               class={`btn-thunk rounded-button px-4 py-1.5 text-xs font-medium ${
                 active
-                  ? "bg-surface-forest text-ink-inverse"
-                  : "text-ink-muted hover:bg-surface-ground hover:text-ink-primary"
+                  ? "bg-surface-forest text-ink-inverse group-data-[over-hero=true]:bg-white group-data-[over-hero=true]:text-ink-primary"
+                  : "text-ink-muted hover:bg-surface-ground hover:text-ink-primary group-data-[over-hero=true]:text-white/85 group-data-[over-hero=true]:hover:bg-white/15 group-data-[over-hero=true]:hover:text-white"
               }`}
             >
               {link.label}
@@ -60,15 +69,23 @@ const isActiveLink = (href: string) => {
     </nav>
 
     <a
-      href="/donate/"
+      href="/contact/"
       data-motion="magnetic-cta"
-      class="btn-thunk inline-flex min-h-11 items-center gap-2 rounded-button bg-cta-primary px-5 py-2.5 text-xs font-medium text-white hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2"
+      data-cursor="Contact"
+      class="btn-thunk inline-flex min-h-11 items-center gap-2 justify-self-end rounded-button bg-cta-primary px-5 py-2.5 text-xs font-medium text-white hover:bg-cta-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2"
     >
-      <span>Donate Now</span>
+      <span>Contact the Field Desk</span>
       <Icon name="arrow-right" class="h-4 w-4" />
     </a>
   </div>
 </header>
+
+<div
+  id="mobile-menu-backdrop"
+  aria-hidden="true"
+  data-state="closed"
+  class="mobile-menu-backdrop fixed inset-0 z-40 bg-surface-earth/40 backdrop-blur-[3px] md:hidden"
+></div>
 
 <nav
   id="mobile-nav-container"
@@ -78,10 +95,12 @@ const isActiveLink = (href: string) => {
   <div
     id="mobile-menu-expanded"
     aria-hidden="true"
-    class="hidden absolute bottom-0 inset-x-0 w-full rounded-3xl border border-border-subtle bg-surface-panel/96 p-4 shadow-(--shadow-l2) backdrop-blur-xl transition-opacity duration-200 ease-(--ease-thunk)"
+    data-state="closed"
+    inert
+    class="mobile-menu-sheet absolute bottom-0 inset-x-0 w-full rounded-3xl border border-border-subtle bg-surface-panel/96 p-4 shadow-(--shadow-l2) backdrop-blur-xl"
   >
     <div
-      class="mb-3 flex items-center justify-between border-b border-border-subtle pb-3"
+      class="mobile-menu-header mb-3 flex items-center justify-between border-b border-border-subtle pb-3"
     >
       <div class="flex items-center gap-2.5">
         <span
@@ -89,7 +108,7 @@ const isActiveLink = (href: string) => {
         >
           <Icon name="sprout" class="h-4 w-4" />
         </span>
-        <span class="font-display text-sm font-semibold text-ink-primary">
+        <span class="font-display text-base font-medium text-ink-primary">
           {siteMeta.brandName}
         </span>
       </div>
@@ -97,22 +116,24 @@ const isActiveLink = (href: string) => {
         id="btn-close-menu"
         type="button"
         aria-label="Close navigation menu"
-        class="btn-thunk flex min-h-11 min-w-11 items-center justify-center rounded-button border border-border-subtle bg-surface-ground text-ink-primary"
+        class="btn-thunk flex min-h-11 min-w-11 items-center justify-center rounded-button border border-border-subtle bg-surface-ground text-ink-primary active:scale-95"
       >
-        <Icon name="x" class="h-4 w-4" />
+        <span class="mobile-menu-close-icon inline-flex">
+          <Icon name="x" class="h-4 w-4" />
+        </span>
       </button>
     </div>
 
     <ul class="grid grid-cols-2 gap-2">
       {
-        navLinks.map((link) => {
+        navLinks.map((link, idx) => {
           const active = isActiveLink(link.href);
           return (
-            <li>
+            <li class="mobile-menu-item" style={`--mni: ${idx};`}>
               <a
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                class={`flex min-h-11 items-center rounded-xl px-3 text-xs font-semibold ${
+                class={`flex min-h-11 items-center rounded-xl px-3 text-xs font-semibold transition-colors duration-150 active:scale-[0.98] ${
                   active
                     ? "bg-surface-forest text-ink-inverse"
                     : "bg-surface-ground text-ink-primary hover:bg-surface-sage"
@@ -127,10 +148,10 @@ const isActiveLink = (href: string) => {
     </ul>
 
     <a
-      href="/donate/"
-      class="btn-thunk mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-button bg-cta-primary px-4 text-xs font-semibold text-white hover:bg-cta-hover"
+      href="/contact/"
+      class="mobile-menu-cta btn-thunk mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-button bg-cta-primary px-4 text-xs font-semibold text-white hover:bg-cta-hover active:scale-[0.98]"
     >
-      <span>Donate (96% Direct Impact)</span>
+      <span>Contact the Field Desk</span>
       <Icon name="arrow-right" class="h-4 w-4" />
     </a>
   </div>
@@ -140,7 +161,8 @@ const isActiveLink = (href: string) => {
     type="button"
     aria-expanded="false"
     aria-controls="mobile-menu-expanded"
-    class="btn-thunk flex min-h-12 w-[92%] items-center justify-between rounded-button border border-border-subtle bg-surface-panel/96 px-5 shadow-(--shadow-l2) backdrop-blur-xl transition-[transform,opacity] duration-200 ease-(--ease-thunk)"
+    data-open="false"
+    class="mobile-menu-trigger flex min-h-12 w-[92%] items-center justify-between rounded-button border border-border-subtle bg-surface-panel/96 px-5 shadow-(--shadow-l2) backdrop-blur-xl"
   >
     <span class="flex items-center gap-2.5">
       <span
@@ -148,7 +170,7 @@ const isActiveLink = (href: string) => {
       >
         <Icon name="sprout" class="h-3.5 w-3.5" />
       </span>
-      <span class="font-display text-sm font-semibold text-ink-primary">
+      <span class="font-display text-base font-medium text-ink-primary">
         {siteMeta.brandName}
       </span>
     </span>
@@ -165,20 +187,74 @@ const isActiveLink = (href: string) => {
   const openBtn = document.getElementById("btn-open-menu");
   const closeBtn = document.getElementById("btn-close-menu");
   const panel = document.getElementById("mobile-menu-expanded");
+  const backdrop = document.getElementById("mobile-menu-backdrop");
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
-  const setOpen = (isOpen: boolean) => {
+  let closeTimer: number | null = null;
+  let menuOpen = false;
+
+  const setOpen = (isOpen: boolean, restoreFocus = false) => {
     if (!openBtn || !panel) return;
-    openBtn.setAttribute("aria-expanded", String(isOpen));
-    panel.setAttribute("aria-hidden", String(!isOpen));
-    panel.classList.toggle("hidden", !isOpen);
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
 
-    openBtn.classList.toggle("opacity-0", isOpen);
-    openBtn.classList.toggle("pointer-events-none", isOpen);
+    menuOpen = isOpen;
+    openBtn.setAttribute("aria-expanded", String(isOpen));
+    openBtn.dataset.open = String(isOpen);
+
+    if (isOpen) {
+      panel.removeAttribute("inert");
+      panel.setAttribute("aria-hidden", "false");
+      backdrop?.setAttribute("data-state", "open");
+      panel.dataset.state = "open";
+      return;
+    }
+
+    if (panel.dataset.state === "closed") return;
+    panel.dataset.state = "closing";
+    panel.setAttribute("aria-hidden", "true");
+    backdrop?.setAttribute("data-state", "closing");
+
+    const closeDuration = prefersReduced ? 110 : 260;
+    closeTimer = window.setTimeout(() => {
+      if (menuOpen) return;
+      panel.dataset.state = "closed";
+      panel.setAttribute("inert", "");
+      backdrop?.setAttribute("data-state", "closed");
+      closeTimer = null;
+    }, closeDuration);
+
+    if (restoreFocus) {
+      openBtn.focus({ preventScroll: true });
+    }
   };
 
   openBtn?.addEventListener("click", () => setOpen(true));
-  closeBtn?.addEventListener("click", () => setOpen(false));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setOpen(false);
+  closeBtn?.addEventListener("click", () => setOpen(false, true));
+  backdrop?.addEventListener("click", () => setOpen(false));
+  panel?.addEventListener("click", (e) => {
+    const link = (e.target as HTMLElement | null)?.closest("a");
+    if (link) setOpen(false);
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuOpen) setOpen(false, true);
+  });
+
+  const header = document.getElementById("site-header");
+  const homeHero = document.querySelector<HTMLElement>("[data-home-hero]");
+  if (header?.dataset.homeHeader === "true" && homeHero) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        header.dataset.overHero = String(entry.isIntersecting);
+      },
+      { rootMargin: "-60% 0px 0px 0px", threshold: 0 },
+    );
+    observer.observe(homeHero);
+  }
 </script>

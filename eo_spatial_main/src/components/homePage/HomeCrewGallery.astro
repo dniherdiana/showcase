@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import crewAudioImg from "../../assets/images/crew-audio.webp";
+import crewRiggingImg from "../../assets/images/crew-rigging.webp";
+import crewClimaxImg from "../../assets/images/crew-climax.webp";
+import { homeCrewHeader, crewGallery } from "./HomeCrewGallery.data.js";
+
+const crewImages = {
+  crewAudio: crewAudioImg,
+  crewRigging: crewRiggingImg,
+  crewClimax: crewClimaxImg,
+} as const;
+---
+
+<!-- Behind the Scenes Crew -->
+<section class="py-12 md:py-28 bg-dark-surface" data-reveal>
+  <Container>
+    <div
+      class="flex flex-col lg:flex-row lg:items-end justify-between gap-3.5 md:gap-6 mb-7 md:mb-14"
+    >
+      <SectionHeader
+        title={homeCrewHeader.title}
+        subtitle={homeCrewHeader.subtitle}
+        subtitleAccent="lime"
+        titleClass="text-3xl sm:text-5xl"
+      />
+      <p class="text-text-muted max-w-md text-sm md:text-base leading-relaxed">
+        {homeCrewHeader.description}
+      </p>
+    </div>
+
+    <div class="mobile-snap-rail flex flex-row overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-1 gap-3.5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:flex-col md:gap-10 lg:gap-14">
+      {
+        crewGallery.map((item, idx) => {
+          const imgAsset = crewImages[item.imageKey as keyof typeof crewImages];
+          const isReversed = idx % 2 === 1;
+          return (
+            <figure
+              class="w-[84vw] shrink-0 snap-start md:w-auto md:shrink border border-dark-border md:border-0 bg-dark-bg/60 md:bg-transparent grid grid-cols-1 lg:grid-cols-12 group transition-colors duration-300"
+              data-reveal
+              data-motion="crew-card"
+              style={`--reveal-delay: ${idx * 90}ms;`}
+            >
+              <div
+                class={`aspect-16/10 lg:aspect-auto lg:min-h-96 xl:min-h-108 overflow-hidden border-b border-dark-border lg:border-b-0 lg:row-start-1 ${
+                  isReversed
+                    ? "lg:col-start-1 lg:col-span-8 "
+                    : "lg:col-start-5 lg:col-span-8 "
+                }`}
+              >
+                <div
+                  class="w-full h-full will-change-transform"
+                  data-motion="crew-parallax-media"
+                >
+                  <Image
+                    src={imgAsset}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 1024px) 84vw, 66vw"
+                    class="w-full h-full object-cover transition-transform duration-700 ease-reveal group-hover:scale-103"
+                  />
+                </div>
+              </div>
+              <figcaption
+                data-motion="crew-parallax-text"
+                class={`p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-4 md:gap-8 lg:row-start-1 will-change-transform ${
+                  isReversed
+                    ? "lg:col-start-9 lg:col-span-4"
+                    : "lg:col-start-1 lg:col-span-4"
+                }`}
+              >
+                <h3 class="font-display font-bold text-xl md:text-[clamp(1.75rem,2.4vw,2.35rem)] leading-tight tracking-tight text-text-main group-hover:text-accent-orange transition-colors duration-150 text-balance">
+                  {item.title}
+                </h3>
+                <p class="pt-3 md:pt-5 border-t border-dark-border text-xs sm:text-sm font-mono text-text-muted leading-relaxed">
+                  <span class="block pl-3 border-l-2 border-dark-border group-hover:border-accent-orange transition-colors duration-200">
+                    {item.subtitle}
+                  </span>
+                </p>
+              </figcaption>
+            </figure>
+          );
+        })
+      }
+    </div>
+
+    <p
+      aria-hidden="true"
+      class="md:hidden font-mono text-[11px] uppercase tracking-widest text-text-muted pt-3"
+    >
+      Swipe to browse crew work
+    </p>
+  </Container>
+</section>

@@ -1,0 +1,56 @@
+---
+import Container from "../base/Container.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { aboutWorkflowHeader, workflowSteps } from "./AboutWorkflow.data.js";
+
+const stepColors: Record<string, string> = {
+  orange: "border-l-accent-orange text-accent-orange",
+  lime: "border-l-accent-lime text-accent-lime",
+  cyan: "border-l-accent-cyan text-accent-cyan",
+};
+---
+
+<!-- Five-Stage Workflow (Zero Icons) -->
+<section class="py-12 md:py-24" data-motion="workflow-section">
+  <Container>
+    <SectionHeader
+      title={aboutWorkflowHeader.title}
+      subtitle={aboutWorkflowHeader.subtitle}
+      subtitleAccent="orange"
+      titleClass="text-3xl sm:text-5xl"
+      class="mb-7 md:mb-14"
+      motion="workflow-head"
+    />
+
+    <div class="mobile-snap-rail flex flex-row overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-1 gap-3.5 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-5 md:gap-5">
+      {
+        workflowSteps.map((step) => {
+          const accent = stepColors[step.accent] ?? stepColors.orange;
+          return (
+            <article
+              class={`w-[78vw] shrink-0 snap-start md:w-auto md:shrink bg-dark-surface/70 md:bg-transparent border-l p-4 md:p-6 flex flex-col gap-2.5 md:gap-3 will-change-transform ${accent.split(" ")[0]}`}
+              data-motion="workflow-card"
+            >
+              <h3 class="font-display font-bold text-text-main text-base md:text-lg">
+                {step.title}
+              </h3>
+              <p
+                class={`font-mono text-xs uppercase font-bold ${accent.split(" ")[1]}`}
+              >
+                {step.phase}
+              </p>
+              <p class="text-text-muted text-sm leading-relaxed">{step.desc}</p>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <p
+      aria-hidden="true"
+      class="md:hidden font-mono text-[11px] uppercase tracking-widest text-text-muted pt-3"
+    >
+      Swipe to browse workflow stages
+    </p>
+  </Container>
+</section>

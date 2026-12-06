@@ -1,0 +1,55 @@
+---
+import Container from "../base/Container.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { homeFormatsHeader, disciplineCards } from "./HomeFormats.data.js";
+
+const linkAccents: Record<string, string> = {
+  orange: "text-accent-orange",
+  lime: "text-accent-lime",
+  cyan: "text-accent-cyan",
+  main: "text-text-main",
+};
+---
+
+<!-- Four Production Formats -->
+<section class="py-12 md:py-24">
+  <Container>
+    <SectionHeader
+      title={homeFormatsHeader.title}
+      subtitle={homeFormatsHeader.subtitle}
+      subtitleAccent="lime"
+      titleClass="text-3xl sm:text-5xl"
+      class="mb-7 md:mb-12"
+      reveal={true}
+    />
+    <div
+      class="formats-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8 lg:gap-10"
+      data-motion="formats-grid"
+    >
+      {
+        disciplineCards.map((card) => {
+          const textAccent = linkAccents[card.accent] ?? linkAccents.main;
+          return (
+            <a
+              href={card.href}
+              data-motion="formats-item"
+              class="formats-grid-item flex flex-col justify-between gap-2.5 md:gap-5 pb-5 border-b border-dark-border/70 last:border-b-0 last:pb-0 md:pb-0 md:border-b-0 group focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-4"
+            >
+              <div class="flex flex-col gap-2 md:gap-3">
+                <h3 class="text-lg md:text-xl font-display font-bold text-text-main group-hover:text-accent-orange transition-colors duration-150">
+                  {card.title}
+                </h3>
+                <p class="text-text-muted text-sm leading-relaxed">
+                  {card.summary}
+                </p>
+              </div>
+              <span class={`font-mono text-xs font-bold uppercase ${textAccent}`}>
+                {homeFormatsHeader.ctaLabel}
+              </span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </Container>
+</section>

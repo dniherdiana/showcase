@@ -1,0 +1,134 @@
+---
+import Button from "../base/Button.astro";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import { aboutDispatchLedgerData } from "./AboutDispatchLedger.data.js";
+---
+
+<section id="updates" class="section-wrapper scroll-mt-24 overflow-x-clip bg-surface-ground">
+  <Container>
+    <div class="flex flex-col gap-12">
+      <SectionHeader
+        title={aboutDispatchLedgerData.dispatchesSection.title}
+        description={aboutDispatchLedgerData.dispatchesSection.description}
+      />
+
+      <div
+        data-motion="chapter-group"
+        class="divide-y divide-border-subtle border-y border-border-subtle"
+      >
+        {
+          aboutDispatchLedgerData.dispatchesSection.items.map((item) => (
+            <article
+              data-motion-item
+              class="grid grid-cols-1 items-start gap-4 py-8 lg:grid-cols-12 lg:gap-8"
+            >
+              <div class="lg:col-span-5">
+                <h3 class="font-display text-2xl font-light leading-snug text-ink-primary">
+                  {item.title}
+                </h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted lg:col-span-2 lg:flex-col lg:items-start lg:gap-1">
+                <span class="font-medium text-cta-primary">{item.category}</span>
+                <time>{item.date}</time>
+              </div>
+              <p class="text-sm leading-relaxed text-ink-muted lg:col-span-5">
+                {item.summary}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section
+  id="transparency"
+  class="section-wrapper scroll-mt-24 overflow-x-clip bg-surface-earth text-ink-inverse"
+>
+  <Container>
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <h2
+          data-motion="split-headline"
+          class="section-headline font-light text-ink-inverse"
+        >
+          {aboutDispatchLedgerData.transparencySection.title}
+        </h2>
+        <p class="max-w-prose text-base leading-relaxed text-ink-inverse-muted">
+          {aboutDispatchLedgerData.transparencySection.body}
+        </p>
+
+        <div class="flex flex-col gap-3 border-t border-white/15 pt-5 tabular-nums">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-ink-inverse-muted">
+              Direct Program Implementation
+            </span>
+            <span class="font-mono text-xl font-medium text-accent-amber">
+              {aboutDispatchLedgerData.transparencySection.directPercent}
+            </span>
+          </div>
+          <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/15">
+            <div
+              data-motion="bar-fill"
+              data-fill="1"
+              class="h-full w-[96%] origin-left rounded-full bg-accent-amber"
+            ></div>
+          </div>
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-inverse-muted"
+          >
+            <span>
+              Administration and Statutory Compliance:{" "}
+              {aboutDispatchLedgerData.transparencySection.adminPercent}
+            </span>
+            <span>{aboutDispatchLedgerData.transparencySection.auditNote}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
+        <h3 class="font-display text-2xl font-light text-ink-inverse">
+          {aboutDispatchLedgerData.transparencySection.reportsHeading}
+        </h3>
+
+        <div
+          data-motion="chapter-group"
+          class="divide-y divide-white/12 border-y border-white/12"
+        >
+          {
+            aboutDispatchLedgerData.transparencySection.reports.map((report) => (
+              <div
+                data-motion-item
+                class="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-center"
+              >
+                <div class="flex flex-col gap-1">
+                  <h4 class="font-display text-lg font-normal text-accent-amber">
+                    {report.title}
+                  </h4>
+                  <p class="text-xs leading-relaxed text-ink-inverse-muted">
+                    {report.summary}
+                  </p>
+                </div>
+                <Icon name="file-text" class="h-5 w-5 text-accent-amber" />
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="pt-2">
+          <Button
+            href={aboutDispatchLedgerData.transparencySection.reportActionHref}
+            variant="primary"
+            cursor="Inspect"
+          >
+            <span>{aboutDispatchLedgerData.transparencySection.reportActionLabel}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

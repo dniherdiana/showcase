@@ -1,9 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AboutSection from '../components/aboutPage/AboutSection.astro';
-import { aboutPageData } from '../components/aboutPage/About.data.js';
+import AboutHero from '../components/aboutPage/AboutHero.astro';
+import AboutTimeline from '../components/aboutPage/AboutTimeline.astro';
+import AboutWorkflow from '../components/aboutPage/AboutWorkflow.astro';
+import AboutLeadership from '../components/aboutPage/AboutLeadership.astro';
+import ClosingCta from '../components/common/ClosingCta.astro';
+import { aboutPageMeta, aboutCtaData } from '../components/aboutPage/AboutHero.data.js';
 ---
 
-<Layout title={aboutPageData.metaTitle} description={aboutPageData.metaDescription}>
-  <AboutSection />
+<Layout title={aboutPageMeta.metaTitle} description={aboutPageMeta.metaDescription}>
+  <AboutHero />
+  <AboutTimeline />
+  <AboutWorkflow />
+  <AboutLeadership />
+  <ClosingCta
+    heading={aboutCtaData.heading}
+    ctaLabel={aboutCtaData.ctaLabel}
+    ctaHref={aboutCtaData.ctaHref}
+  />
 </Layout>

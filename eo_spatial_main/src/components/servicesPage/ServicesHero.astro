@@ -1,0 +1,34 @@
+---
+import Container from "../base/Container.astro";
+import HeroKineticLines from "../common/HeroKineticLines.astro";
+import { servicesHeroData } from "./ServicesHero.data.js";
+---
+
+<!-- Services Header -->
+<section class="py-8 md:py-20">
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-3.5 md:gap-5">
+        <h1
+          class="text-[clamp(2rem,8.2vw,2.75rem)] md:text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold text-text-main tracking-tight leading-tight uppercase text-balance"
+        >
+          <HeroKineticLines
+            topText={servicesHeroData.heroTitle}
+            accentText={servicesHeroData.heroTitleAccent}
+            accentClass="text-accent-lime"
+          />
+        </h1>
+        <p
+          class="hero-meta-sweep font-mono text-xs uppercase tracking-widest text-accent-orange"
+        >
+          {servicesHeroData.heroMeta}
+        </p>
+        <p
+          class="hero-subcopy-flow text-text-muted text-base sm:text-xl leading-relaxed max-w-2xl"
+        >
+          {servicesHeroData.heroSubtitle}
+        </p>
+      </div>
+    </div>
+  </Container>
+</section>

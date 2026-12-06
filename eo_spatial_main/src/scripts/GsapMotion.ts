@@ -389,7 +389,7 @@ export function initGsapMotion(): () => void {
     };
   });
 
-  // 7. Portfolio Case Study Grid — Lenis Smooth Scroll Cinematic Experience + Media Scrub Parallax
+  // 7. Portfolio Case Study Grid: Lenis Smooth Scroll Cinematic Experience + Media Scrub Parallax
   const mountPortfolioCinematic = (useDesktopScrub: boolean) => {
     const portfolioCards = Array.from(
       document.querySelectorAll<HTMLElement>('[data-motion="portfolio-card"]')
@@ -1365,6 +1365,249 @@ export function initGsapMotion(): () => void {
       });
     };
   });
+
+  // 13. Contact Page Form & Channels Scroll Choreography
+  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+    if (isTouchDevice) return;
+
+    const contactSection = document.querySelector<HTMLElement>('[data-motion="contact-section"]');
+    const channelsCol = contactSection?.querySelector<HTMLElement>('[data-motion="contact-channels"]');
+    if (!contactSection || !channelsCol) return;
+
+    const driftTween = gsap.fromTo(
+      channelsCol,
+      { y: 36 },
+      {
+        y: -28,
+        ease: 'none',
+        force3D: true,
+        scrollTrigger: {
+          trigger: contactSection,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.45,
+          invalidateOnRefresh: true,
+          refreshPriority: 1,
+        },
+      }
+    );
+
+    return () => {
+      driftTween.scrollTrigger?.kill();
+      driftTween.kill();
+      gsap.set(channelsCol, { clearProps: 'transform' });
+    };
+  });
+
+  const mountContactScrollEffects = (useDesktopScrub: boolean) => {
+    const contactSection = document.querySelector<HTMLElement>('[data-motion="contact-section"]');
+    if (!contactSection) return;
+
+    const tweens: gsap.core.Tween[] = [];
+    const triggers: ScrollTrigger[] = [];
+    const blurSm = isTouchDevice ? 'none' : 'blur(4px)';
+    const blurZero = isTouchDevice ? 'none' : 'blur(0px)';
+    const isBelowFold = (el: HTMLElement) => el.getBoundingClientRect().top > window.innerHeight * 0.94;
+
+    const formHead = contactSection.querySelector<HTMLElement>('[data-motion="contact-form-head"]');
+    if (formHead && isBelowFold(formHead)) {
+      tweens.push(
+        gsap.fromTo(
+          formHead,
+          { y: 20, opacity: 0, filter: blurSm },
+          {
+            y: 0,
+            opacity: 1,
+            filter: blurZero,
+            duration: 0.65,
+            ease: 'softReveal',
+            force3D: true,
+            scrollTrigger: {
+              trigger: formHead,
+              start: 'top 92%',
+              once: true,
+              fastScrollEnd: true,
+              invalidateOnRefresh: true,
+              refreshPriority: 0,
+            },
+            onComplete: () => gsap.set(formHead, { clearProps: 'transform,opacity,filter' }),
+          }
+        )
+      );
+    }
+
+    const belowFoldRows = Array.from(
+      contactSection.querySelectorAll<HTMLElement>('[data-motion="contact-form-row"]')
+    ).filter(isBelowFold);
+    if (belowFoldRows.length > 0) {
+      gsap.set(belowFoldRows, { y: 26, opacity: 0, filter: blurSm, force3D: true });
+      triggers.push(
+        ...ScrollTrigger.batch(belowFoldRows, {
+          start: 'top 92%',
+          once: true,
+          onEnter: (batch) => {
+            const elements = batch as HTMLElement[];
+            tweens.push(
+              gsap.to(elements, {
+                y: 0,
+                opacity: 1,
+                filter: blurZero,
+                duration: 0.65,
+                stagger: 0.06,
+                ease: 'softReveal',
+                force3D: true,
+                onComplete: () => {
+                  elements.forEach((el) => gsap.set(el, { clearProps: 'transform,opacity,filter' }));
+                },
+              })
+            );
+          },
+        })
+      );
+    }
+
+    const belowFoldCards = Array.from(
+      contactSection.querySelectorAll<HTMLElement>('[data-motion="contact-channel-card"]')
+    ).filter(isBelowFold);
+    if (belowFoldCards.length > 0) {
+      belowFoldCards.forEach((card) => card.classList.add('is-gsap-animating'));
+      gsap.set(belowFoldCards, {
+        y: 28,
+        opacity: 0,
+        clipPath: 'inset(0 0 18% 0)',
+        filter: blurSm,
+        force3D: true,
+      });
+      triggers.push(
+        ...ScrollTrigger.batch(belowFoldCards, {
+          start: 'top 92%',
+          once: true,
+          onEnter: (batch) => {
+            const elements = batch as HTMLElement[];
+            tweens.push(
+              gsap.to(elements, {
+                y: 0,
+                opacity: 1,
+                clipPath: 'inset(0 0 0% 0)',
+                filter: blurZero,
+                duration: 0.7,
+                stagger: 0.1,
+                ease: 'verticalEase',
+                force3D: true,
+                onComplete: () => {
+                  elements.forEach((el) => {
+                    el.classList.remove('is-gsap-animating');
+                    gsap.set(el, { clearProps: 'transform,opacity,clipPath,filter' });
+                  });
+                },
+              })
+            );
+          },
+        })
+      );
+    }
+
+    const mapFigure = contactSection.querySelector<HTMLElement>('[data-motion="contact-map-figure"]');
+    const mapFrame = contactSection.querySelector<HTMLElement>('[data-motion="contact-map-frame"]');
+    const mapMedia = contactSection.querySelector<HTMLElement>('[data-motion="contact-map-media"]');
+    const mapCaption = contactSection.querySelector<HTMLElement>('[data-motion="contact-map-caption"]');
+
+    if (mapFrame && (useDesktopScrub || isBelowFold(mapFrame))) {
+      tweens.push(
+        gsap.fromTo(
+          mapFrame,
+          { clipPath: 'inset(20% 4% 0% 4%)', scale: 0.94 },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            scale: 1,
+            duration: 0.95,
+            ease: 'power2.out',
+            force3D: true,
+            scrollTrigger: {
+              trigger: mapFrame,
+              start: 'top 94%',
+              end: 'top 38%',
+              scrub: useDesktopScrub ? 0.9 : false,
+              once: !useDesktopScrub,
+              fastScrollEnd: !useDesktopScrub,
+              invalidateOnRefresh: true,
+              refreshPriority: 0,
+            },
+            onComplete: () => {
+              if (!useDesktopScrub) gsap.set(mapFrame, { clearProps: 'transform,clipPath' });
+            },
+          }
+        )
+      );
+    }
+
+    if (useDesktopScrub && mapMedia) {
+      tweens.push(
+        gsap.fromTo(
+          mapMedia,
+          { yPercent: -10, scale: 1.22 },
+          {
+            yPercent: 10,
+            scale: 1.22,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: mapFigure ?? mapFrame ?? mapMedia,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.95,
+              invalidateOnRefresh: true,
+              refreshPriority: 0,
+            },
+          }
+        )
+      );
+    }
+
+    if (mapCaption && isBelowFold(mapCaption)) {
+      tweens.push(
+        gsap.fromTo(
+          mapCaption,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'softReveal',
+            force3D: true,
+            scrollTrigger: {
+              trigger: mapCaption,
+              start: 'top 95%',
+              once: true,
+              fastScrollEnd: true,
+              invalidateOnRefresh: true,
+              refreshPriority: 0,
+            },
+            onComplete: () => gsap.set(mapCaption, { clearProps: 'transform,opacity' }),
+          }
+        )
+      );
+    }
+
+    return () => {
+      triggers.forEach((trigger) => trigger.kill());
+      tweens.forEach((tween) => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+      });
+      belowFoldCards.forEach((card) => card.classList.remove('is-gsap-animating'));
+      contactSection
+        .querySelectorAll<HTMLElement>('[data-motion]')
+        .forEach((el) => gsap.set(el, { clearProps: 'transform,opacity,clipPath,filter' }));
+    };
+  };
+
+  mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () =>
+    mountContactScrollEffects(!isTouchDevice)
+  );
+  mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () =>
+    mountContactScrollEffects(false)
+  );
 
   ScrollTrigger.refresh();
 

@@ -24,7 +24,10 @@ pnpm-debug.log*
 .idea/
 
 # misc
-.prompt/
-GEMINI.md
+.prompts/
+.byddlk/
+.playwright-mcp
+docs/
 AGENTS.md
 CLAUDE.md
+GEMINI.md

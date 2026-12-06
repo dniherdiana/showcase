@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { portfolioProjects } from "./Portfolio.data.js";
+import { portfolioProjects } from "./PortfolioCatalog.data.js";
+import { portfolioModalData } from "./PortfolioModal.data.js";
 
 interface Props {
   imageMap: Record<string, ImageMetadata>;
@@ -38,10 +39,10 @@ const { imageMap } = Astro.props;
         <button
           type="submit"
           autofocus
-          aria-label="Close case study dialog"
+          aria-label={portfolioModalData.closeAriaLabel}
           class="btn-thunk min-h-11 px-4 border border-dark-border bg-dark-card text-text-main font-mono text-xs font-bold uppercase hover:bg-accent-orange hover:text-dark-bg flex items-center justify-center shrink-0"
         >
-          Close
+          {portfolioModalData.closeLabel}
         </button>
       </form>
     </div>
@@ -75,7 +76,7 @@ const { imageMap } = Astro.props;
       <h3
         class="font-mono font-bold text-accent-orange uppercase text-xs tracking-wider"
       >
-        Overview
+        {portfolioModalData.overviewHeading}
       </h3>
       <p
         id="modal-project-story"
@@ -91,7 +92,7 @@ const { imageMap } = Astro.props;
         <h3
           class="font-mono font-bold text-accent-orange text-xs uppercase tracking-wider"
         >
-          Site Constraint
+          {portfolioModalData.challengeHeading}
         </h3>
         <p
           id="modal-project-challenge"
@@ -105,7 +106,7 @@ const { imageMap } = Astro.props;
         <h3
           class="font-mono font-bold text-accent-lime text-xs uppercase tracking-wider"
         >
-          Production Approach
+          {portfolioModalData.approachHeading}
         </h3>
         <p
           id="modal-project-approach"
@@ -121,7 +122,7 @@ const { imageMap } = Astro.props;
       <h3
         class="font-mono text-xs text-accent-lime font-bold uppercase tracking-wider"
       >
-        Measured Outcome
+        {portfolioModalData.outcomeHeading}
       </h3>
       <p
         id="modal-project-result"
@@ -132,10 +133,10 @@ const { imageMap } = Astro.props;
 
     <div class="pt-4 border-t border-dark-border flex justify-end">
       <a
-        href="/contact"
+        href={portfolioModalData.ctaHref}
         class="btn-thunk min-h-11 px-6 py-3 bg-accent-orange text-dark-bg font-mono font-bold text-xs uppercase hover:bg-accent-lime inline-flex items-center"
       >
-        Plan a Similar Event
+        {portfolioModalData.ctaLabel}
       </a>
     </div>
   </div>

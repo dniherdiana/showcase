@@ -1,0 +1,232 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import Button from '../base/Button.astro';
+import { navItems, navbarData } from './Navbar.data.js';
+
+const pathname = new URL(Astro.request.url).pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/' || pathname === '';
+  return pathname.startsWith(href);
+}
+---
+
+<!-- Desktop Sticky Header -->
+<header id="main-header" class="hidden md:block sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-center gap-3 group shrink-0">
+      <span class="w-10 h-10 bg-accent-orange text-dark-bg font-mono font-bold text-base flex items-center justify-center transition-colors duration-150 group-hover:bg-accent-lime">
+        {navbarData.shortMark}
+      </span>
+      <span class="flex flex-col">
+        <span class="font-display text-lg font-bold tracking-tight text-text-main">
+          {navbarData.brandName}
+        </span>
+        <span class="text-xs font-mono tracking-wider text-text-muted uppercase">
+          {navbarData.showcaseTag}
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label={navbarData.primaryNavAria} class="flex items-center gap-1 font-mono text-sm">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class={`px-4 py-2.5 min-h-11 inline-flex items-center font-semibold transition-colors duration-150 border-b-2 ${
+              active
+                ? 'text-accent-orange border-accent-orange bg-dark-surface'
+                : 'text-text-muted border-transparent hover:text-text-main hover:bg-white/5'
+            }`}
+          >
+            {item.name}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="shrink-0">
+      <Button
+        href={navbarData.desktopCtaHref}
+        label={navbarData.desktopCtaLabel}
+        variant="lime"
+        size="sm"
+        class="tracking-wide"
+      />
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Top Compact Brand Bar -->
+<div class="md:hidden bg-dark-bg px-4 py-3 flex items-center justify-between">
+  <a href="/" class="flex items-center gap-2.5">
+    <span class="w-8 h-8 bg-accent-orange text-dark-bg font-mono font-bold text-xs flex items-center justify-center">
+      {navbarData.shortMark}
+    </span>
+    <span class="font-display text-base font-bold tracking-tight text-text-main">
+      {navbarData.brandName}
+    </span>
+  </a>
+  <Button
+    href={navbarData.mobileCtaHref}
+    label={navbarData.mobileCtaLabel}
+    variant="lime"
+    size="xs"
+    kinetic={false}
+    class="py-0 hover:bg-accent-lime"
+  />
+</div>
+
+<!-- Mobile Floating Menu Backdrop Scrim -->
+<div
+  id="mobile-nav-backdrop"
+  data-open="false"
+  aria-hidden="true"
+  class="mobile-nav-backdrop fixed inset-0 z-40 md:hidden bg-dark-bg/75 backdrop-blur-sm"
+></div>
+
+<!-- Mobile Bottom Dynamic Capsule Navigation -->
+<nav
+  id="mobile-nav-container"
+  data-menu-open="false"
+  aria-label={navbarData.mobileNavAria}
+  class="pointer-events-none fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 flex flex-col items-center md:hidden w-[92vw] max-w-md"
+>
+  <div
+    id="mobile-menu-expanded"
+    aria-hidden="true"
+    inert
+    class="mobile-nav-sheet relative w-full bg-dark-surface/95 backdrop-blur-xl border border-dark-border p-4 overflow-hidden shadow-2xl"
+  >
+    <span
+      aria-hidden="true"
+      class="mobile-nav-beam pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-accent-orange via-accent-lime to-accent-orange"
+    ></span>
+
+    <div class="mobile-nav-header flex items-center justify-between border-b border-dark-border pb-3 mb-3">
+      <span class="inline-flex items-center gap-2 font-display font-bold text-sm text-text-main uppercase tracking-wide">
+        <span aria-hidden="true" class="w-2 h-2 bg-accent-orange shrink-0"></span>
+        <span>{navbarData.liveTag}</span>
+      </span>
+      <button
+        id="btn-close-menu"
+        type="button"
+        aria-label={navbarData.closeAria}
+        class="btn-thunk min-h-11 min-w-11 px-3 inline-flex items-center justify-center gap-1.5 border border-dark-border bg-dark-card text-text-main font-mono text-xs uppercase focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-2"
+      >
+        <span>{navbarData.closeLabel}</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 14 14"
+          class="mobile-nav-close-icon w-3 h-3 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="square"
+        >
+          <path d="M2 2L12 12M12 2L2 12" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-2 font-mono text-xs uppercase">
+      {navItems.map((item, idx) => {
+        const active = isActive(item.href);
+        const isBalancedFullSpan =
+          navItems.length % 2 === 1 && idx === navItems.length - 1;
+        return (
+          <li
+            class={`mobile-nav-item ${isBalancedFullSpan ? 'col-span-2' : ''}`}
+            style={`--nav-i: ${idx};`}
+          >
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class={`btn-thunk min-h-11 px-3.5 py-2.5 flex items-center justify-between gap-2 border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-2 ${
+                active
+                  ? 'bg-accent-orange text-dark-bg border-accent-orange font-bold'
+                  : isBalancedFullSpan
+                    ? 'bg-dark-card text-accent-lime border-accent-lime/40 font-bold hover:border-accent-lime'
+                    : 'bg-dark-card text-text-main border-dark-border hover:border-white/40'
+              }`}
+            >
+              <span>{item.name}</span>
+              <ArrowUpRight
+                class={`w-3.5 h-3.5 shrink-0 ${active ? 'text-dark-bg' : isBalancedFullSpan ? 'text-accent-lime' : 'text-text-muted'}`}
+                stroke-width="2"
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <button
+    id="btn-open-menu"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu-expanded"
+    class="mobile-nav-capsule btn-thunk absolute bottom-0 w-full min-h-12 bg-dark-surface/95 backdrop-blur-xl border border-dark-border px-4 flex items-center justify-between shadow-lg focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-2"
+  >
+    <span class="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider text-text-main">
+      <span aria-hidden="true" class="w-2 h-2 bg-accent-orange shrink-0"></span>
+      <span>{navbarData.mobileCapsuleTitle}</span>
+    </span>
+    <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase text-accent-lime">
+      <span>{navbarData.mobileMenuLabel}</span>
+      <span aria-hidden="true" class="flex flex-col gap-1 w-3.5">
+        <span class="block h-0.5 w-full bg-accent-lime"></span>
+        <span class="block h-0.5 w-2.5 ml-auto bg-accent-orange"></span>
+      </span>
+    </span>
+  </button>
+</nav>
+
+<script>
+  const openBtn = document.getElementById('btn-open-menu') as HTMLButtonElement | null;
+  const closeBtn = document.getElementById('btn-close-menu') as HTMLButtonElement | null;
+  const panel = document.getElementById('mobile-menu-expanded') as HTMLElement | null;
+  const navContainer = document.getElementById('mobile-nav-container') as HTMLElement | null;
+  const backdrop = document.getElementById('mobile-nav-backdrop') as HTMLElement | null;
+
+  let isMenuOpen = false;
+
+  const setOpen = (nextOpen: boolean, restoreFocus = false) => {
+    if (!openBtn || !panel || !navContainer || isMenuOpen === nextOpen) return;
+    isMenuOpen = nextOpen;
+
+    navContainer.setAttribute('data-menu-open', String(nextOpen));
+    backdrop?.setAttribute('data-open', String(nextOpen));
+    openBtn.setAttribute('aria-expanded', String(nextOpen));
+    panel.setAttribute('aria-hidden', String(!nextOpen));
+    panel.inert = !nextOpen;
+
+    if (nextOpen) {
+      requestAnimationFrame(() => {
+        closeBtn?.focus({ preventScroll: true });
+      });
+    } else if (restoreFocus) {
+      openBtn.focus({ preventScroll: true });
+    }
+  };
+
+  openBtn?.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false, true));
+  backdrop?.addEventListener('click', () => setOpen(false, false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isMenuOpen) {
+      setOpen(false, true);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (isMenuOpen && navContainer && !navContainer.contains(e.target as Node)) {
+      setOpen(false, false);
+    }
+  });
+</script>

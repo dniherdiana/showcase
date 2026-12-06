@@ -113,7 +113,7 @@
       class="pointer-events-none absolute inset-0 h-full w-full object-cover"
     />
 
-    <div class="pointer-events-none absolute right-4 bottom-4 rounded-button bg-surface-earth/92 px-3.5 py-1.5 text-xs font-medium text-accent-amber">
+    <div class="pointer-events-none absolute right-4 bottom-4 hidden rounded-button bg-surface-earth/92 px-3.5 py-1.5 text-xs font-medium text-accent-amber sm:block">
       After: {afterTitle}
     </div>
 
@@ -129,7 +129,7 @@
         decoding="async"
         class="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
-      <div class="pointer-events-none absolute bottom-4 left-4 rounded-button bg-surface-earth/92 px-3.5 py-1.5 text-xs font-medium text-ink-inverse">
+      <div class="pointer-events-none absolute bottom-4 left-4 hidden rounded-button bg-surface-earth/92 px-3.5 py-1.5 text-xs font-medium text-ink-inverse sm:block">
         Before: {beforeTitle}
       </div>
     </div>
@@ -139,14 +139,14 @@
       class="pointer-events-none absolute top-0 bottom-0 flex w-0.5 -translate-x-1/2 items-center justify-center bg-accent-amber"
       style={`left: ${sliderPosition}%;`}
     >
-      <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 border-surface-earth bg-accent-amber font-mono text-xs font-bold text-ink-primary shadow-(--shadow-l2)">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-surface-earth bg-accent-amber font-mono text-xs font-bold text-ink-primary shadow-(--shadow-l2)">
         {sliderPosition}%
       </span>
     </div>
   </div>
 
   <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-4 text-xs text-ink-inverse-muted sm:px-8">
-    <span>Drag across the frame or use Left / Right arrow keys to inspect canopy recovery.</span>
+    <span>Drag the image or use the Left and Right arrow keys to compare the site.</span>
     <span class="font-mono tabular-nums text-accent-amber">Before {sliderPosition}% / After {100 - sliderPosition}%</span>
   </div>
 </div>

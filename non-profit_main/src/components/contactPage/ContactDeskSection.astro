@@ -1,0 +1,85 @@
+---
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import SectionHeader from "../base/SectionHeader.astro";
+import ContactForm from "../islands/ContactForm.svelte";
+import { siteMeta } from "../../data/site.js";
+import { contactDeskSectionData } from "./ContactDeskSection.data.js";
+---
+
+<section
+  id="contact-form"
+  class="section-wrapper scroll-mt-24 overflow-x-clip bg-surface-muted"
+>
+  <Container>
+    <div class="flex flex-col gap-12">
+      <SectionHeader
+        title={contactDeskSectionData.title}
+        description={contactDeskSectionData.description}
+      />
+
+      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <ContactForm
+            client:visible
+            whatsappHref={siteMeta.whatsappHref}
+            emailAddress={siteMeta.email}
+          />
+        </div>
+
+        <div id="field-stations" class="flex scroll-mt-24 flex-col gap-8 lg:col-span-5">
+          <div class="flex flex-col gap-4 border-t-2 border-surface-forest pt-6">
+            <h3 class="font-display text-2xl font-light text-ink-primary">
+              {contactDeskSectionData.secretariatTitle}
+            </h3>
+            <p class="text-xs leading-relaxed text-ink-muted">
+              <strong class="block text-sm text-ink-primary">
+                {contactDeskSectionData.organization}
+              </strong>
+              {contactDeskSectionData.locationNote}
+            </p>
+
+            <div class="flex flex-col gap-2.5 pt-2 text-xs text-ink-primary">
+              <a
+                href={contactDeskSectionData.phoneHref}
+                class="inline-flex min-h-11 items-center gap-2 font-medium hover:text-brand-accent"
+              >
+                <Icon name="phone" class="h-4 w-4 text-cta-primary" />
+                <span>{contactDeskSectionData.phoneDisplay}</span>
+              </a>
+              <a
+                href={`mailto:${contactDeskSectionData.email}`}
+                class="inline-flex min-h-11 items-center gap-2 font-medium hover:text-brand-accent"
+              >
+                <Icon name="mail" class="h-4 w-4 text-cta-primary" />
+                <span>{contactDeskSectionData.email}</span>
+              </a>
+              <p class="inline-flex items-center gap-2 text-ink-muted">
+                <Icon name="clock" class="h-4 w-4 text-cta-primary" />
+                <span>{contactDeskSectionData.hours}</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 border-t-2 border-surface-forest pt-6">
+            <h3 class="font-display text-2xl font-light text-ink-primary">
+              {contactDeskSectionData.fieldStationsHeading}
+            </h3>
+            <div class="divide-y divide-border-subtle border-y border-border-subtle">
+              {
+                contactDeskSectionData.fieldStations.map((station) => (
+                  <div class="py-4 text-xs">
+                    <p class="font-display text-base font-normal text-cta-hover">
+                      {station.name}
+                    </p>
+                    <p class="mt-1 text-ink-muted">{station.region}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

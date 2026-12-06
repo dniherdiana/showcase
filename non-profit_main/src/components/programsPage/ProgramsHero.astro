@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import KineticHeading from "../base/KineticHeading.astro";
+import { mediaLibrary } from "../../utils/media";
+import { programsHeroData } from "./ProgramsHero.data.js";
+---
+
+<section
+  data-motion="hero-exit"
+  class="relative overflow-x-clip bg-surface-ground pt-12 pb-20 md:pt-16 md:pb-24"
+>
+  <Container>
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div data-motion-hero-fg class="flex flex-col gap-6 lg:col-span-6">
+        <KineticHeading
+          class="subpage-headline font-light text-ink-primary"
+          segments={[
+            { text: programsHeroData.headlineLead },
+            {
+              text: programsHeroData.headlineAccent,
+              accentClass: "font-normal italic text-cta-primary",
+            },
+          ]}
+        />
+        <p class="hero-text-step-2 max-w-prose text-base leading-relaxed text-ink-muted md:text-lg">
+          {programsHeroData.leadCopy}
+        </p>
+
+        <dl class="hero-text-step-3 divide-y divide-border-subtle border-y border-border-subtle pt-1 tabular-nums">
+          {
+            programsHeroData.allocations.map((row) => (
+              <div class="flex items-baseline justify-between gap-4 py-2.5 text-xs">
+                <dt class="font-medium text-ink-primary">{row.pillar}</dt>
+                <dd class="font-mono font-medium text-cta-primary">{row.share}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6">
+        <figure
+          data-motion-hero-bg
+          class="aspect-4/3 overflow-hidden bg-surface-muted lg:aspect-5/4"
+        >
+          <Image
+            src={mediaLibrary.milestoneCanopy}
+            alt={programsHeroData.imageAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            class="h-full w-full object-cover"
+          />
+        </figure>
+      </div>
+    </div>
+  </Container>
+</section>

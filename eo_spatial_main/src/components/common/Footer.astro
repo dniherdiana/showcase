@@ -1,0 +1,134 @@
+---
+import Container from '../base/Container.astro';
+import { footerData } from './Footer.data.js';
+---
+
+<footer class="bg-dark-surface pt-10 pb-8 md:pt-16 md:pb-12">
+  <Container>
+    <!-- Enlarged Brand Signature -->
+    <div class="pb-7 md:pb-12 border-b border-dark-border flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
+      <a href="/" class="inline-flex items-center gap-3.5 sm:gap-5 group">
+        <span class="w-11 h-11 sm:w-16 sm:h-16 bg-accent-orange text-dark-bg font-mono font-bold text-base sm:text-2xl flex items-center justify-center shrink-0 transition-colors duration-150 group-hover:bg-accent-lime">
+          {footerData.shortMark}
+        </span>
+        <span class="font-display font-bold uppercase tracking-tight leading-none text-text-main text-[clamp(1.5rem,6.2vw,5.25rem)]">
+          {footerData.brandName}
+        </span>
+      </a>
+
+      <p class="font-mono text-xs uppercase tracking-widest text-accent-lime">
+        {footerData.demoBanner}
+      </p>
+    </div>
+
+    <!-- Footer Columns -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-7 md:gap-10 py-8 md:py-14 border-b border-dark-border">
+      <div class="lg:col-span-2 flex flex-col justify-between gap-4 md:gap-6">
+        <p class="text-text-muted text-sm leading-relaxed max-w-md">
+          {footerData.summary}
+        </p>
+
+        <p class="text-xs font-mono text-text-muted border-t border-dark-border pt-3 md:pt-4 uppercase tracking-wider">
+          {footerData.regions}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-x-5 gap-y-6 md:contents">
+        <div>
+          <h3 class="font-display font-bold text-text-main uppercase text-xs md:text-sm tracking-wider mb-3 md:mb-5 border-l-2 border-accent-orange pl-3">
+            {footerData.navigationHeading}
+          </h3>
+          <ul class="flex flex-col gap-2 md:gap-3 text-sm">
+            {footerData.navigationLinks.map((item) => (
+              <li>
+                <a href={item.href} class="text-text-muted hover:text-accent-orange transition-colors duration-150">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-text-main uppercase text-xs md:text-sm tracking-wider mb-3 md:mb-5 border-l-2 border-accent-lime pl-3">
+            {footerData.disciplinesHeading}
+          </h3>
+          <ul class="flex flex-col gap-2 md:gap-3 text-sm text-text-muted">
+            {footerData.disciplineLinks.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-accent-lime transition-colors duration-150">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display font-bold text-text-main uppercase text-xs md:text-sm tracking-wider mb-3 md:mb-5 border-l-2 border-accent-cyan pl-3">
+          {footerData.studioHeading}
+        </h3>
+        <div class="flex flex-col gap-2.5 md:gap-3 text-sm text-text-muted">
+          <p class="leading-snug">
+            <strong class="text-text-main block mb-1">{footerData.headquartersLabel}</strong>
+            {footerData.headquartersAddress}
+          </p>
+          <p>
+            <strong class="text-text-main block">{footerData.phoneLabel}</strong>
+            <a
+              href={footerData.phoneHref}
+              class="hover:text-accent-orange transition-colors duration-150"
+            >
+              {footerData.phoneDisplay}
+            </a>
+          </p>
+          <p>
+            <strong class="text-text-main block">{footerData.emailLabel}</strong>
+            <a
+              href={footerData.emailHref}
+              class="hover:text-accent-orange transition-colors duration-150"
+            >
+              {footerData.emailDisplay}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-6 md:pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4 text-xs text-text-muted font-mono">
+      <div class="flex flex-col gap-1">
+        <span>© {new Date().getFullYear()} {footerData.legalName}</span>
+        <span>{footerData.legalDisclaimer}</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 tabular-nums">
+          <span>{footerData.clockPrefix} <span id="studio-clock" class="text-text-main font-bold">{footerData.clockFallback}</span></span>
+        </div>
+        <a href={footerData.backToTopHref} class="hover:text-accent-orange transition-colors duration-150 uppercase">
+          {footerData.backToTopLabel}
+        </a>
+      </div>
+    </div>
+  </Container>
+</footer>
+
+<script>
+  function updateStudioClock() {
+    const clockEl = document.getElementById('studio-clock');
+    if (!clockEl) return;
+    const now = new Date();
+    const formatted = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(now);
+    clockEl.textContent = `${formatted} GMT`;
+  }
+  setInterval(updateStudioClock, 1000);
+  updateStudioClock();
+</script>

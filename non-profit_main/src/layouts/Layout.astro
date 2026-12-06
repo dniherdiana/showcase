@@ -7,16 +7,23 @@ import { siteMeta } from "../data/site.js";
 import { safeJsonLd } from "../utils/safeJsonLd";
 import "../styles/global.css";
 
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
   title = "Yayasan Bumi Bersama | Native Forest Conservation & Rural Livelihoods",
   description = "Yayasan Bumi Bersama works alongside 145 rural villages on native forest conservation, off-grid solar education, and regenerative livelihoods since 2012.",
   noindex = false,
+  breadcrumbs = [],
 } = Astro.props;
 
 const baseSite = Astro.site ?? new URL(siteMeta.siteUrl);
@@ -32,29 +39,48 @@ const ogImageAsset = await getImage({
 });
 const ogImageUrl = new URL(ogImageAsset.src, baseSite).toString();
 
+const graphNodes: Array<Record<string, unknown>> = [
+  {
+    "@type": "Organization",
+    "@id": `${siteMeta.siteUrl}/#organization`,
+    name: siteMeta.brandName,
+    url: `${siteMeta.siteUrl}/`,
+    email: siteMeta.email,
+    telephone: "+6281234567890",
+    foundingDate: "2012",
+    description,
+    logo: ogImageUrl,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Indonesia",
+      addressCountry: "ID",
+    },
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${siteMeta.siteUrl}/#website`,
+    url: `${siteMeta.siteUrl}/`,
+    name: siteMeta.brandName,
+    publisher: { "@id": `${siteMeta.siteUrl}/#organization` },
+    inLanguage: "en",
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  graphNodes.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.href, baseSite).toString(),
+    })),
+  });
+}
+
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteMeta.siteUrl}/#organization`,
-      name: siteMeta.brandName,
-      url: `${siteMeta.siteUrl}/`,
-      email: siteMeta.email,
-      telephone: "+6281234567890",
-      foundingDate: "2012",
-      description,
-      logo: ogImageUrl,
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteMeta.siteUrl}/#website`,
-      url: `${siteMeta.siteUrl}/`,
-      name: siteMeta.brandName,
-      publisher: { "@id": `${siteMeta.siteUrl}/#organization` },
-      inLanguage: "en",
-    },
-  ],
+  "@graph": graphNodes,
 };
 ---
 
@@ -76,17 +102,23 @@ const organizationSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap"
       rel="stylesheet"
     />
 
     <script is:inline type="application/ld+json" set:html={safeJsonLd(organizationSchema)} />
   </head>
   <body class="flex min-h-screen flex-col bg-surface-ground font-sans text-ink-primary antialiased">
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-button focus:bg-surface-forest focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-inverse"

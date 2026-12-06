@@ -1,0 +1,31 @@
+---
+import Container from "../base/Container.astro";
+import HeroKineticLines from "../common/HeroKineticLines.astro";
+import { portfolioHeroData } from "./PortfolioHero.data.js";
+---
+
+<!-- Editorial Portfolio Hero -->
+<section class="py-8 md:py-25">
+  <Container>
+    <div class="lg:col-span-7 flex flex-col gap-3.5 md:gap-5">
+      <h1
+        class="text-[clamp(2rem,8.2vw,2.75rem)] md:text-[clamp(3.5rem,3.4vw,5.5rem)] font-display font-bold text-text-main tracking-tight leading-tight uppercase text-balance"
+      >
+        <HeroKineticLines
+          topText={portfolioHeroData.heroTitle}
+          accentText={portfolioHeroData.heroTitleAccent}
+        />
+      </h1>
+      <p
+        class="hero-meta-sweep font-mono text-xs uppercase tracking-widest text-accent-lime"
+      >
+        {portfolioHeroData.heroMeta}
+      </p>
+      <p
+        class="hero-subcopy-flow text-text-muted text-base sm:text-xl leading-relaxed max-w-2xl"
+      >
+        {portfolioHeroData.heroSubtitle}
+      </p>
+    </div>
+  </Container>
+</section>

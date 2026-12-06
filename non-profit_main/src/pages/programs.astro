@@ -1,12 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ProgramsContent from "../components/programsPage/ProgramsContent.astro";
-import { programsData } from "../components/programsPage/programs.data.js";
+import ProgramsHero from "../components/programsPage/ProgramsHero.astro";
+import ProgramsCatalogSection from "../components/programsPage/ProgramsCatalogSection.astro";
+import ProgramsMatrixSection from "../components/programsPage/ProgramsMatrixSection.astro";
+import ProgramsWorkflow from "../components/programsPage/ProgramsWorkflow.astro";
+import ProgramsInvolvement from "../components/programsPage/ProgramsInvolvement.astro";
+import { programsHeroData } from "../components/programsPage/ProgramsHero.data.js";
 ---
 
 <Layout
-  title={programsData.meta.title}
-  description={programsData.meta.description}
+  title={programsHeroData.meta.title}
+  description={programsHeroData.meta.description}
+  breadcrumbs={programsHeroData.breadcrumbs}
 >
-  <ProgramsContent />
+  <ProgramsHero />
+  <ProgramsCatalogSection />
+  <ProgramsMatrixSection />
+  <ProgramsWorkflow />
+  <ProgramsInvolvement />
 </Layout>

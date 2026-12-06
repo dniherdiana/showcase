@@ -1,0 +1,64 @@
+---
+interface KineticSegment {
+  text: string;
+  accentClass?: string;
+}
+
+interface Props {
+  segments: KineticSegment[];
+  class?: string;
+}
+
+const { segments, class: className = "" } = Astro.props;
+
+let wordIndex = 0;
+const parsedSegments = segments.map((segment) => {
+  const words = segment.text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => ({
+      word,
+      index: wordIndex++,
+    }));
+
+  return {
+    words,
+    accentClass: segment.accentClass,
+  };
+});
+---
+
+<h1 class={`kinetic-heading ${className}`}>
+  {
+    parsedSegments.map((segment, segIdx) => (
+      <>
+        {segIdx > 0 && " "}
+        {segment.accentClass ? (
+          <em class={segment.accentClass}>
+            {segment.words.map((item, wIdx) => (
+              <>
+                {wIdx > 0 && " "}
+                <span
+                  class="kinetic-word kinetic-word--accent"
+                  style={`--kw-i: ${item.index};`}
+                >
+                  <span class="kinetic-glyph">{item.word}</span>
+                </span>
+              </>
+            ))}
+          </em>
+        ) : (
+          segment.words.map((item, wIdx) => (
+            <>
+              {wIdx > 0 && " "}
+              <span class="kinetic-word" style={`--kw-i: ${item.index};`}>
+                <span class="kinetic-glyph">{item.word}</span>
+              </span>
+            </>
+          ))
+        )}
+      </>
+    ))
+  }
+</h1>

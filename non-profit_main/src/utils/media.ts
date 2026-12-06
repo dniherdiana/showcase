@@ -5,6 +5,9 @@ import eldersCouncilImg from "../assets/images/community-elders-council.jpg";
 import erodedSlopeImg from "../assets/images/eroded-slope.jpg";
 import heroReforestationImg from "../assets/images/hero-reforestation.jpg";
 import homeRidgeNurseryImg from "../assets/images/home-ridge-nursery.jpg";
+import leaderSuartaImg from "../assets/images/leader-made-suarta.jpg";
+import leaderMayaImg from "../assets/images/leader-maya-lin.jpg";
+import leaderRinaImg from "../assets/images/leader-rina-kusumastuti.jpg";
 import milestoneCanopyImg from "../assets/images/milestone-2026-canopy.jpg";
 import milestoneFoundingImg from "../assets/images/milestone-2012-founding.jpg";
 import milestoneVillagesImg from "../assets/images/milestone-2016-villages.jpg";
@@ -28,6 +31,9 @@ export const mediaLibrary = {
   milestoneCanopy: milestoneCanopyImg,
   solarDesk: programSolarDeskImg,
   bambooStory: storyBambooImg,
+  leaderMaya: leaderMayaImg,
+  leaderSuarta: leaderSuartaImg,
+  leaderRina: leaderRinaImg,
 } as const;
 
 export type MediaKey = keyof typeof mediaLibrary;

@@ -1,9 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ServicesSection from '../components/servicesPage/ServicesSection.astro';
-import { servicesPageData } from '../components/servicesPage/Services.data.js';
+import ServicesHero from '../components/servicesPage/ServicesHero.astro';
+import ServicesCatalog from '../components/servicesPage/ServicesCatalog.astro';
+import ServicesInventory from '../components/servicesPage/ServicesInventory.astro';
+import ClosingCta from '../components/common/ClosingCta.astro';
+import { servicesPageMeta, servicesCtaData } from '../components/servicesPage/ServicesHero.data.js';
 ---
 
-<Layout title={servicesPageData.metaTitle} description={servicesPageData.metaDescription}>
-  <ServicesSection />
+<Layout title={servicesPageMeta.metaTitle} description={servicesPageMeta.metaDescription}>
+  <ServicesHero />
+  <ServicesCatalog />
+  <ServicesInventory />
+  <ClosingCta
+    heading={servicesCtaData.heading}
+    ctaLabel={servicesCtaData.ctaLabel}
+    ctaHref={servicesCtaData.ctaHref}
+  />
 </Layout>

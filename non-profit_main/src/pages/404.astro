@@ -6,24 +6,24 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-  title="Page Not Found | Yayasan Bumi Bersama"
-  description="The requested page could not be found. Return to Yayasan Bumi Bersama home or field programs."
+  title="This Page Is Unavailable | Yayasan Bumi Bersama"
+  description="This page could not be found. Visit the Yayasan Bumi Bersama homepage or browse current programs."
   noindex={true}
 >
   <section class="section-wrapper bg-surface-ground">
     <Container>
-      <div class="mx-auto flex max-w-xl flex-col items-start gap-6 rounded-card border border-border-subtle bg-surface-panel p-8 shadow-(--shadow-l1)">
-        <h1 class="hero-headline font-semibold">Page Not Found</h1>
-        <p class="text-base leading-relaxed text-ink-muted">
-          The page you tried to open may have moved or is no longer available. Explore our active field programs or return to the foundation homepage.
+      <div class="mx-auto flex max-w-2xl flex-col items-start gap-6 border-t border-border-subtle pt-10">
+        <h1 class="hero-headline font-light text-ink-primary">This Page Is Unavailable</h1>
+        <p class="max-w-prose text-base leading-relaxed text-ink-muted md:text-lg">
+          The address may have changed. Visit the homepage or browse the foundation's current programs.
         </p>
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-3 pt-2">
           <Button href="/" variant="primary">
-            <span>Return Home</span>
+            <span>Go to Homepage</span>
             <Icon name="arrow-right" class="h-4 w-4" />
           </Button>
           <Button href="/programs/" variant="outline">
-            <span>View Field Programs</span>
+            <span>Browse Programs</span>
           </Button>
         </div>
       </div>

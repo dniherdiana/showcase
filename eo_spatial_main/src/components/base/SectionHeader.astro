@@ -1,0 +1,44 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  subtitleAccent?: 'orange' | 'lime' | 'cyan';
+  titleClass?: string;
+  class?: string;
+  motion?: string;
+  reveal?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  subtitleAccent = 'lime',
+  titleClass = 'text-4xl sm:text-5xl',
+  class: className = '',
+  motion,
+  reveal = false,
+} = Astro.props;
+
+const accentClasses: Record<NonNullable<Props['subtitleAccent']>, string> = {
+  orange: 'text-accent-orange',
+  lime: 'text-accent-lime',
+  cyan: 'text-accent-cyan',
+};
+---
+
+<div
+  class={`flex flex-col gap-3 ${className}`.trim()}
+  data-motion={motion}
+  data-reveal={reveal ? '' : undefined}
+>
+  <h2 class={`${titleClass} font-display font-bold text-text-main uppercase leading-tight`}>
+    {title}
+  </h2>
+  {
+    subtitle && (
+      <p class={`font-mono text-xs uppercase tracking-widest ${accentClasses[subtitleAccent]}`}>
+        {subtitle}
+      </p>
+    )
+  }
+</div>

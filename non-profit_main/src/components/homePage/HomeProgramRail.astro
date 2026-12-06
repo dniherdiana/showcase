@@ -1,0 +1,201 @@
+---
+import { Image } from "astro:assets";
+import Container from "../base/Container.astro";
+import Icon from "../base/Icon.astro";
+import { mediaLibrary, type MediaKey } from "../../utils/media";
+import { homeProgramRailData } from "./HomeProgramRail.data.js";
+---
+
+<section
+  id="programs-showcase"
+  class="relative overflow-x-clip bg-surface-earth text-ink-inverse scroll-mt-24"
+>
+  <div data-motion="film-roll-intro" class="pt-16 pb-8 md:pt-32 md:pb-20 lg:pt-36 lg:pb-24">
+    <Container>
+      <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center md:gap-6">
+        <h2
+          data-motion-roll-item
+          class="section-headline font-light text-ink-inverse"
+        >
+          {homeProgramRailData.title}
+        </h2>
+        <p
+          data-motion-roll-item
+          class="max-w-2xl text-base leading-relaxed text-ink-inverse-muted md:text-lg"
+        >
+          {homeProgramRailData.description}
+        </p>
+        <p
+          data-motion-roll-item
+          class="font-mono text-xs uppercase tracking-wider text-accent-amber tabular-nums"
+        >
+          {homeProgramRailData.archiveSubtitle}
+        </p>
+      </div>
+    </Container>
+  </div>
+
+  <div data-motion="program-aperture-track" class="relative lg:h-[360vh]">
+    <div
+      data-motion-aperture-stage
+      class="lg:sticky lg:top-20 lg:flex lg:h-[calc(100svh-5rem)] lg:w-full lg:flex-col lg:items-center lg:justify-center lg:px-10 lg:py-8 xl:px-14 xl:py-10"
+    >
+      <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-4 pb-3 font-mono text-xs text-accent-amber sm:px-6 lg:hidden">
+        <span class="tabular-nums">0{homeProgramRailData.cards.length} Programs</span>
+        <span class="inline-flex items-center gap-1.5 text-ink-inverse-muted">
+          <span>Swipe to explore</span>
+          <Icon name="arrow-right" class="h-3.5 w-3.5 text-accent-amber" />
+        </span>
+      </div>
+
+      <div
+        data-motion-aperture
+        class="mobile-rail-snap mx-auto flex w-full max-w-7xl flex-row gap-4 overflow-x-auto snap-x snap-mandatory px-4 pb-2 sm:px-6 lg:relative lg:block lg:h-full lg:max-h-[680px] lg:max-w-6xl lg:overflow-hidden lg:bg-surface-forest lg:px-0 lg:pb-0"
+      >
+        {
+          homeProgramRailData.cards.map((card, idx) => {
+            const imgAsset = mediaLibrary[card.imageKey as MediaKey];
+            return (
+              <article
+                data-motion-chapter-panel
+                data-panel-index={idx}
+                class={`flex w-[84vw] max-w-sm shrink-0 snap-start flex-col lg:absolute lg:inset-0 lg:block lg:w-auto lg:max-w-none lg:bg-surface-earth ${
+                  idx === 0 ? "lg:z-10" : "lg:z-0"
+                }`}
+              >
+                <div
+                  data-motion-panel-media
+                  class="aspect-16/10 overflow-hidden bg-surface-forest lg:aspect-auto lg:absolute lg:inset-0"
+                >
+                  <Image
+                    src={imgAsset}
+                    alt={card.imageAlt}
+                    loading="eager"
+                    decoding="async"
+                    sizes="(max-width: 1024px) 100vw, 80vw"
+                    class="h-full w-full object-cover"
+                  />
+                  <div
+                    data-motion-scrim
+                    aria-hidden="true"
+                    class="hidden lg:pointer-events-none lg:absolute lg:inset-0 lg:block lg:bg-linear-to-t lg:from-surface-earth/75 lg:via-surface-earth/18 lg:to-transparent"
+                  />
+                </div>
+
+                <div
+                  data-motion-curtain
+                  class="flex flex-col gap-2.5 pt-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:gap-4 lg:bg-linear-to-t lg:from-surface-earth/95 lg:via-surface-earth/72 lg:to-transparent lg:px-12 lg:pt-14 lg:pb-10 xl:px-14 xl:pb-12"
+                >
+                  <h3 class="font-display text-2xl font-light leading-snug text-ink-inverse sm:text-3xl lg:text-4xl">
+                    <a
+                      href={card.href}
+                      data-cursor="Explore"
+                      class="inline-flex min-h-11 items-center transition-colors hover:text-accent-amber"
+                    >
+                      {card.title}
+                    </a>
+                  </h3>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs tabular-nums">
+                    <span class="text-accent-amber">{card.category}</span>
+                    <span class="text-ink-inverse-muted">{card.metric}</span>
+                  </div>
+
+                  <p class="max-w-2xl text-sm leading-relaxed text-ink-inverse-muted md:text-base">
+                    {card.description}
+                  </p>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-3 text-xs tabular-nums">
+                    <span class="text-ink-inverse-muted">{card.footerStat}</span>
+                    <a
+                      href={card.href}
+                      data-cursor="Explore"
+                      class="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent-amber hover:underline"
+                    >
+                      <span>View Program</span>
+                      <Icon name="arrow-right" class="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="hidden w-full max-w-6xl items-center justify-between gap-6 pt-5 lg:flex">
+        <div class="flex flex-wrap items-center gap-2">
+          {
+            homeProgramRailData.cards.map((card, idx) => (
+              <button
+                type="button"
+                data-motion-chapter-btn={idx}
+                class={`btn-thunk min-h-11 rounded-button border px-4 py-2 text-xs font-medium transition-colors ${
+                  idx === 0
+                    ? "border-accent-amber bg-surface-forest text-accent-amber"
+                    : "border-white/18 bg-transparent text-ink-inverse-muted hover:border-white/40 hover:text-ink-inverse"
+                }`}
+              >
+                {card.shortLabel}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span
+            data-motion-rail-index
+            class="font-mono text-xs text-accent-amber tabular-nums"
+          >
+            1 / {homeProgramRailData.cards.length}
+          </span>
+          <span
+            aria-hidden="true"
+            class="h-px w-28 overflow-hidden bg-white/18"
+          >
+            <span
+              data-motion-rail-progress
+              class="block h-full w-full origin-left bg-accent-amber"
+            ></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-motion="aperture-outro" class="pt-12 pb-16 md:pt-24 md:pb-32 lg:pt-28 lg:pb-36">
+    <Container>
+      <div class="mx-auto flex max-w-2xl flex-col items-center gap-6 text-center md:gap-8">
+        <p
+          data-motion="text-rise"
+          data-mobile-text="reading-focus"
+          class="font-display text-xl font-light leading-relaxed text-ink-inverse sm:text-2xl"
+        >
+          "{homeProgramRailData.outroQuote}"
+        </p>
+
+        <div
+          data-motion="vertical-hairline"
+          aria-hidden="true"
+          class="h-14 w-px origin-top bg-white/25 md:h-20"
+        ></div>
+
+        <p class="font-mono text-xs uppercase tracking-wider text-accent-amber">
+          {homeProgramRailData.outroAttribution}
+        </p>
+
+        <div>
+          <a
+            href={homeProgramRailData.ctaHref}
+            data-motion="magnetic-cta"
+            data-cursor="Explore"
+            class="btn-thunk inline-flex min-h-12 items-center gap-2 rounded-button bg-cta-primary px-7 py-3 text-xs font-medium text-white hover:bg-cta-hover"
+          >
+            <span>{homeProgramRailData.ctaLabel}</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </Container>
+  </div>
+</section>

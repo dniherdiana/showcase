@@ -1,0 +1,156 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ArrowUpRight } from "lucide-astro";
+import HairlineDivider from "../base/HairlineDivider.astro";
+
+interface ProjectItem {
+  id: string;
+  category: string;
+  categoryLabel: string;
+  title: string;
+  client: string;
+  location: string;
+  year: string;
+  imageAlt: string;
+  scope: string[];
+  story: string;
+}
+
+interface Props {
+  project: ProjectItem;
+  imgAsset: ImageMetadata;
+  initialLayout: string;
+  revealDelayMs: number;
+  clientPrefix: string;
+  readCaseStudyLabel: string;
+  readCaseStudyAriaPrefix: string;
+}
+
+const {
+  project,
+  imgAsset,
+  initialLayout,
+  revealDelayMs,
+  clientPrefix,
+  readCaseStudyLabel,
+  readCaseStudyAriaPrefix,
+} = Astro.props;
+---
+
+<article
+  class="project-card group flex flex-col gap-4 md:gap-6"
+  data-category={project.category}
+  data-layout={initialLayout}
+  data-motion="portfolio-card"
+  data-reveal
+  style={`--reveal-delay: ${revealDelayMs}ms;`}
+>
+  <button
+    type="button"
+    data-project-id={project.id}
+    aria-label={`${readCaseStudyAriaPrefix} ${project.title}`}
+    class="open-project-btn project-media-col relative block w-full text-left aspect-16/10 group-hover:border-accent-orange/60 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-accent-orange focus-visible:outline-offset-4"
+  >
+    <div
+      class="absolute inset-0 overflow-hidden will-change-transform"
+      data-motion="portfolio-media-frame"
+    >
+      <div
+        class="w-full h-full will-change-transform"
+        data-motion="portfolio-media"
+      >
+        <Image
+          src={imgAsset}
+          alt={project.imageAlt}
+          loading="lazy"
+          decoding="async"
+          sizes="(max-width: 1024px) 100vw, 58vw"
+          class="w-full h-full object-cover transition-transform duration-700 ease-reveal group-hover:scale-105"
+        />
+      </div>
+      <span
+        aria-hidden="true"
+        data-motion="portfolio-scrim"
+        class="pointer-events-none absolute inset-0 bg-dark-bg/10"
+      />
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-linear-to-t from-dark-bg/75 via-dark-bg/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+      />
+    </div>
+  </button>
+
+  <div class="project-body-col flex flex-col justify-between gap-4 md:gap-6">
+    <div class="flex flex-col gap-3 md:gap-4">
+      <div class="flex flex-col gap-1.5 md:gap-2">
+        <h2
+          data-motion="portfolio-title"
+          class="project-title text-xl sm:text-3xl font-display font-bold text-text-main group-hover:text-accent-orange transition-colors duration-200 leading-tight text-balance"
+        >
+          {project.title}
+        </h2>
+        <p
+          data-motion="portfolio-meta"
+          class="text-xs font-mono text-accent-lime uppercase tracking-wider"
+        >
+          {project.categoryLabel} · {project.location} · {project.year}
+        </p>
+        <HairlineDivider
+          motion="portfolio-divider"
+          animatedHover={true}
+          class="mt-1.5 md:mt-2"
+        />
+      </div>
+
+      <p
+        data-motion="portfolio-story"
+        class="text-text-muted text-sm md:text-base leading-relaxed line-clamp-2 md:line-clamp-none"
+      >
+        {project.story}
+      </p>
+
+      <ul
+        data-motion="portfolio-scope"
+        class="grid grid-cols-2 gap-x-3 sm:gap-x-6 gap-y-1.5 md:gap-y-2 pt-3 md:pt-4 border-t border-dark-border text-[11px] md:text-xs font-mono text-text-muted"
+      >
+        {project.scope.map((item) => (
+          <li
+            data-motion="portfolio-scope-item"
+            class="flex items-center gap-2 md:gap-2.5"
+          >
+            <span
+              class="w-1.5 h-1.5 bg-accent-orange shrink-0"
+              aria-hidden="true"
+            />
+            <span class="text-text-main/90">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div
+      data-motion="portfolio-footer"
+      class="pt-3 md:pt-4 border-t border-dark-border flex flex-wrap items-center justify-between gap-3 md:gap-4"
+    >
+      <span class="text-xs font-mono uppercase tracking-wider text-text-muted">
+        {clientPrefix}{" "}
+        <strong class="text-text-main font-medium">
+          {project.client}
+        </strong>
+      </span>
+      <button
+        type="button"
+        data-project-id={project.id}
+        class="open-project-btn inline-flex items-center gap-2 min-h-11 px-4 py-2 border border-dark-border bg-dark-surface text-text-main font-mono font-bold text-xs uppercase tracking-wider hover:border-accent-orange hover:bg-accent-orange hover:text-dark-bg transition-colors duration-200 shrink-0 group/btn"
+      >
+        <span>{readCaseStudyLabel}</span>
+        <ArrowUpRight
+          class="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+          stroke-width="2"
+          aria-hidden="true"
+        />
+      </button>
+    </div>
+  </div>
+</article>

@@ -1,11 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import HomeHero from "../components/homePage/HomeHero.astro";
-import HomeSections from "../components/homePage/HomeSections.astro";
-import { homeData } from "../components/homePage/home.data.js";
+import HomeImpactChronicle from "../components/homePage/HomeImpactChronicle.astro";
+import HomeProgramRail from "../components/homePage/HomeProgramRail.astro";
+import HomeWatershedProof from "../components/homePage/HomeWatershedProof.astro";
+import HomeAllianceBridge from "../components/homePage/HomeAllianceBridge.astro";
+import { homeHeroData } from "../components/homePage/HomeHero.data.js";
 ---
 
-<Layout title={homeData.meta.title} description={homeData.meta.description}>
+<Layout
+  title={homeHeroData.meta.title}
+  description={homeHeroData.meta.description}
+>
   <HomeHero />
-  <HomeSections />
+  <HomeImpactChronicle />
+  <HomeProgramRail />
+  <HomeWatershedProof />
+  <HomeAllianceBridge />
 </Layout>

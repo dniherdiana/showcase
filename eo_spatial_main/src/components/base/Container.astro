@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: 'default' | 'cta' | 'medium' | 'narrow';
+  class?: string;
+  motion?: string;
+}
+
+const { size = 'default', class: className = '', motion } = Astro.props;
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  default: 'max-w-7xl',
+  cta: 'max-w-5xl',
+  medium: 'max-w-4xl',
+  narrow: 'max-w-3xl',
+};
+---
+
+<div
+  data-motion={motion}
+  class={`${sizeClasses[size]} mx-auto px-4 sm:px-6 lg:px-8 ${className}`.trim()}
+>
+  <slot />
+</div>

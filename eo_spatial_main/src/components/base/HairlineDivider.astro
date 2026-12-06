@@ -1,0 +1,21 @@
+---
+interface Props {
+  class?: string;
+  motion?: string;
+  animatedHover?: boolean;
+}
+
+const { class: className = '', motion, animatedHover = false } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  data-motion={motion}
+  class={`relative h-px w-full bg-dark-border ${animatedHover ? 'overflow-hidden origin-left' : ''} ${className}`.trim()}
+>
+  {
+    animatedHover && (
+      <span class="absolute inset-0 bg-accent-orange origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-reveal" />
+    )
+  }
+</div>

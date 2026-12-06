@@ -1,0 +1,231 @@
+---
+import Container from "../base/Container.astro";
+import PortfolioCard from "./PortfolioCard.astro";
+import PortfolioModal from "./PortfolioModal.astro";
+import concertImg from "../../assets/images/concert-arena.webp";
+import nightlifeImg from "../../assets/images/nightlife-warehouse.webp";
+import evExpoImg from "../../assets/images/ev-expo.webp";
+import fintechImg from "../../assets/images/fintech-summit.webp";
+import premiumImg from "../../assets/images/premium-salon.webp";
+import galaDinnerImg from "../../assets/images/gala-dinner.webp";
+import {
+  portfolioCatalogLabels,
+  portfolioCategories,
+  portfolioProjects,
+} from "./PortfolioCatalog.data.js";
+
+const imageMap = {
+  concertArena: concertImg,
+  nightlifeWarehouse: nightlifeImg,
+  evExpo: evExpoImg,
+  fintechSummit: fintechImg,
+  premiumSalon: premiumImg,
+  galaDinner: galaDinnerImg,
+} as const;
+---
+
+<!-- Sticky Filter Controls -->
+<section
+  class="sticky top-0 md:top-20 z-40 bg-dark-bg/95 backdrop-blur-md py-2.5 md:py-4"
+>
+  <Container>
+    <div
+      class="mobile-snap-rail flex items-center gap-2 md:gap-2.5 overflow-x-auto snap-x pb-0.5 md:pb-1 font-mono text-xs"
+      role="group"
+      aria-label={portfolioCatalogLabels.filterAriaLabel}
+    >
+      {
+        portfolioCategories.map((cat, idx) => (
+          <button
+            type="button"
+            aria-pressed={idx === 0 ? "true" : "false"}
+            data-filter={cat.id}
+            class={`filter-btn btn-thunk shrink-0 snap-start min-h-11 px-3.5 md:px-5 py-2 md:py-2.5 border uppercase font-bold ${
+              idx === 0
+                ? "border-accent-orange bg-accent-orange text-dark-bg"
+                : "border-dark-border bg-dark-surface text-text-muted hover:text-text-main hover:border-white/40"
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<!-- Project Case Study Grid -->
+<section class="py-10 md:py-24">
+  <Container>
+    <div
+      class="grid grid-cols-1 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-10 md:gap-y-16 lg:gap-y-24"
+      id="projects-grid"
+    >
+      {
+        portfolioProjects.map((proj, idx) => {
+          const imgAsset = imageMap[proj.imageKey as keyof typeof imageMap];
+          const layoutCycle = idx % 6;
+          const initialLayout =
+            layoutCycle === 0
+              ? "featured"
+              : layoutCycle === 3
+                ? "featured-reverse"
+                : layoutCycle === 1 || layoutCycle === 4
+                  ? "wide"
+                  : "tall";
+          return (
+            <PortfolioCard
+              project={proj}
+              imgAsset={imgAsset}
+              initialLayout={initialLayout}
+              revealDelayMs={(idx % 3) * 70}
+              clientPrefix={portfolioCatalogLabels.clientPrefix}
+              readCaseStudyLabel={portfolioCatalogLabels.readCaseStudyLabel}
+              readCaseStudyAriaPrefix={portfolioCatalogLabels.readCaseStudyAriaPrefix}
+            />
+          );
+        })
+      }
+    </div>
+  </Container>
+</section>
+
+<PortfolioModal imageMap={imageMap} />
+
+<script define:vars={{ portfolioProjects }}>
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  const activeClasses = [
+    "border-accent-orange",
+    "bg-accent-orange",
+    "text-dark-bg",
+  ];
+  const idleClasses = [
+    "border-dark-border",
+    "bg-dark-surface",
+    "text-text-muted",
+  ];
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  function applyEditorialLayout(visibleCards) {
+    const total = visibleCards.length;
+    visibleCards.forEach((card, visibleIdx) => {
+      let layout = "featured";
+      if (total <= 2) {
+        layout = visibleIdx % 2 === 1 ? "featured-reverse" : "featured";
+      } else {
+        const cycle = visibleIdx % 6;
+        if (cycle === 0) layout = "featured";
+        else if (cycle === 3) layout = "featured-reverse";
+        else if (cycle === 1 || cycle === 4) layout = "wide";
+        else layout = "tall";
+      }
+      card.setAttribute("data-layout", layout);
+      card.setAttribute("data-reveal", "visible");
+    });
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+      filterBtns.forEach((b) => {
+        b.setAttribute("aria-pressed", "false");
+        b.classList.remove(...activeClasses);
+        b.classList.add(...idleClasses);
+      });
+      btn.setAttribute("aria-pressed", "true");
+      btn.classList.add(...activeClasses);
+      btn.classList.remove(...idleClasses);
+
+      const visibleCards = [];
+      projectCards.forEach((card) => {
+        const category = card.getAttribute("data-category");
+        const isMatch = filter === "all" || category === filter;
+        card.classList.toggle("hidden", !isMatch);
+        if (isMatch) visibleCards.push(card);
+      });
+
+      applyEditorialLayout(visibleCards);
+
+      if (!prefersReducedMotion) {
+        visibleCards.forEach((card, idx) => {
+          card.animate(
+            [
+              { opacity: 0, transform: "translate3d(0, 18px, 0)" },
+              { opacity: 1, transform: "translate3d(0, 0, 0)" },
+            ],
+            {
+              duration: 420,
+              delay: Math.min(idx, 3) * 55,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+              fill: "both",
+            },
+          );
+        });
+      }
+
+      window.dispatchEvent(new CustomEvent("portfolio:filtered"));
+    });
+  });
+
+  const modal = document.getElementById("project-modal");
+  const openBtns = document.querySelectorAll(".open-project-btn");
+  const titleEl = document.getElementById("modal-project-title");
+  const metaEl = document.getElementById("modal-project-meta");
+  const storyEl = document.getElementById("modal-project-story");
+  const challengeEl = document.getElementById("modal-project-challenge");
+  const approachEl = document.getElementById("modal-project-approach");
+  const resultEl = document.getElementById("modal-project-result");
+  const mediaFrames = document.querySelectorAll(".modal-media");
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const projId = btn.getAttribute("data-project-id");
+      const proj = portfolioProjects.find((p) => p.id === projId);
+      if (!proj || !modal) return;
+
+      if (titleEl) titleEl.textContent = proj.title;
+      if (metaEl)
+        metaEl.textContent = `${proj.categoryLabel} · ${proj.client} · ${proj.location} · ${proj.year}`;
+      if (storyEl) storyEl.textContent = proj.story;
+      if (challengeEl) challengeEl.textContent = proj.challenge;
+      if (approachEl) approachEl.textContent = proj.approach;
+      if (resultEl) resultEl.textContent = proj.result;
+
+      mediaFrames.forEach((frame) => {
+        if (frame.getAttribute("data-project-media") === proj.id) {
+          frame.classList.remove("hidden");
+        } else {
+          frame.classList.add("hidden");
+        }
+      });
+
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      }
+    });
+  });
+
+  if (modal && !("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e, dialogEl) => {
+      const r = dialogEl.getBoundingClientRect();
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
+    };
+    let pressedOutside = false;
+    modal.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e, modal);
+    });
+    modal.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e, modal)) {
+        modal.close();
+      }
+    });
+  }
+</script>
